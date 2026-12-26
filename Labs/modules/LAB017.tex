@@ -1,0 +1,237 @@
+% Section 1.7 teaching module. Public, open educational material.
+\labmodule{1.7}{The epsilon--delta game}
+
+\callout{\textbf{Placement.} After Chapter 3, before Chapter 4. The lab reinforces the precise definition of a limit using methods students already know. The Mean Value Theorem is an optional brief connection.}
+
+\labmanualintro
+
+\heading{Learning goals}
+Students should be able to:
+\begin{itemize}\setlength\itemsep{1pt}
+\item interpret input and output tolerances as open bands, and explain the puncture $x\ne a$;
+\item choose a positive delta for a given epsilon, in the correct quantifier order;
+\item estimate delta from a derivative and test whether the estimate works;
+\item convert the estimate into an algebraic guarantee for all eligible inputs;
+\item distinguish a valid delta from the largest valid delta.
+\end{itemize}
+\heading{Preparation checklist}
+Review Lecture and Problem Set 1.7. Bring paper, a board or document camera, and a calculator if desired. Print or display the graph on p.~\pageref{lab017:fig:tangent}. Preview the relevant STACK practice questions; do not depend on interactive JSXGraph. Confirm the quiz availability, due time, and accommodation arrangements in Moodle before lab day.
+
+\heading{Core plan: 50 minutes}
+\begin{tabularx}{\linewidth}{@{}p{.76in}p{1.48in}X@{}}
+\toprule
+\textbf{Minutes}&\textbf{Activity}&\textbf{Evidence of learning}\\
+\midrule
+0--5&A. Recall&Translate absolute values into intervals; exclude the center.\\
+5--15&B. Play the game&Choose and justify a delta for a line.\\
+15--25&C. Predict and test&Find a counterexample to a tangent-based guess.\\
+25--40&D. Prove&Establish a safe delta for a quadratic.\\
+40--47&E. Practice&Apply the approach to a new line and a stationary point.\\
+47--50&F. Debrief&State the difference between estimate and proof; remind about quiz.\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\core{A. Recall the two bands}{0--5 minutes \quad Whole-group warm-up}
+\textbf{Ask:} In $\lim_{x\to a}f(x)=L$, what are $f$, $a$, and $L$? Let $a=2$, $L=7$, $\delta=1/4$, $\eps=1/2$. Write the input and output bands. Which input is excluded?
+
+\textbf{Expected response.} The input band is $(7/4,9/4)$ with $2$ removed. The output band is $(13/2,15/2)$. Both boundaries are excluded. $f$ is the function, $a$ is the input being approached, and $L$ is the proposed limit.
+
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=1cm,font=\small]
+  \draw[->] (-1.7,0)--(1.7,0) node[right]{$x$};
+  \draw[plum,very thick] (-1,0)--(1,0);
+  \foreach \x/\lab in {-1/{7/4},0/2,1/{9/4}} {
+    \draw[plum,thick,fill=white] (\x,0) circle (2.3pt);
+    \node[below=4pt] at (\x,0) {$\lab$};
+  }
+  \node[above=3pt,plum] at (0,0) {Input: open at both ends and at $a$};
+  \draw[->] (-1.7,-1.15)--(1.7,-1.15) node[right]{$y$};
+  \draw[teal,very thick] (-1,-1.15)--(1,-1.15);
+  \draw[teal,thick,fill=white] (-1,-1.15) circle (2.3pt) (1,-1.15) circle (2.3pt);
+  \fill[teal] (0,-1.15) circle (2pt);
+  \node[below=4pt] at (-1,-1.15) {$13/2$};
+  \node[below=4pt] at (0,-1.15) {$7$};
+  \node[below=4pt] at (1,-1.15) {$15/2$};
+  \node[above=3pt,teal] at (0,-1.15) {Output: $L$ itself is allowed};
+\end{tikzpicture}
+\end{center}
+\textbf{Key distinction.} We do not exclude $f(x)=L$; only $x=a$ is removed from the input band. The definition is about nearby points, not necessarily the value at $a$.
+
+Formally, for every $\eps>0$ there exists $\delta>0$ such that for every $x$ in the domain of $f$,
+\[
+0<\abs{x-a}<\delta\quad\Longrightarrow\quad\abs{f(x)-L}<\eps.
+\]
+Read the quantifiers aloud before starting the game.
+
+\core{B. Play the epsilon--delta game}{5--15 minutes \quad Pairs; switch roles}
+\textbf{Prompt.} Let $f(x)=3x+1$, $a=2$, $L=7$. One student chooses $\eps>0$ (for example $1/2$). The other chooses $\delta>0$. The challenger then tests any $x$ with $0<\abs{x-2}<\delta$. Can the defender guarantee the desired output band no matter which eligible $x$ is chosen?
+
+\textbf{Worked solution.} Since
+\[
+\abs{f(x)-7}=\abs{3x-6}=3\abs{x-2},
+\]
+choosing $\delta=\eps/3$ guarantees $\abs{f(x)-7}<\eps$. Every smaller positive delta also works. For $\eps=1/2$, try $\delta=1/6$; $x=2+1/8$ is eligible and gives error $3/8<1/2$.
+
+\textbf{Challenge a bad answer.} If a student chooses $\delta=1/4$ with $\eps=1/2$, take $x=2+1/5$. This input is eligible but its output error is $3/5>1/2$.
+
+\callout{\textbf{Board language:} The challenger chooses epsilon first; the defender chooses delta second; the challenger is free to test \emph{any} eligible input. Testing examples can disprove a candidate, but checking a few points cannot prove that it works.}
+
+\newpage
+\core{C. Predict, then test a tangent estimate}{15--25 minutes \quad Pairs, then board discussion}
+\textbf{Prompt.} Establish $\lim_{x\to2}x^2=4$. The challenger chooses $\eps=1/2$. Compute the derivative at $2$, use it to estimate an input tolerance, then try to disprove the estimate.
+
+\textbf{Guide the reasoning.} Put $h=x-2$. The tangent approximation is $f(2+h)\approx4+4h$, so $4\abs{h}\approx\eps$. The derivative is $4$; hence $\delta_{\rm est}=\eps/4=1/8=0.125$.
+
+\textbf{Test the candidate.} Ask students for an input strictly within the proposed band. A useful choice is $x=2.124$ (so $h=0.124<0.125$). The exact error is
+\[
+\abs{(2.124)^2-4}=0.511376>0.5.
+\]
+The tangent estimate fails, even though it is close. The discrepancy is not round-off: $(2+h)^2-4=4h+h^2$ exactly.
+
+\label{lab017:fig:tangent}
+\begin{center}
+\begin{minipage}[t]{.43\linewidth}
+\centering{\small\sffamily\bfseries 1. Overview in $(x,y)$}\par\smallskip
+\begin{tikzpicture}[x=.86cm,y=.43cm,font=\small]
+  \fill[plum!10] (1.875,0) rectangle (2.125,10.25);
+  \fill[teal!10] (-3.25,3.5) rectangle (3.25,4.5);
+  \draw[->] (-3.3,0)--(3.5,0) node[right]{$x$};
+  \draw[->] (0,-.2)--(0,10.8) node[above]{$y$};
+  \foreach \x in {-3,-2,-1,1,2,3}{
+    \draw (\x,0)--(\x,-.15) node[below]{$\x$};
+  }
+  \node[below left] at (0,0) {$0$};
+  \foreach \y in {4,8}{
+    \draw (0,\y)--(-.10,\y) node[left]{$\y$};
+  }
+  \draw[plum,dashed] (1.875,0)--(1.875,10.25);
+  \draw[plum,dashed] (2.125,0)--(2.125,10.25);
+  \draw[teal,dashed] (-3.25,3.5)--(3.25,3.5);
+  \draw[teal,dashed] (-3.25,4.5)--(3.25,4.5);
+  \draw[ochre,dashed,thick,domain=1:3.2,samples=40] plot (\x,{4*\x-4});
+  \draw[navy,very thick,domain=-3.2:3.2,samples=81] plot (\x,{\x*\x});
+  \fill[navy] (2,4) circle (2.3pt);
+  \draw[navy,thick] (2,4)--(.72,6.0) node[above,align=center,font=\footnotesize]{$(a,L)$\\$(2,4)$};
+  \draw[redw,thick] (2.12,4.485) circle (4.3pt);
+  \draw[redw,thick,<-] (2.24,4.32)--(2.82,2.1) node[below,align=center,font=\footnotesize]{Detail};
+  \node[font=\footnotesize,navy] at (-2.1,9.55) {$y=x^2$};
+  \draw[ochre,<-] (2.8,7.2)--(3.05,6.2) node[right,font=\footnotesize,inner sep=1pt] {tangent};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.55\linewidth}
+\centering{\small\sffamily\bfseries 2. Magnified view in $(h,e)$}\par\smallskip
+\begin{tikzpicture}[x=.29cm,y=.039cm,font=\small]
+  \fill[plum!10] (0,0) rectangle (15,110);
+  \fill[teal!10] (0,0) rectangle (20,70);
+  \draw[->] (0,0)--(21,0) node[right]{$h$};
+  \draw[->] (0,0)--(0,116) node[above]{$e=f(2+h)-4$};
+  \foreach \x/\lab in {0/0.110,5/0.115,10/0.120,15/0.125,20/0.130}{
+    \draw (\x,0)--(\x,-2) node[below]{$\lab$};
+  }
+  \foreach \y/\lab in {0/0.43,30/0.46,70/0.50,110/0.54}{
+    \draw (0,\y)--(-.3,\y) node[left]{$\lab$};
+  }
+  \draw[plum,dashed,thick] (15,0)--(15,110) node[above]{$\delta_{\rm est}$};
+  \draw[teal,dashed,thick] (0,70)--(20,70) node[right]{$\eps$};
+  \draw[ochre,dashed,thick,domain=0:20,samples=50] plot (\x,{10+4*\x});
+  \draw[navy,very thick,domain=0:20,samples=70] plot (\x,{1000*(4*(.110+.001*\x)+(.110+.001*\x)^2-.43)});
+  \fill[redw] (14,81.376) circle (2.6pt);
+  \draw[redw,thick,<-] (14,81.376)--(9.4,100) node[left,align=right,font=\footnotesize]{Counterexample\\$h=0.124$};
+  \node[font=\footnotesize,navy,anchor=west] at (20.2,106) {$4h+h^2$};
+  \node[font=\footnotesize,ochre,anchor=west] at (20.2,90) {$4h$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+{\small\textbf{Figure.} Left: the parabola, its tangent at $(a,L)=(2,4)$, and the dashed input and output boundaries $x=2\pm0.125$, $y=4\pm0.5$. The circle locates the detail enlarged at right. Right: shifted coordinates $h=x-2$, $e=f(x)-4$ magnify the right side of the input band. The marked point is left of the vertical boundary but above the horizontal boundary. The solid curve exceeds the dashed tangent.}
+
+\heading{What to listen for}
+\begin{itemize}\setlength\itemsep{1pt}
+\item The derivative is $4$, so $\delta=\eps/4$ must work. Redirect: what bound is valid over the whole interval?
+\item The endpoint $h=0.125$ fails. The endpoint is excluded. A counterexample must be strictly inside (for example $h=0.124$).
+\item Both plots almost agree. Approximate agreement is not enough when every eligible input must satisfy a strict inequality.
+\end{itemize}
+\callout{\textbf{Technology-independent alternative.} Compare $h=0.1$ (error $0.41$), $h=0.12$ (error $0.4944$) and $h=0.124$ (error $0.511376$). No live graph or mouse is required.}
+
+\newpage
+\core{D. Turn the prediction into a proof}{25--40 minutes \quad Pairs; guided algebra}
+\textbf{Prompt.} Let the challenger choose \emph{any} $\eps>0$. Can we choose a delta to guarantee $\abs{x^2-4}<\eps$? First factor the difference, then impose a simple preliminary restriction.
+
+\textbf{Scaffold with questions.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Factor $\abs{x^2-4}$. Which factor can be made small?
+\item If $\abs{x-2}<1$, what range of $x$ is possible? How large can $\abs{x+2}$ be?
+\item What delta ensures both the preliminary restriction and the final target?
+\end{enumerate}
+\textbf{Worked solution.} We have
+\[
+\abs{x^2-4}=\abs{x-2}\abs{x+2}.
+\]
+If $\abs{x-2}<1$, then $1<x<3$, so $\abs{x+2}<5$. Equivalently, the triangle inequality gives $\abs{x+2}\le\abs{x-2}+4<5$.
+
+Given $\eps>0$, choose
+\[
+\boxed{\delta=\min\{1,\eps/5\}.}
+\]
+If $0<\abs{x-2}<\delta$, then $\abs{x-2}<1$ and $\abs{x-2}<\eps/5$. Therefore
+\[
+\abs{x^2-4}=\abs{x-2}\abs{x+2}<5\abs{x-2}<\eps.
+\]
+This establishes the limit. At $\eps=1/2$, a safe delta is $1/10$. It is intentionally conservative; a proof need not give the largest delta.
+
+\textbf{If students get stuck.} Supply the intermediate bound $\abs{x+2}<5$ and ask them to complete only the final choice of delta and the chain of inequalities. Return to the reason for the minimum once they have the main argument.
+
+\core{E. Independent practice}{40--47 minutes \quad Individual work, then compare}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item For $f(x)=10-2x$, prove $\lim_{x\to3}f(x)=4$. Give a delta as a function of epsilon.
+\item For $f(x)=x^2$ at $a=0$, the derivative is zero. Determine the largest valid delta for the proposed limit $0$. What goes wrong with the usual derivative-based estimate?
+\end{enumerate}
+\textbf{Answers.} (1) $\abs{f(x)-4}=2\abs{x-3}$, so $\delta=\eps/2$ works. (2) $\abs{x^2}=\abs{x}^2<\eps$ exactly when $\abs{x}<\sqrt{\eps}$. The largest symmetric delta is $\sqrt{\eps}$; division by $\abs{f'(0)}=0$ is undefined. Any larger delta admits an eligible positive $x$ greater than $\sqrt{\eps}$.
+
+\core{F. Exit check}{47--50 minutes \quad Whole group}
+Ask students to distinguish a derivative-based estimate and a proof. Look for a statement about all eligible inputs and a bound on the error. Explain where the post-lab quiz is in Moodle and remind students of the same-day closing time. If time runs short, protect activity D and this debrief; move E2 to optional practice.
+
+\newpage
+\heading{Optional activities and worked solutions}
+Use these only when the core activities are secure, or as subsequent practice. Do not extend the scheduled lab. The MVT example is a short reinforcement, not an extra MVT lesson.
+
+\subhead{G. A single Mean Value Theorem example (5--7 minutes)}
+For $f(x)=x^2$ at $a=2$, can the derivative certify a delta rather than merely estimate one? If $\abs{x-2}<1$, the interval with endpoints $2$ and $x$ lies in $[1,3]$. The function is continuous on that closed interval and differentiable in its interior. When $x\ne2$, the Mean Value Theorem supplies some $c$ between $2$ and $x$ with
+\[
+f(x)-f(2)=f'(c)(x-2),\qquad \abs{f'(c)}=2\abs{c}\le6.
+\]
+Taking $\delta=\min\{1,\eps/6\}$ gives $\abs{f(x)-4}\le6\abs{x-2}<\eps$. Compare this uniform slope bound with $f'(2)=4$, which alone did not give a valid guarantee.
+
+\subhead{H. The largest valid delta (8--10 minutes)}
+For $f(x)=x^2$ at $2$, choose the largest symmetric delta. If $r=\abs{h}$, then $\abs{4h+h^2}\le 4r+r^2$, with equality for $h=r>0$. Solving $4r+r^2=\eps$ gives
+\[
+\delta_*=\sqrt{4+\eps}-2=\frac{\eps}{\sqrt{4+\eps}+2}.
+\]
+The function $4r+r^2$ is strictly increasing for $r\ge0$, so every eligible $r<\delta_*$ gives error strictly below $\eps$. Any $\delta>\delta_*$ fails by taking $h=(\delta+\delta_*)/2>0$, which lies inside the input band but has error greater than $\eps$. At $\eps=1/2$, $\delta_*\approx0.12132$.
+
+\subhead{I. A hole (5 minutes)}
+Define $g(x)=2x+1$ for $x\ne2$ and $g(2)=100$. Prove $\lim_{x\to2}g(x)=5$. Since $0<\abs{x-2}<\delta$ excludes $2$, $\abs{g(x)-5}=2\abs{x-2}$. Choose $\delta=\eps/2$. The value $100$ is irrelevant to the limit.
+
+\subhead{J. A limit that does not exist (5--8 minutes)}
+Let $g(x)=1$ for $x<0$ and $g(x)=3$ for $x>0$, with any value at zero. No proposed $L$ can be a two-sided limit. Take $\eps=1$: if both $\abs{1-L}<1$ and $\abs{3-L}<1$ held, the triangle inequality would give $2<2$, a contradiction. For any positive delta there are eligible inputs on both sides, so at least one fails.
+
+\subhead{K. A measurement model (discussion, 3--5 minutes)}
+A square plot with side length about $2$ metres has area about $4$ square metres. What tolerance in side length guarantees an area within $0.5$ square metres? This is the same quadratic model, with units. The safe tolerance $0.1$ m follows from activity D. This is a generic measurement model, not an asserted Indigenous practice. Consider community-led, locally meaningful measurement examples for future modules; seek permission and attribution where appropriate.
+
+\newpage
+\heading{Post-lab handoff and instructor notes}
+The lab is formative. The quiz is unsupervised and takes place after the lab. Use the separate instructor-only assessment guidance in the course's authorized teaching-materials location to choose and configure graded questions; no specific assessment selections or unreleased question-bank items belong in this public manual.
+
+\subhead{Moodle checklist before the lab}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Confirm opening at the end of the lab and closing at midnight (local Moodle course time); confirm access and approved overrides.
+\item Preview each selected item, including incorrect responses, exact answers and strict boundaries. For graded items, test deployed variants and seed numbering.
+\item Check MathJax, feedback timing and readable diagrams. Server-generated plots may be used if they render. Interactive JSXGraph is optional; retain the printable or algebraic alternative if unavailable.
+\item Tell students where to find the quiz and whom to contact if Moodle fails. Do not use lab time to supervise it.
+\end{itemize}
+
+\subhead{Common misconceptions and accessibility}
+Define $a,L,f,\eps,\delta$ before each new context. Read symbolic inequalities aloud. Give equations and a text description alongside every diagram; avoid reliance on colour or mouse interaction. Provide individual or paired work options. Delta can depend on epsilon, cannot be zero or negative, and cannot depend on the later choice of $x$.
+
+\vfill
+{\small\color{muted}\textbf{Development note.} This independently written module expands the Lab 1.7 draft. The departmental MATH 110 syllabus (October 2021) and departmental laboratory manual (2019, 5th ed.) were consulted for scope and context; no exercises from the latter have been copied. Future modules should retain the preparation, timed core, worked solutions, optional practice and post-lab handoff format.}
