@@ -1,28 +1,63 @@
 \documentclass{article}
-\usepackage{fullpage}
-\usepackage{amsmath}
-\usepackage{multicol}
-\usepackage{mathptmx}
+\usepackage{fullpage,amsmath,mathptmx}
 \usepackage[aux]{rerunfilecheck}
-
-\newcommand{\ds}{\displaystyle}
-
 \input{../common.tex}
-
 \title{\commonPSTitleZeroOneSeven\ Solutions}
 \author{\commonAuthor}
-\date{\commonDateZeroOneSeven}
-
+\date{After Section 2.8}
 \begin{document}
 \maketitle
-\thispagestyle{empty}
-
-\noindent
-The following problems will help you study.
-\emph{You do not need to hand in solutions to these problems.}
-\begin{enumerate} % FIXME : fill in missing problems
-\item THIS IS A STUB ONLY
+\section*{C-level}
+\begin{enumerate}
+\item For each $\varepsilon>0$ there is a $\delta>0$ such that every
+  $x$ in the domain with $0<|x-a|<\delta$ satisfies
+  $|f(x)-L|<\varepsilon$. Epsilon is chosen first; delta responds to
+  that tolerance. The limit describes nearby values, not $f(a)$.
+\item $|f(x)-4|=2|x-3|$, so $\delta=0.03$. It works because
+  $2|x-3|<0.06$. Any larger delta admits $x=3.03$, which gives error
+  exactly $0.06$ and therefore fails the strict inequality.
+\item Let $\varepsilon>0$ and take $\delta=\varepsilon/4$.
+  If $0<|x+1|<\delta$, then
+  $|(4x+3)-(-1)|=4|x+1|<4\delta=\varepsilon$.
+\item The limit is $5$. Given $\varepsilon>0$, take
+  $\delta=\varepsilon/2$. For $0<|x-2|<\delta$, we have $x\ne2$,
+  so $|f(x)-5|=2|x-2|<\varepsilon$. The exceptional value $100$
+  is irrelevant.
 \end{enumerate}
-
+\section*{B-level}
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item
+  \begin{enumerate}
+  \item $f'(3)=6$, so the estimate is $0.12/6=0.02$.
+  \item For $h=0.01999$, the error is $6h+h^2=0.1203396001>0.12$.
+  \item Given $\varepsilon>0$, take $\delta=\min\{1,\varepsilon/7\}$.
+    If $0<|x-3|<\delta$, then $2<x<4$ and $|x+3|<7$.
+    Consequently $|x^2-9|=|x-3||x+3|<7\delta\le\varepsilon$.
+  \end{enumerate}
+\item If $|x-2|<1$, then $x>1$, so
+  $|1/x-1/2|=|x-2|/(2|x|)<|x-2|/2$ for $x\ne2$.
+  Given $\varepsilon>0$, choose $\delta=\min\{1,2\varepsilon\}$.
+  If $0<|x-2|<\delta$, the error is less than
+  $\delta/2\le\varepsilon$. The derivative at $2$ is $-1/4$,
+  giving the estimate $4\varepsilon$, which is not a proof.
+\item Given $\varepsilon>0$, choose $\delta=\sqrt{\varepsilon}$.
+  If $0<|x|<\delta$, then $|x^2|=|x|^2<\varepsilon$.
+  Since $f'(0)=0$, the quotient $\varepsilon/|f'(0)|$ is undefined.
+\end{enumerate}
+\section*{A-level}
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item Put $h=x-2$ and $d=\sqrt{4+\varepsilon}-2>0$. Then
+  $4d+d^2=\varepsilon$. For $0<|h|<d$,
+  \[
+    |(2+h)^2-4|=|4h+h^2|\le4|h|+|h|^2<4d+d^2=\varepsilon.
+  \]
+  Thus $d$ works. Any larger $\delta$ includes the positive
+  $h=d$, at which the error equals $\varepsilon$, so it fails.
+\item Suppose there were a limit $L$. Choose $\varepsilon=1/2$.
+  Whatever $\delta>0$ is chosen, $x=-\delta/2$ and $x=\delta/2$
+  require $|1-L|<1/2$ and $|3-L|<1/2$. But
+  $2=|3-1|\le|3-L|+|1-L|<1$, a contradiction.
+\end{enumerate}
 \end{document}
-

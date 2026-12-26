@@ -58,7 +58,7 @@
   \item Let $u=1+x^{3/2}$.  Then $du/dx = 3x^{1/2}/2$, $2\; du/3 =
     \sqrt{x} \; dx$ and
     \begin{equation*}
-      \int \sqrt{x} \sin(1+x^{3/2} \; dx
+      \int \sqrt{x} \sin(1+x^{3/2}) \; dx
       = \frac{2}{3} \int \sin u \; du
       = -\frac{2}{3} \cos u + C
       = -\frac{2}{3} \cos (1+x^{3/2}) + C
@@ -98,8 +98,8 @@
     \begin{equation*}
       \int \sin t \sec^2(\cos t) \; dt
       = -\int \sec^2 u \; du
-      = -\sec u + C
-      = -\sec(\cos t) + C
+      = -\tan u + C
+      = -\tan(\cos t) + C
     \end{equation*}
   \item Let $u=1-x$, $du = -dx$, $-du = dx$.  Then
     \begin{equation*}
@@ -119,8 +119,8 @@
     Integrating by the power rule we have
     \begin{equation*}
       \int \frac{x^2}{\sqrt{1-x}} \; dx
-      = -2u^{1/2} - \frac{4}{3} u^{3/2} + \frac{2}{5} u^{5/2} + C
-      = -2(1-x)^{1/2} - \frac{4}{3} (1-x)^{3/2} + \frac{2}{5}
+      = -2u^{1/2} + \frac{4}{3} u^{3/2} - \frac{2}{5} u^{5/2} + C
+      = -2(1-x)^{1/2} + \frac{4}{3} (1-x)^{3/2} - \frac{2}{5}
       (1-x)^{5/2} + C
     \end{equation*}
     You should check your answer by differentiating, then doing some
@@ -133,18 +133,15 @@
     Again, the substitution hasn't been completed.  We must eliminate
     $x^2$: $u=x^2+1$ gives $x^2 =u-1$ so
     \begin{equation*}
-      \frac{1}{2} \int x^2 \sqrt{u} \; du = \frac{1}{2} \int (u-1)^2
+      \frac{1}{2} \int x^2 \sqrt{u} \; du = \frac{1}{2} \int (u-1)
       u^{1/2} \; du
-      = \frac{1}{2} \int (u^2-2u+1)u^{1/2} \; du
-      = \frac{1}{2} \int (u^{5/2} - 2u^{3/2} + u^{1/2}) \; du
+      = \frac{1}{2} \int (u^{3/2} - u^{1/2}) \; du
     \end{equation*}
     Integrating by the power rule,
     \begin{equation*}
       \int x^3 \sqrt{x^2+1} \; dx
-      = \frac{1}{7} u^{7/2} - \frac{2}{5} u^{5/2}  + \frac{1}{3}
-      u^{3/2} +C
-      = \frac{1}{7} (x^2+1)^{7/2} - \frac{2}{5} (x^2+1)^{5/2} +
-      \frac{1}{3} (x^2+1)^{3/2} + C
+      = \frac{1}{5} u^{5/2} - \frac{1}{3} u^{3/2} + C
+      = \frac{1}{5} (x^2+1)^{5/2} - \frac{1}{3} (x^2+1)^{3/2} + C
     \end{equation*}
     You should check your answer by differentiating, then doing some
     algebra. 
@@ -370,8 +367,8 @@
     \begin{equation*}
       \int_{-1}^1 \frac{x^2\; \tan x}{x^4+1} \; dx
       = \int_{1}^{-1} \frac{(-u)^2 \; \tan (-u)}{(-u)^4+1} (-du)
-      = \int_{-1}^1 \frac{u\;(- \tan u)}{u^4+1} \; du
-      = -\int_{-1}^1 \frac{ x\; \tan x}{x^4+1} \; dx
+      = \int_{-1}^1 \frac{u^2\;(- \tan u)}{u^4+1} \; du
+      = -\int_{-1}^1 \frac{ x^2\; \tan x}{x^4+1} \; dx
     \end{equation*}
     where we have used the fact that $\tan x$ is odd (i.e.,
     $\tan(-x) = -\tan x$), $x^2$ is even (i.e., $(-x)^2 = x^2$), $x^4$

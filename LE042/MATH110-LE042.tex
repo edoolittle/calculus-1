@@ -49,15 +49,14 @@
   \item \textbf{Definition:}  Let $f$ be a function on an interval
     $[a,b]$.  Divide
     the interval into equal subintervals of length $\Delta x=(b-a)/n$
-    and let $x_0=a$, $x_1=a+(1/n)(b-a)$, \ldots, $x_n=a+(n/n)(b-a)/n=b$
-    be the endpoints of those intervals.  Let $x_i^*$ be any \textbf{sample
-    points} in those intervals.  Then the \textbf{definite integral of $f$
+    and let $x_i=a+i\Delta x$ for $i=0,\ldots,n$, so $x_0=a$ and $x_n=b$.
+    Choose any \textbf{sample point} $x_i^*$ in $[x_{i-1},x_i]$.  Then the \textbf{definite integral of $f$
     from $a$ to $b$ is}
     \begin{align*}
       \int_a^b f(x) \; dx = \lim_{n\to\infty} \sum_{i=1}^n f(x_i^*) \Delta x
     \end{align*}
-    provided that the limit exists.  If it does exist, we say $f$ is
-    integrable.
+    provided the sums approach the same finite value uniformly over all
+    choices of sample points as $n$ increases. In that case $f$ is integrable.
   \end{itemize}
 \end{frame}
 

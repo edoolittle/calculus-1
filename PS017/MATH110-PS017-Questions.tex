@@ -1,37 +1,49 @@
 \documentclass{article}
-\usepackage{fullpage}
-\usepackage{amsmath}
-\usepackage{multicol}
-\usepackage{mathptmx}
+\usepackage{fullpage,amsmath,mathptmx}
 \usepackage[aux]{rerunfilecheck}
-
-\newcommand{\ds}{\displaystyle}
-
 \input{../common.tex}
-
 \title{\commonPSTitleZeroOneSeven}
 \author{\commonAuthor}
-\date{\commonDateZeroOneSeven}
-
+\date{After Section 2.8}
 \begin{document}
 \maketitle
 \thispagestyle{empty}
-
-THIS DOCUMENT IS A STUB ONLY
-
-\noindent
-The following problems based on Section~1.7 of the textbook will help
-you study.  \emph{You do not need to hand in solutions to these
-  problems.}
+These original practice problems do not need to be handed in.
+Give exact answers unless a decimal is requested. Whenever a proof is
+requested, start with an arbitrary $\varepsilon>0$ and show that
+your choice of $\delta$ works for every eligible $x$.
+\section*{C-level: understand and calculate}
 \begin{enumerate}
-\item 
+\item Write the epsilon--delta definition in symbols and explain
+  which quantity is chosen first, and why $x=a$ is excluded.
+\item For $f(x)=10-2x$, $a=3$, $L=4$ and $\varepsilon=0.06$,
+  find the largest symmetric $\delta$.
+\item Prove $\lim_{x\to-1}(4x+3)=-1$ using the definition.
+\item Let $f(x)=2x+1$ for $x\ne2$, but $f(2)=100$. Find
+  $\lim_{x\to2}f(x)$ and prove it exists.
 \end{enumerate}
-
-\noindent
-You may find the following additional exercises from Section~1.7 helpful.
-\begin{itemize}
-\item[1.7] C-level: ; B-level: ; A-level 
-\end{itemize}
-
+\section*{B-level: estimate and prove}
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item For $f(x)=x^2$ at $a=3$ and $\varepsilon=0.12$:
+  \begin{enumerate}
+  \item Use the derivative to estimate $\delta$.
+  \item Show that the estimate fails by finding a positive $h<\delta$
+    with $(3+h)^2-9\ge0.12$.
+  \item Prove $\lim_{x\to3}x^2=9$ using $|x-3|<1$ to bound $|x+3|$.
+  \end{enumerate}
+\item Prove $\lim_{x\to2}1/x=1/2$ by first restricting $|x-2|<1$.
+  Compare your safe delta with the derivative-based estimate.
+\item Prove $\lim_{x\to0}x^2=0$. Explain why the derivative-based
+  division does not work.
+\end{enumerate}
+\section*{A-level: refine and challenge}
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item For $f(x)=x^2$ at $a=2$, derive the largest symmetric
+  $\delta$ as a function of $\varepsilon>0$. Prove that it works and
+  that any larger value fails.
+\item Let $g(x)=1$ for $x<0$ and $g(x)=3$ for $x>0$. Use the
+  definition to show that there is no two-sided limit at $0$.
+\end{enumerate}
 \end{document}
-

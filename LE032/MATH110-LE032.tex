@@ -364,6 +364,20 @@
   \end{itemize}
 \end{frame}
 
+\begin{frame}{One application: revisiting Section 1.7}
+  Let $f(x)=x^2$ and $|x-2|<1$, with $x\ne2$.
+  The Mean Value Theorem applies on the interval with endpoints $2$ and $x$.
+  For some number $c$ between them,
+  \[
+    |x^2-4|=|f'(c)|\,|x-2|<6|x-2|,
+  \]
+  since $1<c<3$ and $f'(c)=2c$.
+  Given $\varepsilon>0$, $\delta=\min\{1,\varepsilon/6\}$ therefore
+  guarantees $|x^2-4|<\varepsilon$.
+  This is another way of obtaining a safe delta from information about
+  the derivative near the point.
+\end{frame}
+
 \begin{frame}
   \frametitle{Arguing by Contradiction}
   \begin{itemize}[<+->]
