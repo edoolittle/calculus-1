@@ -1,14 +1,16 @@
 # Section 1.7 pilot — instructor review
 
-Sequence: 2.1–2.8 → 1.7 → 3.1. Do not add a separate 2.9 lecture.
+Proposed revised sequence: 2.1–2.8 → Chapter 3 → 1.7 → Chapter 4.
+Revisit limits after students have encountered curve sketching and the Mean
+Value Theorem. Do not add a separate 2.9 lecture.
 The existing dated syllabus and common.tex are intentionally unchanged
 until the new term calendar is confirmed.
 
 ## First review
 - Lecture 1.7: replace stub, including two original TikZ diagrams.
-- Problem Set 1.7: nine questions and worked solutions in C/B/A tiers.
+- Problem Set 1.7: ten questions and worked solutions in C/B/A tiers.
 - Labs/LAB017.tex: first instructor-manual module; 50 minutes, no in-lab quiz.
-- Lecture 3.2: one epsilon–delta application of MVT.
+- Lecture 1.7: one rigorous MVT example; the long Lecture 3.2 is not extended.
 - Targeted corrections in FS02, LE031, LE042 and PS045.
 
 ## Before release
@@ -25,14 +27,15 @@ until the new term calendar is confirmed.
 ## Next Moodle pilot
 - STACK: parameterized linear tolerances, quadratic derivative predictions,
   safe and optimal delta, reciprocal functions, holes, zero derivatives,
-  and nonexistence. Distinguish any valid delta from the largest delta
+  nonexistence, and a derivative-bound application of MVT. Include graphs in
+  worked feedback, with textual explanations. Distinguish any valid delta from the largest delta
   in the answer tests, and include feedback for invalid or zero deltas.
   Test multiple random seeds and boundary values in Moodle.
 - JSXGraph: a labelled epsilon band, delta band, curve, tangent and
   numerical input alternative to dragging. The visual is exploratory,
   not a proof.
 - Glossary: limit, epsilon, delta, neighbourhood, derivative, tangent,
-  absolute value, tolerance and continuity; manually export/import glossary
+  absolute value, triangle inequality, tolerance and continuity; manually export/import glossary
   XML each term.
 - Quiz: unsupervised, available from end of lab until midnight that day.
   Confirm actual lab dates and timing before setting availability.
@@ -44,8 +47,8 @@ until the new term calendar is confirmed.
 1. Repair mathematical and build-blocking errors; complete missing integration
    materials and formula sheet.
 2. Pilot Section 1.7 and validate its instructional sequence with students.
-3. Simplify lengthy MVT materials, without making its epsilon–delta
-   reinforcement more than the one example.
+3. Simplify lengthy MVT materials; put the single epsilon–delta MVT
+   reinforcement in Section 1.7, after Chapter 3.
 4. Expand STACK across course outcomes, with practice and assessment separated.
 5. Convert existing Asymptote figures incrementally to TikZ; use JSXGraph
    for interactive Moodle counterparts and provide nonvisual alternatives.
@@ -59,6 +62,8 @@ until the new term calendar is confirmed.
 
 ## Validation status
 Source-level checks and symbolic differentiation of corrected
-antiderivatives completed. PDF rendering is pending because the execution
-environment lacks a usable pdflatex format and TeX packages. No STACK,
-JSXGraph or Moodle runtime tests have been performed.
+antiderivatives completed. The original pilot PDFs were built locally after
+repairing the TeX configuration; the revised sequence needs another build
+and visual review. STACK XML and mathematical checks are not substitutes for
+Moodle runtime testing. The new graphics need Moodle preview. GitHub Actions
+will provide a repeatable build before publication.

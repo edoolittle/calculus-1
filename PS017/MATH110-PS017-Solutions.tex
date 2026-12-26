@@ -4,7 +4,7 @@
 \input{../common.tex}
 \title{\commonPSTitleZeroOneSeven\ Solutions}
 \author{\commonAuthor}
-\date{After Section 2.8}
+\date{After Chapter 3}
 \begin{document}
 \maketitle
 \section*{C-level}
@@ -59,5 +59,17 @@
   Whatever $\delta>0$ is chosen, $x=-\delta/2$ and $x=\delta/2$
   require $|1-L|<1/2$ and $|3-L|<1/2$. But
   $2=|3-1|\le|3-L|+|1-L|<1$, a contradiction.
+\end{enumerate}
+\section*{Further application of Chapter 3}
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item Since $f'(x)=3x^2$, $|f'(x)|\le27$ on $[1,3]$.
+  Given $\varepsilon>0$, take $\delta=\min\{1,\varepsilon/27\}$.
+  For any $0<|x-2|<\delta$, the polynomial satisfies the Mean Value
+  Theorem hypotheses on the closed interval with endpoints $2$ and $x$.
+  For some $c$ between those endpoints,
+  $|x^3-8|=|f'(c)||x-2|\le27|x-2|<\varepsilon$.
+  Unlike the tangent estimate, the proof bounds the derivative throughout
+  the relevant interval.
 \end{enumerate}
 \end{document}

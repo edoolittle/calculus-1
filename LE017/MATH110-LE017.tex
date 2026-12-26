@@ -6,7 +6,7 @@
 \subtitle{\commonSubtitleZeroOneSeven}
 \author{\commonAuthor}
 \institute{\commonInstitute}
-\date{After Section 2.8}
+\date{After Chapter 3}
 \begin{document}
 \begin{frame}\titlepage\end{frame}
 \section{What does a limit guarantee?}
@@ -131,6 +131,19 @@
   \]
   This proves the limit. Our delta works for every positive epsilon,
   and need not be the largest possible one.
+\end{frame}
+\begin{frame}{The Mean Value Theorem: a rigorous bound}
+  Let $f(x)=x^2$ and $|x-2|<1$, with $x\ne2$.
+  The Mean Value Theorem applies on the interval with endpoints $2$ and $x$.
+  For some $c$ between them,
+  \[
+    |x^2-4|=|f'(c)|\,|x-2|<6|x-2|,
+  \]
+  since $1<c<3$ and $f'(c)=2c$.
+  Given $\varepsilon>0$, $\delta=\min\{1,\varepsilon/6\}$ therefore
+  guarantees $|x^2-4|<\varepsilon$.
+  Compare with the factoring bound. Both work; the MVT uses a bound
+  on the derivative throughout an interval, not just at one point.
 \end{frame}
 \begin{frame}{What if the derivative is zero?}
   For $f(x)=x^2$ at $a=0$, the tangent line is horizontal.
