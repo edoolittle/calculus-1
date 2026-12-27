@@ -1,23 +1,143 @@
-\documentclass{article}
-\usepackage{fullpage}
-\usepackage{longtable}
-\usepackage[aux]{rerunfilecheck}
-
+% Course outline converted from the instructor's Winter 2026 Word outline.
+% Term dates and times are in common.tex. Confirm the provisional assessment
+% dates and registered section numbers before releasing the course.
+% Institutional resource links checked 2026-12-26.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{array}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
 \input{common.tex}
+\hypersetup{pdftitle={MATH 110 Calculus I -- Course Outline -- \commonTermName},
+  pdfauthor={\commonAuthor}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}%
+  {1.6ex plus .3ex minus .2ex}{.8ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
 
-\title{Course Outline for \commonCourse\ \commonTerm}
-\date{\commonDate}
-\author{\commonAuthor}
+% Stable institutional landing pages; update these centrally when needed.
+% The PDF viewer uses physical page numbers: printed page + 5 in 2026--27.
+\newcommand{\calendarURL}{https://www.uregina.ca/registrar/assets/docs/pdf/calendar/2026-2027-u-of-r-undergraduate-calendar.pdf}
+\newcommand{\calendarPage}[2]{\href{\calendarURL\#page=#1}{#2}}
+\newcommand{\catalogueURL}{https://www.uregina.ca/registrar/academic-calendars-and-schedule/course-catalogue.html}
+\newcommand{\scheduleURL}{https://www.uregina.ca/registrar/academic-calendars-and-schedule/academic-schedule.html}
+\newcommand{\moodleURL}{https://urcourses.uregina.ca/}
+\newcommand{\accessibilityURL}{https://www.uregina.ca/accessibility/}
+\newcommand{\proctorURL}{https://urcourses.uregina.ca/guides/student/remote-proctoring}
+\newcommand{\tutoringURL}{https://campioncollege.ca/student-services/math-stats-tutoring/}
 
-\newcommand{\dateOf}[1]{\csname commonDate#1\endcsname}
-\newcommand{\titleOf}[1]{\csname commonTitle#1\endcsname}
-\newcommand{\subtitleOf}[1]{\csname commonSubtitle#1\endcsname}
+\newcommand{\urcourses}{\href{\moodleURL}{UR Courses}}
+\newcommand{\email}[1]{\href{mailto:#1}{#1}}
+% Display the month and day from a full common.tex date, omitting weekday/year.
+\makeatletter
+\newcommand{\shortdate}[1]{\edef\outline@temp{#1}%
+  \expandafter\outline@date\outline@temp\@nil}
+\def\outline@date#1, #2, #3\@nil{#2}
+\makeatother
 
 \begin{document}
-\maketitle
-\thispagestyle{empty}
+\begin{center}
+  {\large First Nations University of Canada\par}
+  Department of Indigenous Knowledge and Science\par
+  \vspace{8pt}
+  {\LARGE\bfseries \commonCourse\par}
+  \vspace{4pt}
+  {\large Course Outline --- \commonTermName\ (\commonTerm)\par}
+  \vspace{2pt}
+  \textit{Working outline; assessment dates are provisional.}
+\end{center}
+\hrule
+\vspace{5pt}
 
-The following syllabus is subject to change.  Please note that the
-syllabus continues on page~2.
+\section*{Instructor and course logistics}
+\begin{tabular}{@{}>{\bfseries}p{1.12in}p{\dimexpr\textwidth-1.12in-2\tabcolsep\relax}@{}}
+Instructor & \commonAuthor \\
+Email & \email{edoolittle@firstnationsuniversity.ca} \\
+Office phone & \href{tel:+13067905950}{+1 (306) 790-5950}, ext.\ 3260 \\
+Office hours & By appointment on Zoom; use Schedule a Meeting in \urcourses. \\
+Course site & \urcourses\ (course materials, announcements, Zoom links, assessments). \\
+Lectures & Tuesdays and Thursdays, \commonLectureTime\; (first lecture: \commonDateZeroOneFour). \\
+Labs & Mondays, \commonLabTime\; (first lab: \commonDateLabZero). \\
+Location & Entirely remote via Zoom; no required campus attendance. See Zoom Classroom and Zoom Lab in \urcourses. \\
+Winter break & \commonWinterBreak; no lectures or labs. See the \href{\scheduleURL}{Academic Schedule}. \\
+Zoom support & \href{tel:+13067905950}{+1 (306) 790-5950}, ext.\ 7777 (urgent Zoom issues). \\
+IT support & \email{it-support@fnuniv.ca}. \\
+Tutoring & \href{\tutoringURL}{Campion College Math/Stats Help Centre} (free tutoring). \\
+\end{tabular}
+
+\textbf{Time zone:} All course times are Saskatchewan time (CST, UTC$-6$) throughout the term.
+
+\section*{Textbook}
+James Stewart, \textit{Calculus}, 9th edition. If you do not plan to take second-year calculus, you may instead use \textit{Single Variable Calculus}, 9th edition. \textbf{Do not buy an Early Transcendentals version.} The textbook is available from \href{https://www.cengage.ca/}{Cengage} and other booksellers. E-book rental (including a 365-day option if continuing to MATH 111), print copies and optional supplementary features may be available.
+
+\section*{Course description and prerequisites}
+An introductory class in the theory and techniques of differentiation and integration of algebraic and trigonometric functions. Topics include limits, optimization, curve sketching, and areas.
+
+Credit may not be received for both MATH 103 and MATH 110.
+
+\textbf{Prerequisite:} Precalculus 30 with at least 75\%, Calculus 30, or MATH 102. Consult the \href{\catalogueURL}{official Course Catalogue} for the applicable term and registration requirements.
+
+\newpage
+\section*{Detailed description}
+This is the first calculus class for students who plan to take more than one calculus class. It is required for students in mathematics, statistics, actuarial science, engineering, and most programs in the Faculty of Science.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\item \textbf{Derivatives:} Limits and continuity, derivatives (including trigonometric functions), implicit differentiation, and antiderivatives.
+\item \textbf{Applications:} Linear approximations, related rates, the Mean Value Theorem, maximum and minimum problems and curve sketching.
+\item \textbf{Integration:} Area, definite integrals, the Fundamental Theorem of Calculus, the method of substitution, and areas between curves.
+\end{itemize}
+
+Textbook sections: 1.4--1.6, 1.8, 2.1--2.8, 3.1--3.5, 3.7, 1.7, 4.1--4.5, and 5.1. Section 1.7 (the precise definition of a limit) will be studied after Chapter 3. See the separate Course Syllabus in \urcourses\ for the week-by-week schedule.
+
+\section*{Evaluation}
+Weekly quizzes and midterms take place online after Monday labs. Quizzes are based on the assigned problem sets, which will be reviewed in the preceding lab. The assessment opens at \commonAssessmentOpen\ (ten minutes after the lab ends) and closes at \commonAssessmentClose\ on the same day. Quizzes take about 30 minutes; midterms are 60 minutes.
+
+You may use your notes, textbook, the UR Courses site and a calculator during quizzes, midterms and the final exam. Do not communicate with anyone other than the instructor during evaluations.
+
+\begin{tabular}{@{}>{\bfseries}p{1.58in}p{\dimexpr\textwidth-2.18in-4\tabcolsep\relax}r@{}}
+\hline
+Assessment & \textbf{Dates / details} & \textbf{Weight} \\
+\hline
+Participation & Online activities and class attendance & 10\% \\
+Weekly quizzes & \shortdate{\commonDateLabOne}, \shortdate{\commonDateLabTwo}; \shortdate{\commonDateLabFour}, \shortdate{\commonDateLabFive}; \shortdate{\commonDateLabSix}, \shortdate{\commonDateLabEight}, \shortdate{\commonDateLabNine}, \shortdate{\commonDateLabTen}; \shortdate{\commonDateLabEleven} & 10\% \\
+Midterm 1 & \commonDateMTOne & 15\% \\
+Midterm 2 & \commonDateMTTwo & 15\% \\
+Final exam & \commonDateFinal, \commonFinalTime. Online (Proctortrack). & 50\% \\
+\hline
+Total & & 100\% \\
+\hline
+\end{tabular}
+
+\smallskip
+Quiz and midterm dates are provisional; check UR Courses for announcements. A grade of NP will be assigned to students who do not write the final exam.
+
+\section*{Attendance and participation}
+Attendance and participation account for 10\% of the final grade: 4 percentage points for class attendance (taken at the beginning of each class), 1 point for participation in student evaluations of the instructor and course, and 5 points for completing a variety of UR Courses activities. Details of the online activities, including prerequisite diagnostic and mastery practice activities, will be posted in UR Courses.
+
+\section*{Assignment policy}
+Problem sets are assigned each class and reviewed in the Monday labs before the quizzes. Quiz questions are closely based on those problem sets. Tests and exam questions require mastery of the same techniques and ideas. Take the problem sets seriously, ask questions in class and lab, and arrange one-on-one help during office hours as needed.
+
+\newpage
+\section*{Test and exam policy}
+There will be no make-up tests for a missed midterm. If you have a legitimate, documented excuse for missing the midterm (such as a medical emergency), the portion of the grade for the missed midterm will be added to the weight of the final exam. Undocumented or insufficiently legitimate excuses for absence from an exam may result in a grade of zero for that exam. There are no make-up final exams except as permitted by your faculty's \calendarPage{65}{deferred examination rules} in the Undergraduate Calendar.
+
+See \calendarPage{67}{Percentage Grades (2026--2027 Undergraduate Calendar, p.~62)} for the meaning of various grades. In practice, out of ten questions on a test, about seven will test routine calculations that all students should be able to do; one question should test above-average performance, one very good performance, and one outstanding performance. A few hard questions testing comprehensive grasp of the subject matter and originality will appear on the midterms and final exam.
+
+\section*{Specialized accommodations}
+Students who require specialized accommodations should contact \href{\accessibilityURL}{Student Accessibility} at the University of Regina (\href{tel:+13063372200}{306-337-2200}; \email{accessibility@uregina.ca}) and discuss their accommodations with the instructor. Please register and arrange accommodations through Student Accessibility; instructors do not have the authority to arrange accommodations independently of that office.
+
+\section*{Honesty and integrity}
+Refer to the \calendarPage{53}{Student Code of Conduct} and \calendarPage{54}{Academic Misconduct} in the 2026--2027 Undergraduate Calendar. Quizzes, tests and examinations are designed for students to demonstrate how well they have mastered the course material. Work presented must therefore be the student's own.
+
+Academic misconduct is dishonest behaviour or attempted dishonest behaviour that contravenes academic honesty. This may include using books, notes, diagrams, electronic devices or other aids during an assessment without explicit permission; copying from other students; communicating with others during the evaluation; commissioning or allowing another person to write a test on one's behalf; communicating advance knowledge of an exam to others; and altering answers on a returned assessment. Suspected cases of academic misconduct will be referred to the Academic Vice-President's office for further investigation.
+
+\section*{Proctortrack}
+This course will use online invigilation software to verify student identity and monitor the final examination. As a result, personal information will be securely and temporarily collected and stored under the legal authority of \textit{The Local Authority Freedom of Information and Protection of Privacy Act}. This includes first and last name, institution name, student number, image, and recordings of the student and computer screen during a proctored exam.
+
+Students should check early in the term that their devices meet the technical requirements and complete the onboarding assessment. Consult the official \href{\proctorURL}{UR Courses Remote Proctoring FAQ} and the \href{https://www.uregina.ca/is/study-off-campus.html}{University's guidance for studying off campus} for current operating-system, memory, browser, webcam, microphone, internet connection and software requirements. These can change: check the official instructions before an exam rather than relying on a fixed list of versions in this outline. Contact the instructor promptly if you face technical or accessibility barriers.
 
 \end{document}
