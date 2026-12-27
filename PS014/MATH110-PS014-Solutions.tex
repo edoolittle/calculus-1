@@ -36,14 +36,14 @@
 	\hline
 	$[1,1.1]$  &  8.7494  & 8.14     & 0.6094     & 0.1        & 6.094 \\
 	\hline
-	$[1,1.01]$ &  8.2026  & 8.14     & 0.0626     & 0.01       & 6.261 \\
+	$[1,1.01]$ &  8.202614 & 8.14 & 0.062614 & 0.01 & 6.2614 \\
 	\hline
-	$[1,1.001]$ & 8.1463  & 8.14     & 0.006278   & 0.001      & 6.278 \\
+	$[1,1.001]$ & 8.14627814 & 8.14 & 0.00627814 & 0.001 & 6.27814 \\
 	\hline
       \end{tabular}
     \end{center}
   \item Based on the above table, we might estimate that the instantaneous
-    velocity of the ball is something like $6.28$ m/s when $t=1$.
+    velocity of the rock is something like $6.28$ m/s when $t=1$.
   \end{enumerate}
 \item This is similar to the previous question, with $t$ replaced by $x$,
   $s$ replaced by $y$, and the average velocity replaced with the slope
@@ -52,7 +52,13 @@
     m  = \frac{\Delta y}{\Delta x} = \frac{y(x)-y(3)}{x-3}
   \end{equation*}
   \begin{enumerate}
-  \item We have the following table of values.
+  \item We have the following table of values. To avoid subtracting nearly
+    equal rounded numbers, we may rationalize the numerator:
+    \[
+      m=\frac{\sqrt{x-2}-1}{x-3}
+       =\frac{1}{\sqrt{x-2}+1},\qquad x\ne3.
+    \]
+    The intermediate decimal values are rounded for display only.
     \begin{center}
       \begin{tabular}{|l|l|l|r|r|r|}
         \hline
@@ -63,23 +69,47 @@
 				             & \multicolumn{1}{|c|}{$\Delta x$} 
 					         & \multicolumn{1}{|c|}{$m$}  \\
 	\hline\hline
-	$3.1$   & 1.0488 & 1      & 0.0488     & 0.100      & 0.4880 \\
+	$3.1$ & 1.048808848 & 1 & 0.048808848 & 0.100 & 0.488088 \\
 	\hline
-	$3.01$  & 1.0050 & 1      & 0.0050     & 0.010      & 0.4988 \\
+	$3.01$ & 1.004987562 & 1 & 0.004987562 & 0.010 & 0.498756 \\
 	\hline
-	$3.001$ & 1.0005 & 1      & 0.0005     & 0.001      & 0.4999 \\
+	$3.001$ & 1.000499875 & 1 & 0.000499875 & 0.001 & 0.499875 \\
 	\hline
-	$2.999$ & 0.9995 & 1      &-0.0005     &-0.001      & 0.5001 \\
+	$2.999$ & 0.999499875 & 1 & -0.000500125 & -0.001 & 0.500125 \\
 	\hline
-	$2.99$  & 0.9950 & 1      &-0.0050     &-0.010      & 0.5013 \\
+	$2.99$ & 0.994987437 & 1 & -0.005012563 & -0.010 & 0.501256 \\
 	\hline
-	$2.9$   & 0.9487 & 1      &-0.0513     &-0.100      & 0.5132 \\
+	$2.9$ & 0.948683298 & 1 & -0.051316702 & -0.100 & 0.513167 \\
 	\hline
       \end{tabular}
     \end{center}
   \item Based on the table, a reasonable guess for the slope of the tangent
-    line would be $0.5000$.  We'll learn later that that is the 
-    correct answer.
+    line would be $0.5000$.  The rationalized expression also tends to $1/2$ from both sides.
+  \end{enumerate}
+\item Since $f(2)=0$, we have
+  \[
+    f(2+h)=(2+h)^2-3(2+h)+2=h+h^2.
+  \]
+  \begin{enumerate}
+  \item The secant slopes are $2$ when $h=1$ and $1/2$ when $h=-1/2$.
+  \item For $h\ne0$, the quotient is $(h+h^2)/h=1+h$.
+  \item The slope approaches $1$ as $h$ approaches zero from either side.
+    The tangent passes through $(2,0)$ and has equation $y=x-2$.
+  \end{enumerate}
+\item The displacement is $12-4=8$ m east; the distance travelled
+  is $12+4=16$ m. Thus the average velocity is $8/12=2/3$ m/s east
+  and the average speed is $16/12=4/3$ m/s.
+  Distance counts all motion, whereas displacement measures the signed
+  net change in position.
+\item
+  \begin{enumerate}
+  \item In the order given, the average velocities are
+    $(4-3.24)/0.2=3.8$, $(4-3.61)/0.1=3.9$,
+    $(4.41-4)/0.1=4.1$, and $(4.84-4)/0.2=4.2$ m/s.
+  \item The estimates from each side suggest approximately $4$ m/s.
+  \item No: measurements at finitely many times cannot determine the
+    limiting behaviour for all nearby times. A model or further
+    mathematical information is necessary for an exact conclusion.
   \end{enumerate}
 \end{enumerate}
 \end{document}
