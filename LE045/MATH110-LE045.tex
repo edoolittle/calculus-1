@@ -1,59 +1,129 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
-\usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{mathptmx,tikz}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroFourFive}
 \subtitle{\commonSubtitleZeroFourFive}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroFourFive}
-
+\tikzset{curve/.style={blue!65!black,very thick},guide/.style={gray,densely dashed},positivearea/.style={fill=blue!15,draw=blue!55!black},neg/.style={fill=orange!25,draw=orange!80!black}}
 \begin{document}
+\begin{frame}\titlepage\end{frame}
 
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}{Substitution reverses the chain rule}
+If $F'=f$ and $g$ is differentiable, the chain rule gives
+\[
+\frac{d}{dx}F(g(x))=f(g(x))g'(x).
+\]
+Thus, with $u=g(x)$ and $du=g'(x)\,dx$,
+\[
+\boxed{\int f(g(x))g'(x)\,dx=\int f(u)\,du=F(g(x))+C.}
+\]
+Work on an interval where all expressions are defined and the chain rule applies.
 \end{frame}
-
-% EJD Complete this slide show
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\begin{frame}{A substitution checklist}
+\begin{enumerate}
+\item Identify the inner expression $u=g(x)$.
+\item Compute $du=g'(x)\,dx$ and account for constants and signs.
+\item Rewrite the entire integrand in $u$, including the differential.
+\item Integrate, then substitute back for indefinite integrals.
+\item Check by differentiating.
+\end{enumerate}
+Do not leave a mixture of $x$ and $u$ in the transformed integral.
 \end{frame}
-
-\section{THIS FILE IS A STUB}
-
-
-\subsection{STUB}
-
-\begin{frame}
-  \frametitle{STUB}
+\begin{frame}{Power of an inner function}
+\[
+\int x^2(x^3+5)^9\,dx
+\]
+Choose $u=x^3+5$, $du=3x^2\,dx$. Then
+\[
+\frac13\int u^9\,du
+=\frac{u^{10}}{30}+C
+=\frac{(x^3+5)^{10}}{30}+C.
+\]
+Differentiate the result: the factor $10\cdot3/30$ becomes 1.
 \end{frame}
-
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~4.5.  After you have finished it,
-  you should try the following additional exercises from Section~4.5:
-  \begin{itemize}
-  \item[4.5]
-    C-level: 1--51; \\
-    B-level: 52--60; \\
-    A-level: 61--66
-  \end{itemize}
+\begin{frame}{A negative sign matters}
+\[
+\int\sin t\,\sec^2(\cos t)\,dt.
+\]
+Choose $u=\cos t$, $du=-\sin t\,dt$. Then
+\[
+-\int\sec^2 u\,du=-\tan u+C
+=-\tan(\cos t)+C.
+\]
+Do not lose the minus sign. Differentiation gives the original integrand.
 \end{frame}
-
-
+\begin{frame}{When the substitution is incomplete}
+\[
+\int x^3\sqrt{x^2+1}\,dx.
+\]
+Let $u=x^2+1$, $du=2x\,dx$; then $x^2=u-1$.
+\[
+\frac12\int (u-1)u^{1/2}\,du
+=\frac15u^{5/2}-\frac13u^{3/2}+C.
+\]
+Replace $u$ by $x^2+1$ to finish.
+\end{frame}
+\begin{frame}{Substitution in a definite integral}
+If $g$ is continuously differentiable and $f$ continuous on the range of $g$,
+\[
+\boxed{\int_a^b f(g(x))g'(x)\,dx
+=\int_{g(a)}^{g(b)}f(u)\,du.}
+\]
+Change both limits along with the variable, or substitute back to $x$ before evaluating at the original limits. Do not mix the two methods.
+\end{frame}
+\begin{frame}{Example: changing limits}
+\[
+\int_0^{\pi/2}\cos x\sin(\sin x)\,dx.
+\]
+Let $u=\sin x$, $du=\cos x\,dx$.
+\[
+x=0\Rightarrow u=0,\qquad x=\pi/2\Rightarrow u=1.
+\]
+Then $\int_0^1\sin u\,du=[-\cos u]_0^1=1-\cos 1$.
+\end{frame}
+\begin{frame}{Decreasing substitutions reverse limits}
+For $a>0$, let $u=a^2-x^2$.
+\[
+\int_0^a x\sqrt{a^2-x^2}\,dx
+=-\tfrac12\int_{a^2}^{0}\sqrt u\,du
+=\tfrac12\int_0^{a^2}\sqrt u\,du=\frac{a^3}{3}.
+\]
+The new limits go from $a^2$ down to 0. Reversing them introduces a second minus sign.
+\end{frame}
+\begin{frame}{Substitution and geometry}
+\begin{columns}\column{.56\textwidth}
+For $u=x^2$, $du=2x\,dx$,
+\[
+\begin{aligned}\int_0^1x\sqrt{1-x^4}\,dx &\\
+=\tfrac12\int_0^1\sqrt{1-u^2}\,du&=\frac\pi8.\end{aligned}
+\]
+The transformed integrand describes the quarter unit circle.
+\column{.44\textwidth}\centering
+\begin{tikzpicture}[x=2.45cm,y=2.45cm]
+\fill[blue!15](0,0)--(1,0)arc(0:90:1)--cycle;
+\draw[->](0,0)--(1.22,0)node[right]{$u$};\draw[->](0,0)--(0,1.18);\draw[curve](1,0)arc(0:90:1);\node[below]at(1,0){$1$};\node[left]at(0,1){$1$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+\begin{frame}{Symmetry as a special substitution}
+If $f$ is continuous on $[-a,a]$ and $a>0$, substituting $u=-x$ shows
+\[
+\int_{-a}^a f(x)\,dx=
+\begin{cases}
+0&f\text{ odd},\\
+2\int_0^a f(x)\,dx&f\text{ even}.
+\end{cases}
+\]
+For example $x\sqrt{4-x^2}$ is odd on $[-2,2]$, so its integral is 0. The negative and positive signed areas cancel.
+\end{frame}
+\begin{frame}{Practice and the next step}
+\begin{itemize}
+\item Work through Problem Set~4.5. Show $u$, $du$, the transformed integral, and either new limits or the back-substitution.
+\item Check indefinite integrals by differentiating.
+\item Next: Section~5.1, area between curves. MATH~111 will build on these techniques with further integration methods.
+\end{itemize}
+\end{frame}
 \end{document}

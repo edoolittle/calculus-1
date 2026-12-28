@@ -1,69 +1,142 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
-\usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{mathptmx,tikz}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroFourThree}
 \subtitle{\commonSubtitleZeroFourThree}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroFourThree}
-
-
+\tikzset{curve/.style={blue!65!black,very thick},guide/.style={gray,densely dashed},positivearea/.style={fill=blue!15,draw=blue!55!black},neg/.style={fill=orange!25,draw=orange!80!black}}
 \begin{document}
+\begin{frame}\titlepage\end{frame}
 
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}{The bridge between derivatives and integrals}
+The two problems that motivated calculus now come together. An integral can define a function whose derivative is the original integrand; an antiderivative can evaluate a definite integral without a sum.
 \end{frame}
-
-% EJD Complete this slide show
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\begin{frame}{The accumulation function}
+\begin{columns}\column{.56\textwidth}
+For continuous $f$, define
+\[
+g(x)=\int_a^x f(t)\,dt.
+\]
+The input $x$ controls the moving upper limit. The integration variable $t$ is not the same role as $x$.
+\column{.44\textwidth}\centering
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+\fill[blue!15](.35,0)--(.35,{.6+.25*.35+.15*.35*.35})--plot[domain=.35:2.25,samples=60](\x,{.6+.25*\x+.15*\x*\x})--(2.25,0)--cycle;
+\draw[->](0,0)--(3.2,0)node[right]{$t$};\draw[->](0,0)--(0,2.75);
+\draw[curve,domain=0:3,samples=80]plot(\x,{.6+.25*\x+.15*\x*\x});
+\draw[guide](.35,0)--(.35,.71);\draw[guide](2.25,0)--(2.25,1.921875);
+\node[below]at(.35,0){$a$};\node[below]at(2.25,0){$x$};\node at(1.4,.5){$g(x)$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\section{THIS FILE IS A STUB}
-
-\subsection{STUB}
-
-\begin{frame}
-  \frametitle{STUB}
+\begin{frame}{Fundamental Theorem of Calculus I}
+If $f$ is continuous on $[a,b]$, then
+\[
+g(x)=\int_a^x f(t)\,dt
+\quad\Longrightarrow\quad
+\boxed{g'(x)=f(x)}\quad (a<x<b).
+\]
+The function $g$ is continuous on the closed interval and differentiable in the interior. In words, differentiating an accumulated integral recovers its rate.
 \end{frame}
-
-
-\section{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item STUB
-  \end{enumerate}
+\begin{frame}{Why is the derivative the integrand?}
+\begin{columns}\column{.56\textwidth}
+For small positive $h$,
+\[
+g(x+h)-g(x)=\int_x^{x+h}f(t)\,dt
+\approx f(x)h.
+\]
+The average height of the narrow strip lies between the minimum and maximum of $f$ there. Both tend to $f(x)$ by continuity. The same argument works for negative $h$ with reversed limits.
+\column{.44\textwidth}\centering
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\fill[blue!18](1.2,0)--(1.2,1.188)--plot[domain=1.2:1.9,samples=40](\x,{.6+.25*\x+.2*\x*\x})--(1.9,0)--cycle;
+\draw[->](0,0)--(3.2,0);\draw[->](0,0)--(0,3);
+\draw[curve,domain=0:2.9,samples=60]plot(\x,{.6+.25*\x+.2*\x*\x});
+\draw[guide](1.2,0)--(1.2,1.188);\draw[guide](1.9,0)--(1.9,1.797);
+\node[below]at(1.2,0){$x$};\node[below]at(1.9,0){$x+h$};
+\draw[<->](1.2,.2)--(1.9,.2);
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~4.3.  After you have finished it,
-  you should try the following additional exercises from Section~4.3:
-  \begin{itemize}
-  \item[4.3]
-    C-level: 1--12, 19--38, 47--48, 53--56; \\
-    B-level: 13--18, 49--52, 57--58; \\
-    A-level: 59--62, 65--78
-  \end{itemize}
+\begin{frame}{Apply FTC I}
+\[
+\frac{d}{dx}\int_1^x(2+t^4)^5\,dt=(2+x^4)^5.
+\]
+No antiderivative calculation needed! A reversed moving limit contributes a minus sign:
+\[
+\frac{d}{dx}\int_x^1\cos\sqrt{t}\,dt=-\cos\sqrt{x}
+\quad(0<x<1).
+\]
 \end{frame}
-
-
+\begin{frame}{Moving bounds and the chain rule}
+For differentiable $u(x),v(x)$ in the interval of continuity,
+\[
+\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt
+ = f(v(x))v'(x)-f(u(x))u'(x).
+\]
+For example,
+\[
+\frac{d}{dx}\int_1^{x^2}\sqrt{1+t^2}\,dt
+=2x\sqrt{1+x^4}.
+\]
+Split at a fixed limit and apply FTC I and the chain rule to both terms.
+\end{frame}
+\begin{frame}{Fundamental Theorem of Calculus II}
+If $f$ is continuous on $[a,b]$ and $F$ is an antiderivative of $f$ on that interval, then
+\[
+\boxed{\int_a^b f(x)\,dx=F(b)-F(a)=[F(x)]_a^b.}
+\]
+Any antiderivative works because additive constants cancel. FTC I says the accumulation function is an antiderivative; by the MVT, two antiderivatives on an interval differ by a constant.
+\end{frame}
+\begin{frame}{Evaluate using FTC II}
+For $f(x)=3+x^{3/2}$,
+\[
+F(x)=3x+\frac25x^{5/2}.
+\]
+Thus
+\[
+\int_0^1(3+x\sqrt{x})\,dx
+=\left[3x+\frac25x^{5/2}\right]_0^1
+=\frac{17}{5}.
+\]
+A trigonometric example:
+\[
+\int_0^{\pi/4}\sec x\tan x\,dx=[\sec x]_0^{\pi/4}=\sqrt2-1.
+\]
+\end{frame}
+\begin{frame}{Check the hypotheses}
+\begin{columns}\column{.56\textwidth}
+Do not evaluate a proper integral across an infinite discontinuity by plugging endpoints into an antiderivative.
+\[
+\int_{-1}^2 \frac4{x^3}\,dx
+\]
+is not a proper Riemann integral; $x=0$ is excluded and the integrand is unbounded. Improper integrals are a later topic.
+\column{.44\textwidth}\centering
+\begin{tikzpicture}[x=1.0cm,y=.32cm]
+\draw[->](-1.8,0)--(2.4,0);\draw[->](0,-5.6)--(0,5.6);\draw[guide](0,-5.6)--(0,5.6);
+\begin{scope}\clip(-1.8,-5.6)rectangle(2.2,5.6);
+\draw[curve,domain=-1.7:-.4,samples=80]plot(\x,{4/(\x*\x*\x)});
+\draw[curve,domain=.4:2.2,samples=80]plot(\x,{4/(\x*\x*\x)});
+\end{scope}
+\node[below right]at(0,0){$0$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+\begin{frame}{Piecewise functions}
+For $f(x)=2$ on $[-2,0]$ and $f(x)=4-x^2$ on $(0,2]$, split at 0.
+\[
+\int_{-2}^2 f(x)\,dx=\int_{-2}^0 2\,dx+\int_0^2(4-x^2)\,dx
+=4+\frac{16}{3}=\frac{28}{3}.
+\]
+The jump does not prevent integrability. Apply FTC II to each continuous piece, using the continuous extension to a boundary if necessary; a single point does not change the integral.
+\end{frame}
+\begin{frame}{Return to the Riemann sum}
+\[
+\lim_{n\to\infty}\frac1n\sum_{i=1}^n\sqrt{\frac{i}{n}}
+=\int_0^1\sqrt{x}\,dx
+=\left[\frac23x^{3/2}\right]_0^1=\frac23.
+\]
+The previously difficult limit is now straightforward. Work through Problem Set~4.3 (especially FTC I versus FTC II).
+\end{frame}
 \end{document}
-

@@ -1,134 +1,130 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
-\usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{mathptmx,tikz}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroFourTwo}
 \subtitle{\commonSubtitleZeroFourTwo}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroFourTwo}
-
-
+\tikzset{curve/.style={blue!65!black,very thick},guide/.style={gray,densely dashed},positivearea/.style={fill=blue!15,draw=blue!55!black},neg/.style={fill=orange!25,draw=orange!80!black}}
 \begin{document}
+\begin{frame}\titlepage\end{frame}
 
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}{Definition of the definite integral}
+Let $f$ be bounded on $[a,b]$, $a<b$. Divide into $n$ equal subintervals, $\Delta x=(b-a)/n$, with $x_i=a+i\Delta x$. Choose $x_i^*\in[x_{i-1},x_i]$.
+\[
+\boxed{\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^n f(x_i^*)\Delta x}
+\]
+provided the sums approach the same finite value uniformly over all sample-point choices. Then $f$ is integrable. Continuous functions and bounded piecewise continuous functions are integrable.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\begin{frame}{Reading the notation}
+\[
+\underbrace{\int_a^b}_{\text{limits of integration}}
+\underbrace{f(x)}_{\text{integrand}}\underbrace{\,dx}_{\text{integration variable}}
+\]
+The integral sign represents accumulation (a limit of sums). The variable inside is a dummy variable:
+\[
+ \int_a^b f(x)\,dx=\int_a^b f(t)\,dt.
+\]
+The definite integral is a number when the limits are fixed, not a function of the dummy variable.
 \end{frame}
-
-
-\section{The Definite Integral}
-
-\subsection{Definite Integrals}
-
-\begin{frame}
-  \frametitle{Definition of a Definite Integral}
-  \begin{itemize}[<+->]
-  % analogy with differentiation
-  \item We have seen expressions like $\ds \lim_{n\to\infty} \sum_{i=1}^n
-    f(x_i^*) \Delta x$ for areas.
-  \item Such expressions show up in other contexts, e.g., calculating
-    work done.
-    They are so common that they have a special notation.
-  \item \textbf{Definition:}  Let $f$ be a function on an interval
-    $[a,b]$.  Divide
-    the interval into equal subintervals of length $\Delta x=(b-a)/n$
-    and let $x_i=a+i\Delta x$ for $i=0,\ldots,n$, so $x_0=a$ and $x_n=b$.
-    Choose any \textbf{sample point} $x_i^*$ in $[x_{i-1},x_i]$.  Then the \textbf{definite integral of $f$
-    from $a$ to $b$ is}
-    \begin{align*}
-      \int_a^b f(x) \; dx = \lim_{n\to\infty} \sum_{i=1}^n f(x_i^*) \Delta x
-    \end{align*}
-    provided the sums approach the same finite value uniformly over all
-    choices of sample points as $n$ increases. In that case $f$ is integrable.
-  \end{itemize}
+\begin{frame}{Signed area is not total area}
+\begin{columns}\column{.55\textwidth}
+If $f$ changes sign, contributions below the axis are negative, above positive.
+\[
+\int_a^b f(x)\,dx=A_+-A_-,
+\]
+where $A_+,A_-$ are nonnegative geometric areas. Total area between the curve and axis is $\int_a^b|f(x)|\,dx=A_++A_-$.
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[x=1.25cm,y=1.0cm]
+\fill[blue!15](0,0)--(1,0)--(0,1)--cycle;
+\fill[orange!25](1,0)--(2,0)--(2,-1)--cycle;
+\draw[->](-.15,0)--(2.5,0)node[right]{$x$};\draw[->](0,-1.25)--(0,1.5)node[above]{$y$};
+\draw[curve](0,1)--(2,-1);\draw[guide](2,0)--(2,-1);\node at(.27,.22){$+$};\node at(1.75,-.25){$-$};
+\node[below]at(1,0){$1$};\node[above]at(2,0){$2$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-% EJD: use Tikz to colourize the important parts.
-\begin{frame}
-  \frame{Notation}
-  \begin{itemize}[<+->]
-  \item The symbol $\int$ is called an integral sign.
-  \item It's an elongated $S$ and stands for the Latin word ``summa'' for
-    sum.
-  \item In the notation $\int_a^b f(x) \; dx$, $f(x)$ is called the
-    \textbf{integrand}.
-  \item $a$ and $b$ are called the \textbf{limits of integration}; $a$
-    is the \textbf{lower limit} and $b$ is the \textbf{upper limit}.
-  \end{itemize}
+\begin{frame}{Riemann sums: signed rectangles}
+For $f(x)=x^2-x$ on $[0,2]$, use right endpoints and $n=4$, so $\Delta x=1/2$.
+\begin{columns}\column{.55\textwidth}
+\[
+R_4=\tfrac12(-\tfrac14+0+\tfrac34+2)
+=\tfrac54.
+\]
+The first sample lies below the axis. The sum estimates signed area, not the sum of absolute areas.
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[x=1.5cm,y=1.1cm]
+\draw[neg](0,0)rectangle(.5,-.25);
+\draw[positivearea](1,0)rectangle(1.5,.75);
+\draw[positivearea](1.5,0)rectangle(2,2);
+\draw[->](-.1,0)--(2.25,0);\draw[->](0,-.6)--(0,2.3);
+\draw[curve,domain=0:2,samples=80]plot(\x,{\x*\x-\x});\foreach \x in {.5,1,1.5,2}{\draw(\x,-.06)--(\x,.06);}
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-% EJD: augment this slide show
-
-\subsection{Evaluating Integrals}
-
-\begin{frame}
-  \frametitle{Evaluating Integrals}
-  \begin{itemize}[<+->]
-  \item EJD
-  \end{itemize}
+\begin{frame}{Exact value from the definition}
+For the same $f(x)=x^2-x$ on $[0,2]$, take $\Delta x=2/n$, $x_i=2i/n$.
+\begin{align*}
+\int_0^2 (x^2-x)\,dx
+&=\lim_{n\to\infty}\sum_{i=1}^n
+ \left(\frac{4i^2}{n^2}-\frac{2i}{n}\right)\frac2n\\
+&=\lim_{n\to\infty}\left[\frac{8n(n+1)(2n+1)}{6n^3}
+ -\frac{4n(n+1)}{2n^2}\right]\\
+&=\frac83-2=\frac23.
+\end{align*}
 \end{frame}
-
-
-\subsection{Properties of Integrals}
-
-\begin{frame}
-  \frametitle{Properties of Integrals}
-  \begin{itemize}[<+->]
-  \item EJD
-  \end{itemize}
+\begin{frame}{Geometry: a quarter circle}
+\begin{columns}\column{.55\textwidth}
+\[
+\int_0^1(x+\sqrt{1-x^2})\,dx
+=\frac12+\frac\pi4.
+\]
+The first term is a triangle with base and height 1; the second is a quarter of a unit circle.
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[x=2.8cm,y=2.8cm]
+\fill[blue!15](0,0)--(1,0)arc(0:90:1)--cycle;
+\draw[->](0,0)--(1.22,0);\draw[->](0,0)--(0,1.22);\draw[curve](1,0)arc(0:90:1);
+\draw[orange!80!black,thick](0,0)--(1,1);\draw[guide](1,0)--(1,1);
+\node[below]at(1,0){$1$};\node[left]at(0,1){$1$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\section{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item 
-    \begin{enumerate}
-    \item Evaluate the Riemann sum for $f(x)=x^2-x$, $0\le x\le 2$ with
-      four subintervals, taking the sample points to be right endpoints.
-      Explain, with the aid of a diagram, what the Riemann sum represents.
-    \item Use the definition of a definite integral (with right enpoints)
-      to calculate the value of the integral
-      $\ds \int_0^2 (x^2-x) \; dx$.
-    \end{enumerate}
-  \item Evaluate
-    $\ds \int_0^1 \left( x+\sqrt{1-x^2}\right) \; dx$
-    by interpreting it in terms of areas.
-  \item If $\ds \int_0^6 f(x) \; dx = 10$ and
-    $\ds \int_0^4 f(x) \; dx = 7$, find $\ds \int_4^6 f(x) \; dx$.
-  \end{enumerate} 
+\begin{frame}{Properties of the definite integral}
+\[
+\begin{aligned}
+\int_a^b(cf+dg)\,dx&=c\int_a^b f\,dx+d\int_a^b g\,dx,\\
+\int_a^b f\,dx&=\int_a^c f\,dx+\int_c^b f\,dx,\\
+\int_b^a f\,dx&=-\int_a^b f\,dx,\qquad
+\int_a^a f\,dx=0,\\
+\int_a^b k\,dx&=k(b-a).
+\end{aligned}
+\]
+These follow from the definition (for integrable functions); reversed bounds are defined by the sign rule.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~4.2.  After you have finished it,
-  you should try the following additional exercises from Section~4.2:
-  \begin{itemize}
-  \item[4.2]
-    C-level: 1--8, 17--30, 33--51; \\
-    B-level: 52--64; \\
-    A-level: 65--75
-  \end{itemize}
+\begin{frame}{Example: splitting and reversing}
+Suppose $\int_0^6 f(x)\,dx=10$ and $\int_0^4 f(x)\,dx=7$. Then
+\[
+ \int_4^6 f(x)\,dx=10-7=3,
+ \quad \int_6^4 f(x)\,dx=-3.
+\]
+Similarly, $\int_4^6 (2f(x)+1)\,dx=2(3)+(6-4)=8$.
 \end{frame}
+\begin{frame}{Comparison and bounds}
+If $a<b$ and $m\le f(x)\le M$ on $[a,b]$, then
+\[
+ m(b-a)\le\int_a^b f(x)\,dx\le M(b-a).
+\]
+More generally if $f(x)\le g(x)$ throughout the interval, then $\int_a^b f\,dx\le\int_a^b g\,dx$. In particular a nonnegative integrand has a nonnegative integral.
+\medskip
 
+For $1\le x^2\le4$ on $[1,2]$, the integral lies between 1 and 4.
+\end{frame}
+\begin{frame}{Practice}
+Use Problem Set~4.2 to move between a Riemann sum, a definite integral and an area; distinguish signed and total area; use rules before resorting to a limit.
+\medskip
 
+Textbook C-level: 1--8, 17--30, 33--51.
+\end{frame}
 \end{document}
-
