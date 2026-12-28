@@ -3,6 +3,7 @@
 \usepackage{amsmath}
 \usepackage{multicol}
 \usepackage{mathptmx}
+\usepackage{tikz}
 \usepackage[aux]{rerunfilecheck}
 
 \newcommand{\ds}{\displaystyle}
@@ -51,7 +52,7 @@ you study.  \emph{You do not need to hand in solutions to these
 %%   \end{enumerate}
 \item (Based on 2.2.19--29) % FIXME new probs
   Find the derivatives of the following functions from first principles.
-  State the domain of the function and the domain of the derivative.
+  State the domain of each function and of its finite two-sided derivative.
   \begin{multicols}{4}
   \begin{enumerate}
   \item $\ds f(x)=\frac{3}{2}x^2-x+\frac{37}{10} \vphantom{\frac{3}{\sqrt{t}}}$
@@ -72,8 +73,8 @@ you study.  \emph{You do not need to hand in solutions to these
 %%   and explain your choices.
 \item (Based on 2.2.51--53)
   Given $\ds f(x) = x^2-6x+5$, use the definition of derivative to find
-  $\ds f'(x)$, $\ds f''(x)$, $\ds f'''(x)$, and $\ds f^{(4)}(x)$.  Graph
-  $f$, $f'$, $f''$, and $f'''$ on a common screen.  Are the graphs consistent
+  $\ds f'(x)$, $\ds f''(x)$, $\ds f'''(x)$, and $\ds f^{(4)}(x)$.  Sketch or graph
+  $f$, $f'$, $f''$, and $f'''$ on shared or vertically aligned axes.  Are the graphs consistent
   with the geometric interpretations of these derivatives?
 \item (Based on 2.2.16)
   Make a careful sketch of the graph of $f(x)=\cos x$ and below it sketch the
@@ -81,23 +82,41 @@ you study.  \emph{You do not need to hand in solutions to these
 \item (Based on 2.2.43--44)
   Graph the function $\ds f(x)=x^{2/3}$.  Zoom in repeatedly, first toward
   the point $\ds (8,4)$ and then toward the origin.  What is different about the
-  behavior of $\ds f$ in the vicinity of those two points?  What do you conclude
-  about the differentiability of $\ds f$?
+  behavior of $\ds f$ in the vicinity of those two points?  What does this suggest about differentiability? Verify your conclusion at both points using difference quotients.
 \item (Based on 2.2.57--60)
   Show that the function $\ds f(x)=|x|-x$ is not differentiable at $\ds x=0$.
   Find a formula for $\ds f'(x)$ and sketch its graph.
 \item (Based on 2.2.55--56)
   Let $f(x)=\sqrt[3]{x}$.
   \begin{enumerate}
-  \item If $a\ne 0$, find $f'(a)$ using the power rule for derivatives.
+  \item If $a\ne 0$, find $f'(a)$ from first principles (use the difference of cubes).
   \item Show that $f'(0)$ does not exist.
   \item Show that $f(x)$ has a vertical tangent at $(0,0)$.
   \end{enumerate}
 \item (Based on 2.2.65)
   Let $l$ be the tangent line to the curve $\ds y=x^2-3x+3$ at the point 
   $\ds (1,1)$ on the curve.  The \textit{angle of inclination} of $l$ is
-  the angle $\phi$ that $l$ makes with the positive direction of the $x$-axis.
-  Calculate $\phi$ in radians correct to two decimal points.
+  the counterclockwise angle $\phi$ measured from the positive $x$ direction,
+  with $0\le\phi<\pi$. Calculate $\phi$ in radians to two decimal places.
+\clearpage
+\item The graph of $f$ below includes tangent segments at $x=-1,0,1$.
+  Estimate $f'(-1)$, $f'(0)$, $f'(1)$ from the graph. Sketch a possible
+  graph of $f'$ using the signs and approximate magnitudes of slopes.
+  \begin{center}
+  \begin{tikzpicture}[x=1.55cm,y=1.35cm]
+    \draw[gray!24,step=.5](-2,-1)grid(2,1);
+    \draw[->](-2.15,0)--(2.25,0)node[right]{$x$};
+    \draw[->](0,-1.1)--(0,1.15)node[above]{$y$};
+    \foreach \a in {-2,-1,1,2}{\draw(\a,.04)--(\a,-.04)node[below]{$\a$};}
+    \foreach \a in {-1,1}{\draw(.04,\a)--(-.04,\a)node[left]{$\a$};}
+    \draw[blue!65!black,very thick,domain=-2:2,samples=100]plot(\x,{(\x*\x*\x)/3-\x});
+    \draw[red!70!black,dashed,thick](-1.35,2/3)--(-.65,2/3);
+    \draw[red!70!black,dashed,thick](-.5,.5)--(.5,-.5);
+    \draw[red!70!black,dashed,thick](.65,-2/3)--(1.35,-2/3);
+    \foreach \a in {-1,0,1}{\fill(\a,{\a^3/3-\a})circle(1.5pt);}
+    \node[blue!65!black,above right]at(1.65,-.15){$f$};
+  \end{tikzpicture}
+  \end{center}
 \end{enumerate}
 
 \noindent
