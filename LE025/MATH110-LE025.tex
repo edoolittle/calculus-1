@@ -6,6 +6,7 @@
 
 \usepackage{mathptmx}
 \usepackage{multirow}
+\usepackage{tikz}
 
 \newcommand{\ds}{\displaystyle}
 
@@ -57,76 +58,78 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}
-  \frametitle{Identifying a Composition of Functions}
+\begin{frame}{Identifying a Composition of Functions}
   \begin{itemize}[<+->]
-  \item Before we get into derivatives, however, it might be a good
-    idea to better understand when we have a composition of 
-    functions.
-  \item Compositions of functions will seldom, if ever, be presented
-    in a form like $f\circ g$ where $f$ and $g$ are immediately
-    obvious.  Instead, we will have to find $f$ and $g$.
-  \item Consider $h(x)=\sin(2x+\pi)$.  We read the expression on the right
-    as
-    \begin{center}
-      the sine of two x plus pi
-    \end{center}
-    The separator between $f$ and $g$ is usually the word `of'.  In this
-    case $f(u)=\sin u$ and $g(x) = 2x+\pi$.
-  \item Another way of thinking of it is that $g(x)=2x+\pi$ is the `inner
-    function', i.e., the function inside brackets.  So $f(u)=\sin u$ is
-    the outer function.  The $u$ is just a placeholder.
+  \item In $h(x)=\sin(2x+\pi)$, read the expression as
+    the sine \emph{of} $2x+\pi$.
+  \item The word of suggests a composition:
+    \[
+      f(u)=\sin u,\qquad g(x)=2x+\pi.
+    \]
+  \item The inner function $g$ is evaluated first. Its output is the
+    input of the outer function $f$. The $u$ is a placeholder.
+  \item Try it with $h(x)=(x^2+1)^5$.
   \end{itemize}
 \end{frame}
 
 
 \subsection{Derivation of the Chain Rule}
 
-\begin{frame}
-  \frametitle{Derivation of the Chain Rule}
-  \begin{itemize}[<+->]
-  \item We want to differentiate $f(g(x))$.
-  \item Recall that we can write
-    \begin{align*}
-      f(u+du) &= f(u) + f'(u) du + \cdots \\
-      g(x+dx) &= g(x) + g'(x) dx + \cdots
-    \end{align*}
-    where $\cdots$ represents terms with factors of $du^2$ and $dx^2$.
-  \item Letting $u=g(x)$, $du=g'(x)dx$, we have
-    \begin{align*}
-      f\left(g(x+dx)\right) 
-      \uncover<+->{&= f\left(g(x)+g'(x)dx+\cdots\right) \\}%
-      \uncover<+->{&= f(u+du) }%
-      \uncover<+->{ = f(u) + f'(u) du + \cdots \\}%
-      \uncover<+->{&= f\left(g(x)\right) + f'\left(g(x)\right) g'(x) dx 
-        + \cdots}%
-    \end{align*}
-  \item This suggests that the derivative of $f(g(x))$ is 
-    $f'(g(x)) \cdot g'(x)$.
-  \item The result is proven in the textbook, but you should skip the
-    proof unless you are majoring in math.
-  \end{itemize}
+\begin{frame}{Why the rates multiply}
+  Suppose $u=g(x)$ and $y=f(u)$, with both functions differentiable
+  at the relevant inputs.
+  \begin{center}
+  \begin{tikzpicture}[>=stealth]
+    \node[draw,rounded corners,minimum width=1.5cm,minimum height=.8cm] (x) at (0,0) {$x$};
+    \node[draw,rounded corners,minimum width=2cm,minimum height=.8cm] (u) at (3.4,0) {$u=g(x)$};
+    \node[draw,rounded corners,minimum width=2cm,minimum height=.8cm] (y) at (6.8,0) {$y=f(u)$};
+    \draw[->,thick,blue!65!black] (x)--node[above]{$g$}node[below]{$g'(x)$}(u);
+    \draw[->,thick,blue!65!black] (u)--node[above]{$f$}node[below]{$f'(u)$}(y);
+    \draw[->,thick] (x.south) to[bend right=30] node[below]{$f'(g(x))g'(x)$}(y.south);
+  \end{tikzpicture}
+  \end{center}
+  For a small change $h$ in $x$, the change in $u$ is approximately
+  $g'(x)h$. The change in $y$ is approximately $f'(u)g'(x)h$.
+  Dividing by $h$ suggests
+  \[
+    (f\circ g)'(x)=f'(g(x))g'(x).
+  \]
 \end{frame}
 
-\begin{frame}
-  \frametitle{The Chain Rule in Newton and Leibniz Notation}
-  \begin{itemize}[<+->]
-  \item In summary, the chain rule in Newton notation is 
-    \begin{align*}
-      (f \circ g)'(x) = f'(g(x)) \cdot g'(x)
-    \end{align*}
-  \item The derivative of a composition is the derivative of the outer function
-    evaluated at the inner function, times the derivative of the inner function.
-  \item The chain rule in Leibniz notation is
-    \begin{align*}
-      \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
-    \end{align*}
-  \item In the Leibniz rule, $y$ and $u$ have changing meanings.
-  \item The way I personally think of the chain rule is
-    \begin{align*}
-      \frac{d}{dx} f(g(x)) = f'(g(x)) \cdot \frac{d}{dx} g(x)
-    \end{align*}
-  \end{itemize}
+\begin{frame}{Justification (optional)}
+  Put $u=g(x)$ and $v=g(x+h)-g(x)$. Differentiability gives a function
+  \[
+    A(v)=\begin{cases}
+    (f(u+v)-f(u))/v,&v\ne0,\\
+    f'(u),&v=0.
+    \end{cases}
+  \]
+  As $v\to0$, $A(v)\to f'(u)$, by the definition of the derivative.
+  For $h\ne0$,
+  \[
+  \frac{f(g(x+h))-f(g(x))}{h}=A(v)\frac{g(x+h)-g(x)}{h}.
+  \]
+  Since differentiability of $g$ implies continuity, $v\to0$ as $h\to0$.
+  The two factors tend to $f'(u)$ and $g'(x)$, respectively.
+  This proof also works when $v=0$ for some nonzero $h$.
+\end{frame}
+
+\begin{frame}{The Chain Rule: Two Notations}
+  If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$:
+  \begin{block}{Prime notation}
+  \[
+    (f\circ g)'(x)=f'(g(x))\,g'(x).
+  \]
+  Differentiate the outer function, evaluate at the inner function,
+  and multiply by the inner derivative.
+  \end{block}
+  \begin{block}{Leibniz notation}
+  With $y=f(u)$ and $u=g(x)$,
+  \[
+    \frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.
+  \]
+  The first factor is evaluated at $u=g(x)$.
+  \end{block}
 \end{frame}
 
 
@@ -179,13 +182,13 @@
   \item A common special case of the chain rule is when the outer function
     is a power function of the form $u^p$.
   \item The previous example $y= (\cos x)^3$ was of this form.
-  \item Another example is $h(x) = (3x+2)^{2.5}$, with derivative
+  \item Another example is $h(x) = (3x+2)^{5/2}$, for $x>-2/3$, with derivative
     \begin{align*}
-      h'(x)&=2.5(3x+2)^{1.5} \cdot \frac{d}{dx} (3x+2)
-      = 2.5(3x+2)^{1.5} \cdot 3 \\
-      &= 7.5 (3x+2)^{1.5}
+      h'(x)&=\tfrac52(3x+2)^{3/2} \cdot \frac{d}{dx} (3x+2)
+      = \tfrac52(3x+2)^{3/2} \cdot 3 \\
+      &= \tfrac{15}{2}(3x+2)^{3/2}
     \end{align*}
-  \item The special case power-chain rule can be written
+  \item Where the power function and $g$ are differentiable, the power-chain rule is
     \begin{align*}
       \frac{d}{dx} [g(x)]^p = p [g(x)]^{p-1} \cdot \frac{d}{dx} g(x)
     \end{align*}
@@ -194,9 +197,10 @@
 
 \begin{frame}
   \frametitle{Longer Chains of Functions}
+  \small
   \begin{itemize}[<+->]
   \item Consider the function $y=\sin(\cos(\tan x))$, which is a 
-    chain of three functions.
+    chain of three functions, where $\cos x\ne0$.
   \item First, $\sin$ is the outer function, $\cos(\tan x)$ is the 
     inner function:
     \begin{align*}
@@ -207,12 +211,50 @@
       \uncover<+->{&= \cos(\cos(\tan x)) \cdot -\sin(\tan x) \cdot
         \sec^2 x}%
     \end{align*}
-  \item If you have a function of the form $y=\cos^3 x^2$, you might try
+  \item If you have a function of the form $y=[\cos(x^2)]^3$, you might try
     re-writing it before applying the chain rule.
-  \item $y = f(\cos (h(x)))$ where $f(u)=u^3$ and $h(x)=x^2$.
+  \item $y = f(\cos (h(x)))$ where $f(u)=u^3$ and $h(x)=x^2$. Thus $y^{\prime}=-6x\cos^2(x^2)\sin(x^2)$.
   \end{itemize}
 \end{frame}
 
+
+\begin{frame}{Same height, different rate}
+  Compare $y=\sin x$ and $y=\sin(3x)$ near zero.
+  \begin{center}
+  \begin{tikzpicture}[x=2.4cm,y=1.25cm]
+    \draw[->](-1.65,0)--(1.75,0)node[right]{$x$};
+    \draw[->](0,-1.3)--(0,1.45)node[above]{$y$};
+    \draw[gray,dotted](-1.6,1)--(1.6,1);
+    \draw[gray,dotted](-1.6,-1)--(1.6,-1);
+    \node[left]at(0,1){$1$};\node[left]at(0,-1){$-1$};
+    \draw[blue!65!black,very thick,domain=-1.57:1.57,samples=120]plot(\x,{sin(deg(\x))});
+    \draw[red!75!black,very thick,dashed,domain=-1.57:1.57,samples=120]plot(\x,{sin(deg(3*\x))});
+    \draw[blue!65!black,thick,dotted](-.65,-.65)--(.65,.65);
+    \draw[red!75!black,thick,dashdotted](-.4,-1.2)--(.4,1.2);
+    \fill(0,0)circle(1.6pt);
+    \node[blue!65!black]at(1.25,1.25){$\sin x$};
+    \node[red!75!black]at(-1.18,1.25){$\sin(3x)$};
+    \node[below]at(-1.57,0){$-\pi/2$};
+    \node[above]at(1.57,0){$\pi/2$};
+  \end{tikzpicture}
+  \end{center}
+  At zero, the solid curve has slope 1 and the dashed curve has slope 3.
+  The chain rule accounts for the horizontal compression:
+  $(\sin(3x))'=3\cos(3x)$.
+\end{frame}
+
+\begin{frame}{Which rule comes first?}
+  Look at the last operation used to build the expression.
+  \begin{align*}
+    ((x^2+1)^4)'&=4(x^2+1)^3(2x) &&\text{chain first},\\
+    (x\sin(2x))'&=\sin(2x)+2x\cos(2x) &&\text{product first},\\
+    \left(\frac{\sin(2x)}{x}\right)'&=
+       \frac{2x\cos(2x)-\sin(2x)}{x^2} &&\text{quotient first}.
+  \end{align*}
+  In the quotient example, $x\ne0$.
+  A product or quotient may contain compositions, so use the chain
+  rule within the product or quotient rule.
+\end{frame}
 
 \subsection{Examples and Exercises}
 
