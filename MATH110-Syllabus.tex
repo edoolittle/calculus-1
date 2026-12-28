@@ -1,78 +1,68 @@
-\documentclass{article}
-\usepackage{fullpage}
-\usepackage{longtable}
-\usepackage[aux]{rerunfilecheck}
-
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{array,mathptmx}
 \input{common.tex}
-
-\title{Syllabus for \commonCourse\ \commonTerm}
-\date{\commonDate}
-\author{\commonAuthor}
-
-\newcommand{\dateOf}[1]{\csname commonDate#1\endcsname}
-\newcommand{\titleOf}[1]{\csname commonTitle#1\endcsname}
-\newcommand{\subtitleOf}[1]{\csname commonSubtitle#1\endcsname}
-
+\setlength{\parindent}{0pt}
+\newcommand{\heading}[1]{{\Large\bfseries MATH 110 Calculus I \hfill DRAFT\par}
+\medskip{\large Syllabus \quad \commonTermName\hfill #1\par}
+\smallskip \commonAuthor\quad Sections \commonSections\quad All times are Saskatchewan time.\par\medskip}
+\newcommand{\starttable}{\par\medskip\small\renewcommand{\arraystretch}{1.34}\begin{tabular}{@{}p{.285\linewidth}p{.145\linewidth}p{.505\linewidth}@{}}
+\hline\textbf{Date}&\textbf{Event}&\textbf{Topic or milestone}\\\hline}
+\newcommand{\topic}[2]{\csname commonDate#1\endcsname & #2 & \csname commonSubtitle#1\endcsname\\}
+\newcommand{\lab}[2]{\csname commonDate#1\endcsname & Lab & \textbf{#2}\\}
 \begin{document}
-\maketitle
-%\thispagestyle{empty}
-
-The following syllabus is subject to change.  Please note that the
-syllabus continues on page~2.
-
-\begin{longtable}[H]{|r|l|p{0.38\textwidth}|}
-  \hline       \textbf{Date} & \textbf{Event} & \textbf{Details} \\
-  \hline       \endfirsthead
-  \hline       \textbf{Date} & \textbf{Event} & \textbf{Details} \\
-  \hline
-  \endhead
-  \dateOf{\commonEventNegativeOne} & \titleOf{\commonEventNegativeOne} & \subtitleOf{\commonEventNegativeOne} \\ \hline
-  \dateOf{\commonEventZeroZeroOne} & \titleOf{\commonEventZeroZeroOne} & \subtitleOf{\commonEventZeroZeroOne} \\ \hline
-  \dateOf{\commonEventZeroZeroA} & \titleOf{\commonEventZeroZeroA} & \subtitleOf{\commonEventZeroZeroA} \\ \hline
-  \dateOf{\commonEventZeroZeroB} & \titleOf{\commonEventZeroZeroB} & \subtitleOf{\commonEventZeroZeroB} \\ \hline
-  \dateOf{\commonEventZeroZeroC} & \titleOf{\commonEventZeroZeroC} & \subtitleOf{\commonEventZeroZeroC} \\ \hline
-  \dateOf{\commonEventZeroZeroD} & \titleOf{\commonEventZeroZeroD} & \subtitleOf{\commonEventZeroZeroD} \\ \hline
-  \dateOf{\commonEventZeroOneOne} & \titleOf{\commonEventZeroOneOne} & \subtitleOf{\commonEventZeroOneOne} \\ \hline
-  \dateOf{\commonEventZero} & \titleOf{\commonEventZero} & \subtitleOf{\commonEventZero} \\ \hline
-  \dateOf{\commonEventOne} & \titleOf{\commonEventOne} & \subtitleOf{\commonEventOne} \\ \hline
-  \dateOf{\commonEventTwo} & \titleOf{\commonEventTwo} & \subtitleOf{\commonEventTwo} \\ \hline
-  \dateOf{\commonEventThree} & \titleOf{\commonEventThree} & \subtitleOf{\commonEventThree} \\ \hline
-  \dateOf{\commonEventFour} & \titleOf{\commonEventFour} & \subtitleOf{\commonEventFour} \\ \hline
-  \dateOf{\commonEventFive} & \titleOf{\commonEventFive} & \subtitleOf{\commonEventFive} \\ \hline
-  \dateOf{\commonEventSix} & \titleOf{\commonEventSix} & \subtitleOf{\commonEventSix} \\ \hline
-  \dateOf{\commonEventSeven} & \titleOf{\commonEventSeven} & \subtitleOf{\commonEventSeven} \\ \hline
-  \dateOf{\commonEventEight} & \titleOf{\commonEventEight} & \subtitleOf{\commonEventEight} \\ \hline
-  \dateOf{\commonEventNine} & \titleOf{\commonEventNine} & \subtitleOf{\commonEventNine} \\ \hline
-  \dateOf{\commonEventTen} & \titleOf{\commonEventTen} & \subtitleOf{\commonEventTen} \\ \hline
-  \dateOf{\commonEventEleven} & \titleOf{\commonEventEleven} & \subtitleOf{\commonEventEleven} \\ \hline
-  \dateOf{\commonEventTwelve} & \titleOf{\commonEventTwelve} & \subtitleOf{\commonEventTwelve} \\ \hline
-  \dateOf{\commonEventThirteen} & \titleOf{\commonEventThirteen} & \subtitleOf{\commonEventThirteen} \\ \hline
-  \dateOf{\commonEventFourteen} & \titleOf{\commonEventFourteen} & \subtitleOf{\commonEventFourteen} \\ \hline
-  \dateOf{\commonEventFifteen} & \titleOf{\commonEventFifteen} & \subtitleOf{\commonEventFifteen} \\ \hline
-  \dateOf{\commonEventSixteen} & \titleOf{\commonEventSixteen} & \subtitleOf{\commonEventSixteen} \\ \hline
-  \dateOf{\commonEventSeventeen} & \titleOf{\commonEventSeventeen} & \subtitleOf{\commonEventSeventeen} \\ \hline
-  \dateOf{\commonEventEighteen} & \titleOf{\commonEventEighteen} & \subtitleOf{\commonEventEighteen} \\ \hline
-  \dateOf{\commonEventNineteen} & \titleOf{\commonEventNineteen} & \subtitleOf{\commonEventNineteen} \\ \hline
-  \dateOf{\commonEventTwenty} & \titleOf{\commonEventTwenty} & \subtitleOf{\commonEventTwenty} \\ \hline
-  \dateOf{\commonEventTwentyOne} & \titleOf{\commonEventTwentyOne} & \subtitleOf{\commonEventTwentyOne} \\ \hline
-  \dateOf{\commonEventTwentyTwo} & \titleOf{\commonEventTwentyTwo} & \subtitleOf{\commonEventTwentyTwo} \\ \hline
-  \dateOf{\commonEventTwentyThree} & \titleOf{\commonEventTwentyThree} & \subtitleOf{\commonEventTwentyThree} \\ \hline
-  \dateOf{\commonEventTwentyFour} & \titleOf{\commonEventTwentyFour} & \subtitleOf{\commonEventTwentyFour} \\ \hline
-  \dateOf{\commonEventTwentyFive} & \titleOf{\commonEventTwentyFive} & \subtitleOf{\commonEventTwentyFive} \\ \hline
-  \dateOf{\commonEventTwentySix} & \titleOf{\commonEventTwentySix} & \subtitleOf{\commonEventTwentySix} \\ \hline
-  \dateOf{\commonEventTwentySeven} & \titleOf{\commonEventTwentySeven} & \subtitleOf{\commonEventTwentySeven} \\ \hline
-  \dateOf{\commonEventTwentyEight} & \titleOf{\commonEventTwentyEight} & \subtitleOf{\commonEventTwentyEight} \\ \hline
-  \dateOf{\commonEventTwentyNine} & \titleOf{\commonEventTwentyNine} & \subtitleOf{\commonEventTwentyNine} \\ \hline
-  \dateOf{\commonEventThirty} & \titleOf{\commonEventThirty} & \subtitleOf{\commonEventThirty} \\ \hline
-  \dateOf{\commonEventThirtyOne} & \titleOf{\commonEventThirtyOne} & \subtitleOf{\commonEventThirtyOne} \\ \hline
-  \dateOf{\commonEventThirtyTwo} & \titleOf{\commonEventThirtyTwo} & \subtitleOf{\commonEventThirtyTwo} \\ \hline
-  \dateOf{\commonEventThirtyThree} & \titleOf{\commonEventThirtyThree} & \subtitleOf{\commonEventThirtyThree} \\ \hline
-  \dateOf{\commonEventThirtyFour} & \titleOf{\commonEventThirtyFour} & \subtitleOf{\commonEventThirtyFour} \\ \hline
-  \dateOf{\commonEventThirtyFive} & \titleOf{\commonEventThirtyFive} & \subtitleOf{\commonEventThirtyFive} \\ \hline
-  \dateOf{\commonEventThirtySix} & \titleOf{\commonEventThirtySix} & \subtitleOf{\commonEventThirtySix} \\ \hline
-  \dateOf{\commonEventThirtySeven} & \titleOf{\commonEventThirtySeven} & \subtitleOf{\commonEventThirtySeven} \\ \hline
-  \dateOf{\commonEventThirtyEight} & \titleOf{\commonEventThirtyEight} & \subtitleOf{\commonEventThirtyEight} \\ \hline
-  \dateOf{\commonEventThirtyNine} & \titleOf{\commonEventThirtyNine} & \subtitleOf{\commonEventThirtyNine} \\ \hline
-\end{longtable}
-
+\heading{January and February}
+Lectures meet Tuesdays and Thursdays, \commonLectureTime\ Monday labs run \commonLabTime\ Online quizzes and midterms open at \commonAssessmentOpen\ and close at \commonAssessmentClose\ on the listed Monday. Check UR Courses for changes.
+\starttable
+\commonDateLabNegativeOne & Online & Proposed opening of prerequisite review and diagnostic. Work independently.\\
+\topic{ZeroOneFour}{1.4}
+\lab{LabZero}{Prerequisite review and STACK onboarding}
+\topic{ZeroOneFive}{1.5}
+\topic{ZeroOneSix}{1.6}
+\lab{LabOne}{Quiz 1}
+\topic{ZeroOneEight}{1.8}
+\topic{ZeroTwoOne}{2.1}
+\lab{LabTwo}{Quiz 2}
+\topic{ZeroTwoTwo}{2.2}
+\topic{ZeroTwoThree}{2.3}
+\lab{MTOne}{Midterm 1}
+\topic{ZeroTwoFour}{2.4}
+\topic{ZeroTwoFive}{2.5}
+\lab{LabFour}{Quiz 3}
+\topic{ZeroTwoSix}{2.6}
+\topic{ZeroTwoSeven}{2.7}
+\commonWinterBreak & Break & No lectures or labs.\\
+\lab{LabFive}{Quiz 4}
+\topic{ZeroTwoEight}{2.8}
+\topic{ZeroThreeOne}{3.1}
+\hline\end{tabular}
+\par\bigskip\normalsize\textbf{Online review.} Sections 0.1, 0.A--0.D and 1.1 cover algebra, inequalities, coordinate geometry, quadratic graphs, trigonometry and functions. Use your diagnostic results to decide what to review.
+\newpage
+\heading{March and April}
+Section 1.7 follows Chapter 3. We will use our experience with derivatives and graphs to revisit the precise definition of a limit.
+\starttable
+\lab{LabSix}{Quiz 5}
+\topic{ZeroThreeTwo}{3.2}
+\topic{ZeroThreeThree}{3.3}
+\lab{MTTwo}{Midterm 2}
+\topic{ZeroThreeFour}{3.4}
+\topic{ZeroThreeFive}{3.5}
+\lab{LabEight}{Quiz 6}
+\topic{ZeroThreeSeven}{3.7}
+\topic{ZeroOneSeven}{1.7}
+\lab{LabNine}{Quiz 7}
+\topic{ZeroFourOne}{4.1}
+\topic{ZeroFourTwo}{4.2}
+\lab{LabTen}{Quiz 8}
+\topic{ZeroFourThree}{4.3}
+\topic{ZeroFourFour}{4.4}
+\lab{LabEleven}{Quiz 9}
+\topic{ZeroFourFive}{4.5}
+\topic{ZeroFiveOne}{5.1}
+\topic{LabTwelve}{Review lab}
+\commonDateFinalClass & Review & Optional review class, \commonLectureTime\\
+\commonDateFinal & \textbf{Final exam} & \textbf{\commonFinalTime}. Online, comprehensive.\\
+\hline\end{tabular}
+\par\bigskip\normalsize See the course outline for grading, assessment rules and exam arrangements. Check UR Courses for updates to this draft schedule.
 \end{document}
+
