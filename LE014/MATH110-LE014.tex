@@ -25,6 +25,67 @@
 \date{\commonDateZeroOneFour}
 
 
+% Keep the axes fixed across successive overlays.
+\newcommand{\linePlot}[1]{%
+  \begin{tikzpicture}[x=.48cm,y=.48cm,font=\tiny]
+    \draw[->] (-1,0)--(5.3,0) node[right]{$x$};
+    \draw[->] (0,-1)--(0,5.3) node[above]{$y$};
+    \foreach \t in {1,...,5}{
+      \draw (\t,.08)--(\t,-.08) node[below]{$\t$};
+      \draw (.08,\t)--(-.08,\t) node[left]{$\t$};
+    }
+    \ifnum#1=2
+      \foreach \m in {1.5,2.5,-.5,-1.5}
+        \draw[blue!70!black] (0,{2-\m})--(2,{2+\m});
+    \fi
+    \draw[red!75!black,thick] (-1,1)--(5,4);
+    \ifnum#1=4
+      \draw[dashed] (1,2)--(3,2) node[midway,below]{run $2$}
+        --(3,3) node[midway,right]{rise $1$};
+    \fi
+    \fill (1,2) circle (1.6pt);
+    \ifnum#1>2 \fill (3,3) circle (1.6pt);\fi
+  \end{tikzpicture}}
+
+% Unit length, base point flag, tangent flag, optional second abscissa q.
+% The secant through (1,1) and (q,q^2) has slope 1+q.
+\newcommand{\parabolaPlot}[4]{%
+  \begin{tikzpicture}[x=#1,y=#1,font=\tiny]
+    \draw[->] (-1.25,0)--(2.22,0) node[right]{$x$};
+    \draw[->] (0,-.48)--(0,4.3) node[above]{$y$};
+    \foreach \t in {-1,1,2}
+      \draw (\t,.05)--(\t,-.05) node[below]{$\t$};
+    \foreach \t in {1,...,4}
+      \draw (.05,\t)--(-.05,\t) node[left]{$\t$};
+    \draw[thick] plot[domain=-1:2,samples=81] (\x,{\x*\x});
+    \ifnum#3=1
+      \draw[red!75!black,thick] (.4,-.2)--(1.6,2.2);
+    \fi
+    \if\relax\detokenize{#4}\relax\else
+      \draw[blue,densely dashed,thick]
+        ({#4-.25},{1+(1+#4)*(#4-1.25)})--(1.75,{1+.75*(1+#4)});
+      \fill[blue] (#4,{#4*#4}) ++(-1.5pt,-1.5pt) rectangle ++(3pt,3pt);
+    \fi
+    \ifnum#2=1 \fill[red!75!black] (1,1) circle (1.6pt);\fi
+  \end{tikzpicture}}
+
+% Normalize both coordinates by the same half-width (radians).
+\newcommand{\sineZoom}[3]{%
+  \begin{tikzpicture}[x=1.32cm,y=1.32cm,font=\scriptsize]
+    \draw[gray] (-1,-1) rectangle (1,1);
+    \draw[->] (-1,0)--(1.12,0) node[right]{$\theta$};
+    \draw[->] (0,-1)--(0,1.12) node[above]{$y$};
+    \foreach \r in {#3} {
+      \ifdim\r pt>0pt \draw[gray,dashed] (-\r,-\r) rectangle (\r,\r);\fi
+    }
+    \draw[blue!75!black,thick] plot[domain=-1:1,samples=61]
+      (\x,{sin(deg(#1*\x))/#1});
+    \fill (0,0) circle (1.3pt);
+    \node[below left] at (-1,0) {$-#2$};
+    \node[above right] at (1,0) {$#2$};
+    \node[above] at (0,1.38) {$y=\sin\theta$};
+  \end{tikzpicture}}
+
 \begin{document}
 
 %\section*{Outline}
@@ -69,12 +130,10 @@
     A vertical line instead has equation $x=x_0$.
   \end{itemize}
   \column{0.35\textwidth}
-  %\only<1>{\includegraphics[height=3cm]{line1.eps}}%
-  %\only<2>{\includegraphics[height=3cm]{line2.eps}}%
-  \only<1>{\includegraphics[height=3cm]{line3.eps}}%
-  \only<2>{\includegraphics[height=3cm]{line3a.eps}}%
-  \only<3>{\includegraphics[height=3cm]{line4.eps}}%
-  \only<4>{\includegraphics[height=3cm]{line5.eps}}%
+  \only<1>{\linePlot{1}}%
+  \only<2>{\linePlot{2}}%
+  \only<3>{\linePlot{3}}%
+  \only<4>{\linePlot{4}}%
   \end{columns}
 \end{frame}
 
@@ -94,10 +153,10 @@
       the \emph{tangent line} to the curve at the base point.
     \end{itemize}
     \column{0.35\textwidth}
-    \only<1>{\includegraphics[width=\linewidth]{para1.eps}}%
-    \only<2>{\includegraphics[width=\linewidth]{para2.eps}}%
-    \only<3>{\includegraphics[width=\linewidth]{para3.eps}}%
-    \only<4>{\includegraphics[width=\linewidth]{para4.eps}}%
+    \only<1>{\parabolaPlot{.78cm}{0}{0}{}}%
+    \only<2>{\parabolaPlot{.78cm}{1}{1}{}}%
+    \only<3>{\parabolaPlot{.78cm}{1}{0}{}}%
+    \only<4>{\parabolaPlot{.78cm}{1}{1}{}}%
   \end{columns}
 \end{frame}
 
@@ -119,10 +178,10 @@
       that $\sin(\theta)\approx\theta$ for small $\theta$ (when the
       angle $\theta$ is measured in radians).}%
     \column{0.4\textwidth}
-    \only<1>{\includegraphics[height=3cm]{zoom1.eps}}%
-    \only<2>{\includegraphics[height=3cm]{zoom2.eps}}%
-    \only<3>{\includegraphics[height=3cm]{zoom3.eps}}%
-    \only<4>{\includegraphics[height=3cm]{zoom4.eps}}%
+    \only<1>{\sineZoom{1}{1}{.5,.25,.125}}%
+    \only<2>{\sineZoom{.5}{\frac12}{.5,.25}}%
+    \only<3>{\sineZoom{.25}{\frac14}{.5}}%
+    \only<4>{\sineZoom{.125}{\frac18}{0}}%
   \end{columns}
 \end{frame}
 
@@ -159,13 +218,13 @@
         secant lines approach the tangent line.}%
     \end{itemize}
   \column{0.4\textwidth}
-    \only<1>{\includegraphics[height=5cm]{sec0.eps}}%
-    \only<2>{\includegraphics[height=5cm]{sec1.eps}}%
-    \only<3>{\includegraphics[height=5cm]{sec2.eps}}%
-    \only<4>{\includegraphics[height=5cm]{sec3.eps}}%
-    \only<5>{\includegraphics[height=5cm]{sec4.eps}}%
-    \only<6>{\includegraphics[height=5cm]{sec5.eps}}%
-    \only<7>{\includegraphics[height=5cm]{sec6.eps}}%
+    \only<1>{\parabolaPlot{.94cm}{1}{1}{}}%
+    \only<2>{\parabolaPlot{.94cm}{1}{0}{-.5}}%
+    \only<3>{\parabolaPlot{.94cm}{1}{1}{-.5}}%
+    \only<4>{\parabolaPlot{.94cm}{1}{1}{-.25}}%
+    \only<5>{\parabolaPlot{.94cm}{1}{1}{.25}}%
+    \only<6>{\parabolaPlot{.94cm}{1}{1}{.5}}%
+    \only<7>{\parabolaPlot{.94cm}{1}{1}{.75}}%
   \end{columns}
 \end{frame}
 
@@ -190,15 +249,15 @@
       \only<9>{\item Slope $m = 1.9$, and so on.}%
     \end{itemize}
   \column{0.4\textwidth}
-    \only<1>{\includegraphics[height=5cm]{sec0.eps}}%
-    \only<2>{\includegraphics[height=5cm]{sec0.eps}}%
-    \only<3>{\includegraphics[height=5cm]{sec1.eps}}%
-    \only<4>{\includegraphics[height=5cm]{sec2.eps}}%
-    \only<5>{\includegraphics[height=5cm]{sec3.eps}}%
-    \only<6>{\includegraphics[height=5cm]{sec4.eps}}%
-    \only<7>{\includegraphics[height=5cm]{sec5.eps}}%
-    \only<8>{\includegraphics[height=5cm]{sec6.eps}}%
-    \only<9>{\includegraphics[height=5cm]{sec7.eps}}%
+    \only<1>{\parabolaPlot{.94cm}{1}{1}{}}%
+    \only<2>{\parabolaPlot{.94cm}{1}{1}{}}%
+    \only<3>{\parabolaPlot{.94cm}{1}{0}{-.5}}%
+    \only<4>{\parabolaPlot{.94cm}{1}{1}{-.5}}%
+    \only<5>{\parabolaPlot{.94cm}{1}{1}{-.25}}%
+    \only<6>{\parabolaPlot{.94cm}{1}{1}{.25}}%
+    \only<7>{\parabolaPlot{.94cm}{1}{1}{.5}}%
+    \only<8>{\parabolaPlot{.94cm}{1}{1}{.75}}%
+    \only<9>{\parabolaPlot{.94cm}{1}{1}{.9}}%
   \end{columns}
 \end{frame}
 
