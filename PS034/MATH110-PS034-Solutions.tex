@@ -45,7 +45,7 @@
       \draw[color=blue,dashed] (4,-10)--(4,10);
       \draw[color=red,domain=-5:3.9090909,samples=200] plot(\x,{1+1/(\x-4)});
       % 1+1/(x-4)=-10 -> 1/(x-4)=-11 -> x-4=-1/11 -> x=4-1/11 -> x=3.9090...
-      \draw[color=red,domain=4:15,samples=200] plot(\x,{-3+5/(\x-3)});
+      \draw[color=red,domain=4.02:15,samples=200] plot(\x,{-3+5/(\x-3)});
       % -3 + a/(4-3) = 2 -> a=5
     \end{tikzpicture}
     \\
@@ -173,9 +173,9 @@
     vertical asymptotes of a rational function are the roots of the
     denominator: $x+2=0 \implies x=-2$.  We check by evaluating the limits
     \begin{displaymath}
-      \lim_{x\to -2^-} \frac{3x+1}{x+2} = \frac{7}{-0} = -\infty,
+      \lim_{x\to -2^-} \frac{3x-1}{x+2}=+\infty,
       \qquad
-      \lim_{x\to -2^+} \frac{3x+1}{x+2} = \frac{7}{+0} = +\infty
+      \lim_{x\to -2^+} \frac{3x-1}{x+2}=-\infty
     \end{displaymath}
     which shows that $x=-2$ is a vertical asymptote.  See
     Figure~\ref{fig:3asy}(a).
@@ -316,7 +316,7 @@
     \centering
     $\begin{array}{c@{\hspace{0.25in}}c@{\hspace{0.25in}}c}
        \begin{tikzpicture}[scale=1.0]
-         \begin{axis}[domain=0:10,samples=200,ymin=0,ymax=1,
+         \begin{axis}[domain=1:10,samples=200,ymin=0,ymax=1,
            restrict y to domain=-10:10,
            grid=both,axis lines=middle]
            \addplot[color=red] { (1-1/x)^x };
@@ -332,7 +332,7 @@
          \end{axis}
        \end{tikzpicture}
     \\
-    \mbox{(a) Domain $0< x \le 10$}
+    \mbox{(a) Domain $1\le x \le 10$}
        &
     \mbox{(b) Domain $90\le x \le 100$}
     \end{array}$
@@ -394,8 +394,7 @@
   Note the appearance of the negative sign in the second step which
   may at first be puzzling.  This phenomenon, which may occur when
   taking limits at infinity of functions involving roots, is unlike
-  what happens with ordinary rational functions which always have
-  equal limits as $x\to \pm\infty$.  The negative sign appears because
+  what happens with ordinary rational functions that have finite limits at both ends, whose finite limits are equal.  The negative sign appears because
   $x$ is negative in the limit $x\to -\infty$, but $\sqrt{x^2}$ is
   positive.  For equality in this case we must write $x=-\sqrt{x^2}$.
   See Figure~\ref{fig:sqrtlim}.
@@ -407,7 +406,7 @@
         extra y ticks={-0.5,0.5},
         grid=both, axis lines=middle,
         samples=500]
-        \addplot[color=red] { sqrt(x^2+1)/(2*x-3) };
+        \addplot[color=red,domain=-50:1.49,unbounded coords=jump] { sqrt(x^2+1)/(2*x-3) };\addplot[color=red,domain=1.51:50,unbounded coords=jump] { sqrt(x^2+1)/(2*x-3) };
       \end{axis}
     \end{tikzpicture}
     \caption{Graph of $\ds y=\frac{\sqrt{x^2+1}}{2x-3}$}
