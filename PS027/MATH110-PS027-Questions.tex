@@ -24,7 +24,7 @@ you study.  \emph{You do not need to hand in solutions to these
 \begin{enumerate}
 \item (Based on 2.7.8--9) %1
   If a ball is thrown vertically upward with a velocity of 
-  $80$ ft/s, then its height after $t$ seconds is $s=80t-16t^2$.
+  $80$ ft/s, then its height after $t$ seconds is $s=80t-16t^2$, for $0\le t\le5$.
   \begin{enumerate}
   \item What is the maximum height reached by the ball?
   \item What is the velocity of the ball when it is 96 ft above
@@ -35,11 +35,11 @@ you study.  \emph{You do not need to hand in solutions to these
   end and a point $x$ meters to the right is $3x^2$ kg.  Find the
   linear density when $x$ is (a) 1 m, (b) 2 m, and (c) 3 m.
 \item (Based on 2.7.29--30) %3
-  The cost function for production of a commodity is
+  The total cost in dollars of producing $x$ items is
   $C(x)=339+25x-0.09x^2+0.0004x^3$.  
   \begin{enumerate}
-  \item Find and interpret $C'(100)$
-  \item Compare $C'(100)$ with the exact marginal cost at production
+  \item Find and interpret $C'(100)$.
+  \item Compare $C'(100)$ with the exact additional cost at production
     level $100$, i.e., the cost $C(101)-C(100)$ of producing the
     101st item after 100 items have been produced.
   \end{enumerate}
@@ -47,10 +47,10 @@ you study.  \emph{You do not need to hand in solutions to these
   Consider the chemical reaction $\mbox{A} + \mbox{B} \to \mbox{C}$ in
   which one molecule of reactant A combines with one molecule of 
   reactant B to form one molecule of product C.  If the initial
-  concentrations of A and B are the same, say $a$ moles/L, it turns out
-  that the concentration of C as a function of time is given explicitly
+  concentrations of A and B are the same, say $a$ moles/L, and C is initially absent, assume
+  the concentration of C as a function of time is given
   by the formula $[\mbox{C}]=a^2kt/(akt+1)$ where $k$ is a constant
-  depending on the type of reaction.
+  depending on the type of reaction. Assume $a,k>0$, $t\ge0$, and a well-mixed system at constant volume; $t$ is in seconds.
   \begin{enumerate}
   \item Find the rate of reaction at time $t$.
   \item Show that if $x(t)=[\mbox{C}]$ then $dx/dt = k(a-x)^2$.
@@ -62,15 +62,33 @@ you study.  \emph{You do not need to hand in solutions to these
   \begin{align*}
     \frac{dP}{dt} = r_0 \left(1-\frac{P(t)}{P_c}\right) P(t) - \beta P(t)
   \end{align*}
-  where $r_0$ is the birth rate of the fish, $P_c$ is the maximum population
+  where $t$ is measured in years, $r_0$ is the intrinsic growth-rate parameter (per year), $P_c$ is the population
   that the pond can sustain (called the \textit{carrying capacity}), and
-  $\beta$ is the percentage of the population that is harvested.
+  $\beta$ is the proportional harvesting-rate parameter per year.
   \begin{enumerate}
-  \item What value of $dP/dt$ corresponds to a stable population?
-  \item If the pond can sustain $10,000$ fish, the birth rate is 5\%,
-    and the harvesting rate is 4\%, find the stable population level.
-  \item What happens if the harvesting rate $\beta$ is raised to 5\%?
+  \item What value of $dP/dt$ corresponds to a population at equilibrium?
+  \item If the pond can sustain $10,000$ fish, the intrinsic growth rate is 5\% per year,
+    and the harvesting rate is 4\% per year, find all nonnegative equilibrium levels. Which positive equilibrium attracts nearby populations according to the model?
+  \item What happens if the harvesting rate $\beta$ is raised to 5\% per year? Describe the sign of $dP/dt$ at positive populations.
   \end{enumerate}
+\item A particle moves along a line with position $s(t)=t^3-12t^2+36t$ m, where $t\ge0$ is measured in seconds.
+  \begin{enumerate}
+  \item Find its velocity and acceleration at $t=3$ and $t=5$.
+  \item At each of those times, is it speeding up or slowing down? Explain using signs.
+  \end{enumerate}
+\item In a hypothetical model of a prairie creek near Regina (not measured data),
+  $H(t)=1.2+0.12t-0.01t^2$ is water level in metres above a reference
+  level, $0\le t\le12$ days.
+  \begin{enumerate}
+  \item Find the average rate of change on $[4,6]$.
+  \item Find $H'(4)$ and $H'(8)$ and interpret both with units.
+  \item Sketch the model and mark the tangents at days 4 and 8.
+  \end{enumerate}
+\item In a hypothetical pond, inflow is $25$ m$^3$/day and outflow is
+  $18$ m$^3$/day at a particular time. Assume no other inputs or
+  losses. What is the instantaneous rate of change of the volume?
+  Can these two numbers alone tell us the rate of change of water
+  height? Explain.
 \end{enumerate}
 
 \noindent
