@@ -1,176 +1,178 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
-\usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{mathptmx,tikz}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroFiveOne}
 \subtitle{\commonSubtitleZeroFiveOne}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroFiveOne}
-
+\tikzset{first/.style={blue!65!black,very thick},second/.style={orange!85!black,very thick,dashed},area/.style={fill=blue!15},guide/.style={gray,densely dashed}}
+\newcommand{\lensaxes}{\draw[->](-.1,0)--(4.7,0)node[right]{$x$};\draw[->](0,0)--(0,6.8)node[above]{$y$};\foreach \x in {1,4}{\draw[guide](\x,0)--(\x,{\x*\x-4*\x+5});\node[below]at(\x,0){$\x$};}}
+\newcommand{\lenscurves}{\draw[first]plot[domain=.8:4.2,samples=61](\x,{-\x*\x+6*\x-3});\draw[second]plot[domain=.8:4.2,samples=61](\x,{\x*\x-4*\x+5});\node[blue!65!black]at(3.85,6.3){$f$};\node[orange!85!black]at(2.55,.6){$g$};}
+\newcommand{\lensfill}{\fill[area]plot[domain=1:4,samples=61](\x,{-\x*\x+6*\x-3})--plot[domain=4:1,samples=61](\x,{\x*\x-4*\x+5})--cycle;}
 \begin{document}
-
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{From signed integral to geometric area}
+\begin{columns}\column{.53\textwidth}
+In Section~4.2, an integral represented signed area relative to the horizontal axis.
+Now consider two curves, $y=f(x)$ and $y=g(x)$.
+A vertical slice has height $f(x)-g(x)$ whenever $f(x)\ge g(x)$.
+The height is the difference, even if both curves lie below the axis.
+\column{.47\textwidth}\centering
+\begin{tikzpicture}[x=.77cm,y=.44cm]
+\lensfill\lensaxes\lenscurves
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\begin{frame}{Approximating with rectangles}
+\begin{columns}\column{.52\textwidth}
+Partition $[a,b]$ into $n$ equal subintervals. Using right endpoints $x_i$, each rectangle has width $\Delta x=(b-a)/n$ and height $f(x_i)-g(x_i)$.
+\[
+A\approx\sum_{i=1}^n(f(x_i)-g(x_i))\Delta x.
+\]
+The rectangles need not lie entirely inside the region.
+\column{.48\textwidth}\centering
+\begin{tikzpicture}[x=.78cm,y=.44cm]
+\foreach \i in {1,...,8}{\pgfmathsetmacro{\r}{1+3*\i/8}\pgfmathsetmacro{\l}{\r-3/8}\filldraw[fill=blue!15,draw=blue!40](\l,{\r*\r-4*\r+5})rectangle(\r,{-\r*\r+6*\r-3});}
+\lensaxes\lenscurves
+\draw[<->](2.02,1.015625)--(2.02,5.234375)node[midway,left,font=\scriptsize]{$f-g$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-
-\section{Areas Between Curves}
-
-\begin{frame}
-  \frametitle{Applications of Integration}
-  \begin{itemize}[<+->]
-  \item In this final chapter of the course, we look at applications
-    of integration.
-    % EJD this needs to be completed
-  \item The idea of integration originated with the area problem,
-    so that is the the first application we are going to look at.
-  \item Now we look at a more sophisticated version of the area
-    problem: the area between two curves.
-  \item Next section we will look at a non-geometric application
-    of integration.
-  \end{itemize}
+\begin{frame}{Area using vertical slices}
+For continuous $f,g$ on $[a,b]$, with $a<b$ and $f(x)\ge g(x)$ throughout, the limit of the rectangle sums is
+\[
+\boxed{A=\int_a^b(f(x)-g(x))\,dx.}
+\]
+\begin{enumerate}
+\item Sketch the curves and identify the bounded region.
+\item Find intersections or specified vertical boundaries.
+\item Identify the upper and lower curves; subtract lower from upper.
+\item Integrate the difference; area is nonnegative, in square units.
+\end{enumerate}
 \end{frame}
-
-\subsection{The Area Between Curves with Two Intersections}
-
-\begin{frame}
-  \frametitle{The Area Between Curves}
-  \begin{columns}
-  \column{0.65\textwidth}
-  \begin{itemize}
-  \item<1-> Let us consider the two curves pictured at right, $f$ in
-    orange and $g$ in blue.
-  \item<2-> We want to find the area of the \textit{bounded} region between
-    the curves.
-  \item<3-> As usual, we do that by covering the region with rectangles
-    and letting the number of rectangles tend to infinity.
-  \item<4-> Here the width of the rectangles are equal, and their heights
-    are given by the height of the region at the right-hand side of the
-    rectangles.
-  \item<10-> We would like to be able to express the area of the region
-    as an integral.
-  \end{itemize}
-  \column{0.35\textwidth}
-  \only<1>{\includegraphics[width=\textwidth]{twoint0.eps}}%
-  \only<2>{\includegraphics[width=\textwidth]{twoint1.eps}}%
-  \only<3>{\includegraphics[width=\textwidth]{twoint2.eps}}%
-  \only<4>{\includegraphics[width=\textwidth]{twoint3.eps}}%
-  \only<5>{\includegraphics[width=\textwidth]{twoint4.eps}}%
-  \only<6>{\includegraphics[width=\textwidth]{twoint5.eps}}%
-  \only<7>{\includegraphics[width=\textwidth]{twoint6.eps}}%
-  \only<8>{\includegraphics[width=\textwidth]{twoint7.eps}}%
-  \only<9>{\includegraphics[width=\textwidth]{twoint8.eps}}%
-  \end{columns}
+\begin{frame}{Example: two parabolas}
+\begin{columns}\column{.55\textwidth}
+Find the area bounded by
+\[
+\begin{aligned}f(x)&=-x^2+6x-3,\\g(x)&=x^2-4x+5.\end{aligned}
+\]
+Set $f=g$ to obtain $(x-1)(x-4)=0$.
+On $[1,4]$,
+\[f-g=2(x-1)(4-x)\ge0.\]
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[x=.72cm,y=.44cm]
+\lensfill\lensaxes\lenscurves
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{The Area Between Two Curves as an Integral}
-  \begin{columns}
-  \column{0.65\textwidth}
-  \begin{itemize}[<+->]
-  \item In order to construct an integral for the area between
-    two curves, we first find the area of one of the ``area
-    elements''.
-  \item The width of such a rectangle is $\Delta x$ which is $1/n$
-    times the width of the region.
-  \item The height of such a rectangle is the difference of $f$ and
-    $g$ at the right-hand endpoint, i.e., $f(x_i)-g(x_i)$.
-  \item The area of an area element is $(f(x_i)-g(x_i))\Delta x$.
-  \item The total area of all the area elements is
-    $\ds \sum_{i=1}^n (f(x_i)-g(x_i)) \Delta x$.
-  \item So the area of the region should be $\ds \lim_{n\to\infty}
-    \sum_{i=1}^n (f(x_i)-g(x_i))\Delta x = \int_a^b (f(x)-g(x)) \; dx$
-  \end{itemize}
-  \column{0.35\textwidth}
-  \only<1->{\includegraphics[width=\textwidth]{twoint9.eps}}%
-  \end{columns}
+\begin{frame}{Example: evaluate}
+\[
+\begin{aligned}
+A&=\int_1^4(-2x^2+10x-8)\,dx\\
+&=\left[-\frac23x^3+5x^2-8x\right]_1^4\\
+&=9.
+\end{aligned}
+\]
+Use the Fundamental Theorem of Calculus. Check that the answer is positive and reasonable for the pictured region.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Evaluating The Area Between Two Curves as an Integral}
-  \begin{columns}
-  \column{0.65\textwidth}
-  \begin{itemize}[<+->]
-  \item In the previous slide we concluded that the area of the region
-    bounded by $f$ and $g$ is $\ds \int_a^b (f(x)-g(x)) \; dx$.
-  \item In order to evaluate the integral, we need to find the points
-    where the two curves intersect.
-  \item We do this by solving the equation $f(x)=g(x)$.
-  \item In this case, $f(x)=-x^2+6x-3$ and $g(x)=x^2-4x+5$, so
-    $f(x)=g(x)$ becomes $-x^2+6x-3=x^2-4x+5$ or
-    $x^2-5x+4=0$ with solutions $x=1$ and $x=4$.
-  \end{itemize}
-  \column{0.35\textwidth}
-  \only<1->{\includegraphics[width=\textwidth]{twoint9.eps}}%
-  \end{columns}
+\begin{frame}{When the curves cross}
+\begin{columns}\column{.55\textwidth}
+For $y=x$ and $y=x^3$, intersections occur at $-1,0,1$. The upper curve changes at 0.
+\[
+\begin{aligned}
+A&=\int_{-1}^0(x^3-x)\,dx\\
+&\quad+\int_0^1(x-x^3)\,dx=\tfrac12.
+\end{aligned}
+\]
+The signed difference over the whole interval is zero, but the area is not.
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[scale=1.2]
+\fill[area]plot[domain=-1:0](\x,{\x^3})--(-1,-1)--cycle;
+\fill[area](0,0)--(1,1)--plot[domain=1:0](\x,{\x^3})--cycle;
+\draw[->](-1.25,0)--(1.3,0)node[right]{$x$};\draw[->](0,-1.25)--(0,1.3)node[above]{$y$};
+\draw[first](-1.15,-1.15)--(1.15,1.15)node[right,font=\scriptsize]{$y=x$};
+\draw[second]plot[domain=-1.1:1.1,samples=61](\x,{\x^3})node[above,font=\scriptsize]{$y=x^3$};
+\node[below]at(-1,0){$-1$};\node[below]at(1,0){$1$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-
-\subsection{Areas Between Curves with Several Intersections}
-
-\begin{frame}
-  \frametitle{Areas Between Curves with Several Intersections}
-  EJD
+\begin{frame}{Absolute value and area}
+For continuous $f,g$ on $[a,b]$, $a<b$,
+\[
+\boxed{A=\int_a^b|f(x)-g(x)|\,dx.}
+\]
+To evaluate by hand, locate the zeros of $f-g$ where the sign changes, and use the appropriate sign on each part.
+\[
+\begin{aligned}
+\int_0^3|x-1|\,dx
+&=\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx\\
+&=\tfrac52.
+\end{aligned}
+\]
 \end{frame}
-
-
-\subsection{Integrating Against \(y\)}
-
-\begin{frame}
-  \frametitle{Integrating Against \(y\)}
-  EJD
+\begin{frame}{Area using horizontal slices}
+\begin{columns}\column{.55\textwidth}
+If $x=R(y)$ is the right boundary and $x=L(y)$ the left boundary, a horizontal slice has length $R(y)-L(y)$ and thickness $\Delta y$.
+\[
+\boxed{A=\int_c^d(R(y)-L(y))\,dy.}
+\]
+Here $R,L$ are continuous and $R\ge L$ on $[c,d]$, $c<d$.
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[scale=1.12]
+\fill[area]plot[domain=0:2,samples=61]({2*\x-\x*\x},\x)--(0,2)--(0,0)--cycle;
+\draw[->](-.3,0)--(1.45,0)node[right]{$x$};\draw[->](0,-.25)--(0,2.4)node[above]{$y$};
+\draw[first]plot[domain=-.1:2.1,samples=61]({2*\x-\x*\x},\x);
+\filldraw[fill=orange!25,draw=orange!80!black](0,.88)rectangle(1,1.12);
+\node[below,font=\scriptsize]at(.5,.88){$R-L$};\node[right,font=\scriptsize]at(1,1){$\Delta y$};
+\node[left]at(0,2){$d$};\node[left]at(0,0){$c$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-
-\subsection{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item Find the area of the region bounded by the given curves.
-    \begin{enumerate}
-    \item $y=20-x^2$, $y=x^2-12$
-    \item $x+y=0$, $x=y^2+3y$
-    \item $y=\sqrt{x}$, $y=x^2$, $x=2$
-    \item $y=\sin(\pi x/2)$, $y=x^2-2x$
-    \end{enumerate}
-  \item Find the area of the region in the first quadrant bounded by the
-    curves $y=x^3$ and $y=2x-x^2$.
-  \item Approximate the area of the region bounded by the curves $y=\tan(x^2)$,
-    $x=1$, and $y=0$.
-  \end{enumerate} 
+\begin{frame}{Example: which direction is easier?}
+Find the area bounded by $x=2y-y^2$ and $x=0$.
+\begin{columns}\column{.55\textwidth}
+Intersections: $y=0,2$.
+Horizontal slices avoid solving for the two branches of $y$.
+\[
+\begin{aligned}
+A&=\int_0^2(2y-y^2)\,dy\\
+&=[y^2-y^3/3]_0^2=\tfrac43.
+\end{aligned}
+\]
+Vertical slices would involve square roots.
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[scale=1.12]
+\fill[area]plot[domain=0:2,samples=61]({2*\x-\x*\x},\x)--(0,2)--(0,0)--cycle;
+\draw[->](-.3,0)--(1.45,0)node[right]{$x$};\draw[->](0,-.25)--(0,2.4)node[above]{$y$};
+\draw[first]plot[domain=-.1:2.1,samples=61]({2*\x-\x*\x},\x);
+\node[left]at(0,2){$2$};\node[right,font=\scriptsize]at(.9,1.5){$x=2y-y^2$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~5.1.  After you have finished it,
-  you should try the following additional exercises from Section~5.1:
-  \begin{itemize}
-  \item[5.1]
-    C-level: 1--28, 29, 30--32; \\
-    B-level: 33--38, 46--50; \\
-    A-level: 53--60.
-  \end{itemize}
+\begin{frame}{Application: changing rates}
+A hypothetical reservoir has inflow $I(t)=12+2t$ and outflow $O(t)=8+t$ in litres per minute, for $0\le t\le4$.
+\[
+\begin{aligned}
+V(4)-V(0)&=\int_0^4(I(t)-O(t))\,dt\\
+&=\int_0^4(4+t)\,dt=24\text{ L}.
+\end{aligned}
+\]
+Here inflow exceeds outflow throughout, so geometric area equals the net increase. If rates cross, the signed difference still gives net change; the absolute difference gives the accumulated magnitude of the imbalance.
 \end{frame}
+\begin{frame}{One final checklist}
+\begin{itemize}
+\item Sketch the region and a representative slice.
+\item Find the boundaries and check for changes in order.
+\item Use upper minus lower with $dx$, or right minus left with $dy$.
+\item Split where the boundary functions change.
+\item Evaluate, check sign, and state units.
+\end{itemize}
+Practice: Problem Set~5.1. Textbook C-level: 1--32;
+B-level: 33--38, 46--50; A-level: 53--60.
+\medskip
 
-
+This completes the scheduled new material for MATH~110. These methods lead to further applications in MATH~111.
+\end{frame}
 \end{document}
-
