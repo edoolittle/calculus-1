@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.5 · The limit of a function | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+select{display:block;width:100%;font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:8px;margin:5px 0 12px}
+#plot{position:relative;overflow:hidden}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:12px 0}
+th,td{text-align:right;padding:5px 2px;border-bottom:1px solid #cbdad4}th:first-child{text-align:left}
+#formula{font:normal 21px Georgia,serif;margin-bottom:6px}#note{font-size:14px;margin-top:6px}
+.reading{margin:10px 0;padding:12px}summary{color:#12594b}
+#ask{margin:12px 0;font-weight:500}button:disabled{opacity:.5;cursor:default}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="limits.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 1.5</small>
+<h1>The limit of a function</h1>
+<p>Bring the two points closer to <i>a</i>. What do the outputs approach from each side?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Function graph with two sample points. The table gives their coordinates."></div>
+<figcaption><b class="blue">● From the left</b><b class="red">■ From the right</b><span>○ Excluded point</span></figcaption></figure>
+<section aria-label="Explore limits">
+<label for="example">Choose a graph</label>
+<select id="example">
+<option>1 · A hole in a line</option>
+<option>2 · A jump at zero</option>
+<option>3 · Reciprocal squared</option>
+<option>4 · Reciprocal</option>
+</select>
+<div id="formula"></div>
+<div id="change"><label for="centre">Change only f(1)</label>
+<select id="centre"><option>Leave a hole</option><option>Set f(1) = 2</option><option>Set f(1) = 1</option></select></div>
+<label for="step">Distance from <i>a</i> &nbsp; <output id="h"></output></label>
+<input type="range" id="step" min="0" max="9" value="1" step="1">
+<div class="buttons"><button id="closer" class="primary">Move closer</button><button id="back">Move farther</button><button id="reset">Reset</button></div>
+<div aria-live="polite" aria-atomic="true">
+<table aria-label="Sample coordinates and value at the target"><thead><tr><th>Position</th><th>x</th><th id="fn">f(x)</th></tr></thead><tbody id="values"></tbody></table>
+<div id="note"></div></div>
+<p id="ask"></p>
+<details id="result"><summary>Check your reasoning</summary><div class="reading" id="why"></div></details>
+</section></div>
+<noscript>Enable JavaScript for the graph. For f(x) = x + 1 away from 1, both sides approach 2 regardless of f(1).</noscript>
+</main></body></html>
