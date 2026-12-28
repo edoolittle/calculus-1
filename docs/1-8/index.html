@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.8 · Continuity and the IVT | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(295px,39vw,410px)}
+select{display:block;width:100%;font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;margin:5px 0 10px}
+.reading{padding:12px;margin:10px 0}#formula{font:600 19px Georgia,serif;margin-bottom:6px}
+input[type=range]{margin:8px 1%}button:disabled{opacity:.55;cursor:default}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="ivt.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 1.8</small>
+<h1>Continuity and the Intermediate Value Theorem</h1>
+<p>Every graph starts at (1, −1) and ends at (2, 1). Must it cross the horizontal axis?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Graph on [1, 2] with a horizontal target line. The readout describes the function and intersections."></div>
+<figcaption><b class="blue">━ Function</b><b class="red">┄ Target y = N</b><b>○ Excluded point</b></figcaption></figure>
+<section aria-label="Investigate the target">
+<label for="mode">Choose a graph</label>
+<select id="mode"><option>1 · A hole</option><option>2 · A jump</option><option>3 · A cubic</option></select>
+<div id="repair"><label><input type="checkbox" id="fill"> Fill the hole with f(1.5) = 0</label></div>
+<label for="level">Target N = <output id="number">0</output></label>
+<input id="level" type="range" min="-10" max="10" step="1" value="0" aria-label="Target N">
+<div class="buttons"><button id="bisect" class="primary" hidden>Bisect interval</button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite" aria-atomic="true"><div id="formula"></div><div id="test"></div><div id="result"></div><div id="steps"></div></div>
+<div id="prompt"></div>
+<details><summary>What does the IVT guarantee?</summary>
+<p>Suppose f is continuous on [a, b] and f(a) ≠ f(b). For every N strictly between f(a) and f(b), there is at least one c in (a, b) with f(c) = N.</p>
+<p>The endpoints can occur in either order. The theorem guarantees existence. A horizontal line may meet a continuous graph more than once.</p></details>
+</section></div></main></html>
