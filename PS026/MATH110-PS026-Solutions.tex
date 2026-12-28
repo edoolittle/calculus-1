@@ -138,12 +138,12 @@
     At the point $\ds \left(-\frac{64}{27},-1\right)$ we have
     \begin{equation*}
       \frac{dy}{dx} = -\left(\frac{y}{x}\right)^{1/3} =
-      -\left(\frac{-64/27}{-1}\right)^{1/3} =
-      -\left(\frac{64}{27}\right)^{1/3} = -\frac{4}{3}
+      -\left(\frac{-1}{-64/27}\right)^{1/3} =
+      -\left(\frac{27}{64}\right)^{1/3} = -\frac{3}{4}
     \end{equation*}
     So an equation for the tangent line is
     \begin{equation*}
-      y+1 = -\frac{4}{3} \left(x+\frac{64}{27}\right)
+      y+1 = -\frac{3}{4} \left(x+\frac{64}{27}\right)
     \end{equation*}
   \end{enumerate}
 \item %3
@@ -188,23 +188,14 @@
     \begin{equation*}
       8x + 18yy' = 0 \implies 9yy' = -4x \implies y' = -\frac{4x}{9y}
     \end{equation*}
-    Differentiating again,
-    \begin{equation*}
-      y'' = -\frac{4(9y) - 4x(9y')}{y^2} = -\frac{36y - 36xy'}{y^2}
-    \end{equation*}
-    Substituting $y'$ from above,
-    \begin{equation*}
-      y'' = -\frac{36y-36x\left(-\frac{4x}{9y}\right)}{y^2}
-    \end{equation*}
-    Further simplification is nice, but is not necessary:
-    \begin{equation*}
-      y'' = -\frac{36y + 16 \frac{x}{y}}{y^2} 
-      = -\frac{36y^2+16x^2}{y^3} = -\frac{4(9y^2+4x^2)}{y^3} 
-      = -\frac{4(36)}{y^3}
-    \end{equation*}
-    where we have used the equation $4x^2+9y^2=36$ to simplify the
-    above expression.  
-  \item (Note that $a$ is a constant.)  Differentiating both sides,
+    For $y\ne0$, differentiating again,
+    \[
+    y''=-\frac49\frac{y-xy'}{y^2}
+    =-\frac{4(9y^2+4x^2)}{81y^3}
+    =-\frac{16}{9y^3}.
+    \]
+    The last equality uses $4x^2+9y^2=36$.
+  \item (Here $a>0$ is a constant and $y\ne0$.)  Differentiating both sides,
     \begin{equation*}
       3x^2 + 3y^2y' = 0 \implies y' = -\frac{x^2}{y^2}
     \end{equation*}
@@ -256,6 +247,9 @@
       f'(\theta) 
       = \frac{1}{\sqrt{1-(2\sin\theta)^2}} \cdot 2\cos \theta
     \end{equation*}
+  \par The formulas in (a) and (b) hold for $0<x<1$; in (c), $t\ne0$;
+  in (d), $|2\sin\theta|<1$. In (c), the function is constant on
+  each of the two intervals $t<0$ and $t>0$, but is undefined at zero.
   \end{enumerate}
 \item %6 EJD: this is easy, move earlier
   Differentiating by the chain and product rules,
@@ -297,33 +291,27 @@
   \end{equation*}
   Solving for $dx/dy$,
   \begin{equation*}
-    (3x^2y^2-y^3+3y) \frac{dx}{dy} = -3x^3y+3xy^2-3x 
-    \implies \frac{dx}{dy} = \frac{-3x^3y+3xy^2-3x}{3x^2y^2-y^3+3y}
+    (3x^2y^2-y^3+3y) \frac{dx}{dy} = -2x^3y+3xy^2-3x 
+    \implies \frac{dx}{dy} = \frac{-2x^3y+3xy^2-3x}{3x^2y^2-y^3+3y}
   \end{equation*}
   You might compare with the result of finding $dy/dx$.  How are the
-  two results related?
+  two results related? They are reciprocals where both derivatives exist and are nonzero.
 \item %8 EJD: this works better with tangent line; try tangent to hyperbola
-  Differentiating with respect to $x$,
-  \begin{equation*}
-    \frac{2x}{a^2} + \frac{2yy'}{b^2} = 0
-  \end{equation*}
-  Solving for $y'$,
-  \begin{equation*}
-    \frac{yy'}{b^2} = -\frac{x}{a^2} \implies y' = -\frac{b^2x}{a^2y}
-  \end{equation*}
-  At a point $(x_0,y_0)$ on the ellipse, the slope of the tangent line
-  is
-  \begin{equation*}
-    y' = -\frac{b^2x_0}{a^2y_0}
-  \end{equation*}
-  and the slope of the normal line is therefore the negative reciprocal
-  \begin{equation*}
-    -\frac{1}{y'} = \frac{a^2y_0}{b^2x_0}
-  \end{equation*}
-  An equation of the normal line is therefore
-  \begin{equation*}
-    y-y_0 = \frac{a^2y_0}{b^2x_0} (x-x_0)
-  \end{equation*}
+  Differentiating with respect to $x$ at a point where $y_0\ne0$,
+  \[
+  y'=-\frac{b^2x}{a^2y}.
+  \]
+  For $x_0y_0\ne0$ the normal slope is the negative reciprocal,
+  $a^2y_0/(b^2x_0)$. Hence
+  \[
+  y-y_0=\frac{a^2y_0}{b^2x_0}(x-x_0).
+  \]
+  A form valid at every point of the ellipse is
+  \[
+  b^2x_0(y-y_0)-a^2y_0(x-x_0)=0.
+  \]
+  At $(0,\pm b)$ the normal is $x=0$, and at $(\pm a,0)$ it is $y=0$;
+  substitution confirms that the equation includes both cases.
 \item %9
   The slope of the tangent at $(x,y)$ to one of the parabolas is found by
   \begin{equation*}
@@ -355,15 +343,15 @@
     \implies 
     y' = -\frac{6^2x}{3^2y} = -\frac{4x}{y}
   \end{equation*}
-  So an equation of the tangent line at $(x_0,y_0)$ is
+  When $y_0\ne0$, an equation of the tangent line at $(x_0,y_0)$ is
   \begin{equation*}
     y-y_0 = -\frac{4x_0}{y_0} (x-x_0)
     \implies
     y_0y - y_0^2 + 4x_0 x - 4x_0^2 = 0
     \implies 4x_0x + y_0y = 4x_0^2 + y_0^2 = 36
   \end{equation*}
-  (the latter equality is a consequence of $(x_0,y_0)$ being on the
-  ellipse).  Since the tangent line also passes through $(3,12)$, the
+  This form also gives the vertical tangents $x=\pm3$ when $y_0=0$; no division by $y_0$ is then needed.\par\noindent (The latter equality is a consequence of $(x_0,y_0)$ being on the
+  ellipse.) Since the tangent line also passes through $(3,12)$, the
   point $(x,y)=(3,12)$ satisfies the equation of the tangent line,
   i.e.,
   \begin{equation*}
@@ -393,15 +381,42 @@
     (5x_0+9)(x_0-3)=0 \implies x=-\frac{9}{5} \quad\mbox{or}\quad x=3
   \end{equation*}
   The corresponding $y_0$ values are respectively $y_0=3+(9/5)=24/5$
-  and $y_0=3-3=0$.  So the two lines are
-  \begin{align*}
-    \frac{24}{5} y - \frac{24^2}{5^2} - 4\frac{9}{5} x - 4\frac{9^2}{5^2} &= 0
-    \\
-    0 y - 0 - 4(3) x - 4(3^2) &= 0
-  \end{align*}
-  You can simplify the equations of the lines.
-  % EJD: check with graph
-  % EJD: change to hyperbola problem and use hyperbola version of
-  % problem 8 (with particular numbers a, b
+  and $y_0=3-3=0$. Substituting in $4x_0x+y_0y=36$ gives
+  \[
+    -36x+24y=180\ \Longrightarrow\ y=\tfrac32x+\tfrac{15}{2},
+    \qquad x=3.
+  \]
+  Both lines pass through $(3,12)$.
+  \begin{center}
+  \begin{tikzpicture}[scale=.35]
+  \draw[->](-4.2,0)--(4.2,0)node[right]{$x$};
+  \draw[->](0,-6.5)--(0,13)node[above]{$y$};
+  \draw[blue!65!black,very thick,domain=0:360,samples=120]plot({3*cos(\x)},{6*sin(\x)});
+  \draw[red!75!black,dashed,thick](3,-6.2)--(3,12.5);
+  \draw[red!75!black,dashed,thick](-4,1.5)--(3.3,12.45);
+  \fill(3,12)circle(2.5pt)node[above left]{$(3,12)$};
+  \fill(3,0)circle(2.5pt)node[below right]{$(3,0)$};
+  \fill(-1.8,4.8)circle(2.5pt)node[above left]{$(-9/5,24/5)$};
+  \end{tikzpicture}
+  \end{center}
+\item $8x+18yy'=0$. The horizontal tangents occur at $(0,\pm2)$,
+ with equations $y=\pm2$. The vertical tangents occur at $(\pm3,0)$,
+ with equations $x=\pm3$. At those points, differentiating with respect
+ to $y$ gives $dx/dy=0$.
+ \begin{center}
+ \begin{tikzpicture}[scale=.66]
+ \draw[->](-3.6,0)--(3.8,0)node[right]{$x$};
+ \draw[->](0,-2.6)--(0,2.8)node[above]{$y$};
+ \draw[blue!65!black,very thick,domain=0:360,samples=120]plot({3*cos(\x)},{2*sin(\x)});
+ \foreach \x in {-3,3}{\draw[green!45!black,dashdotted,thick](\x,-2.5)--(\x,2.5);\fill(\x,0)circle(2pt);}
+ \foreach \y in {-2,2}{\draw[red!75!black,dashed,thick](-3.5,\y)--(3.5,\y);\fill(0,\y)circle(2pt);}
+ \end{tikzpicture}
+ \end{center}
+\item The formula $y'=(6y-3x^2)/(3y^2-6x)$ becomes $0/0$ at the
+ origin. The lowest-degree part is $-6xy$, which vanishes in the
+ horizontal and vertical directions. To verify these directions, the
+ points $(6t/(1+t^3),6t^2/(1+t^3))$ lie on the curve; as $t\to0$
+ their secant slopes tend to $0$. Interchanging the coordinates gives
+ the vertical direction.
 \end{enumerate}
 \end{document}

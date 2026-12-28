@@ -1,225 +1,213 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
 \usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{tikz}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroTwoSix}
 \subtitle{\commonSubtitleZeroTwoSix}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroTwoSix}
-
-
+\tikzset{curve/.style={blue!65!black,very thick}, tangent/.style={red!75!black,thick,dashed},guide/.style={gray,densely dotted}}
 \begin{document}
-
-
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Goals}
+\begin{itemize}
+\item Distinguish an implicitly defined curve from an explicit function.
+\item Apply the chain and product rules to equations involving $x$ and $y$.
+\item Find slopes, tangent lines, normal lines and second derivatives.
+\item Recognize when a slope formula does not apply.
+\item Derive two inverse trigonometric differentiation formulas.
+\end{itemize}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\section{Implicit and explicit functions}
+\begin{frame}{One equation, two branches}
+\begin{columns}
+\column{.54\textwidth}
+The unit circle is defined implicitly by
+\[
+x^2+y^2=1.
+\]
+Solving for $y$ gives two explicit functions on $[-1,1]$:
+\[
+y=\sqrt{1-x^2},\qquad
+y=-\sqrt{1-x^2}.
+\]
+The whole circle is not the graph of a single function of $x$.
+\column{.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.35]
+\draw[->](-1.3,0)--(1.35,0)node[right]{$x$};
+\draw[->](0,-1.3)--(0,1.35)node[above]{$y$};
+\draw[curve,domain=0:180,samples=80]plot({cos(\x)},{sin(\x)});
+\draw[red!75!black,thick,dashed,domain=180:360,samples=80]plot({cos(\x)},{sin(\x)});
+\draw[guide](.5,-1.05)--(.5,1.05);
+\fill(.5,.866)circle(1.3pt);\fill(.5,-.866)circle(1.3pt);
+\node[blue!65!black,above right]at(.2,.98){\scriptsize upper};
+\node[red!75!black,below right]at(.2,-.98){\scriptsize lower};
+\node[below left]at(-1,0){$-1$};\node[below right]at(1,0){$1$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-
-
-\section{Implicit Differentiation}
-
-\subsection{Implicit Functions}
-
-\begin{frame}
-  \frametitle{Implicit and Explicit Functions}
-  \begin{columns}
-  \column{0.65\textwidth}
-  \begin{itemize}[<+->]
-  \item Consider the curve defined by $x^2+y^2=1$.
-  \item That expression can be solved for $y$ to get
-    two different continuous functions.
-  \item $y=\sqrt{1-x^2}$
-  \item $y=-\sqrt{1-x^2}$
-  \item We say that $y=\sqrt{1-x^2}$ and $y=-\sqrt{1-x^2}$
-    are \textbf{explicit} functions.
-  \item The formula $x^2+y^2=1$ is an \textbf{implicit}
-    definition of those functions.
-  \end{itemize}
-  \column{0.35\textwidth}
-  \only<1-2>{\includegraphics[width=\textwidth]{cont0.eps}}%
-  \only<3>{\includegraphics[width=\textwidth]{cont0a.eps}}%
-  \only<4-5>{\includegraphics[width=\textwidth]{cont0b.eps}}%
-  \only<6>{\includegraphics[width=\textwidth]{cont0.eps}}%
-  \end{columns}
+\begin{frame}{When solving for $y$ is awkward}
+\begin{columns}
+\column{.52\textwidth}
+The equation
+\[
+x^3+y^3=6xy
+\]
+defines the folium of Descartes.
+It has a loop and two unbounded branches. Solving a cubic for $y$ is much less convenient than differentiating the equation directly.
+At the origin there are two tangent directions.
+\column{.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=.53]
+\draw[->](-4.1,0)--(4.3,0)node[right]{$x$};
+\draw[->](0,-4.1)--(0,4.3)node[above]{$y$};
+\draw[guide](-4,2)--(2,-4);
+\draw[curve,domain=0:1,samples=90]plot({6*\x/(1+(\x)^3)},{6*(\x)^2/(1+(\x)^3)});
+\draw[curve,domain=0:1,samples=90]plot({6*(\x)^2/(1+(\x)^3)},{6*\x/(1+(\x)^3)});
+\draw[curve,domain=-.55:0,samples=90]plot({6*\x/(1+(\x)^3)},{6*(\x)^2/(1+(\x)^3)});
+\draw[curve,domain=-.55:0,samples=90]plot({6*(\x)^2/(1+(\x)^3)},{6*\x/(1+(\x)^3)});
+\fill(0,0)circle(2pt);
+\fill(3,3)circle(2pt);\node[above right]at(3,3){\scriptsize $(3,3)$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Explicit Functions are Hard to Find}
-  \begin{columns}
-  \column{0.65\textwidth}
-  \begin{itemize}[<+->]
-  \item Consider the curve defined by $x^3+y^3=6xy$.
-  \item That expression can be solved for $y$ only with
-    considerable difficulty.
-  \item For example, the simplest explicit function
-    determine by $x^3+y^3=6xy$ is
-    \begin{align*}
-      y =& \sqrt[3]{-\frac{1}{2}x^3+\sqrt{\frac{1}{4}x^6-8x^3}} \\
-         &+ \sqrt[3]{-\frac{1}{2}x^3-\sqrt{\frac{1}{4}x^6-8x^3}}
-    \end{align*}
-  \end{itemize}
-  \column{0.35\textwidth}
-  \only<1-2>{\includegraphics[width=\textwidth]{cont1.eps}}%
-  \only<3->{\includegraphics[width=\textwidth]{cont1a.eps}}%
-  \end{columns}
+\section{Implicit differentiation}
+\begin{frame}{The chain rule is the key}
+Along a differentiable branch, regard $y$ as a function of $x$:
+\begin{align*}
+\frac{d}{dx}y^2&=2y\,y',\\
+\frac{d}{dx}(xy)&=y+xy',\\
+\frac{d}{dx}\sin(xy)&=\cos(xy)(y+xy').
+\end{align*}
+\begin{enumerate}
+\item Differentiate both sides with respect to $x$.
+\item Collect terms containing $y'$.
+\item Solve for $y'$ wherever the coefficient is nonzero.
+\end{enumerate}
 \end{frame}
-
-\subsection{Implicit Differentiation}
-
-\begin{frame}
-  \frametitle{Implicit Differentiation}
-  \begin{itemize}[<+->]
-  \item Some implicit functions can't be solved explicitly at all.
-  \item But we may need to differentiate them anyway.
-  \item We use the process of implicit differentiation.
-  \item We differentiate an expression as if it were a function,
-    where we use the chain rule every time we see a $y$.
-  \item For example, for $\ds x^2+y^2 = 1$ we have
-    \begin{align*}
-      \uncover<+->{\frac{d}{dx} (x^2+y^2) = \frac{d}{dx} 1}%
-      \uncover<+->{&\implies \frac{d}{dx} x^2 + \frac{d}{dx} y^2 = 0 \\}%
-      \uncover<+->{&\implies 2x + 2y \frac{dy}{dx} = 0 \\}%
-      \uncover<+->{&\implies \frac{dy}{dx} = -\frac{x}{y}}%
-    \end{align*}
-  \end{itemize}
+\begin{frame}{Example: the circle}
+\begin{align*}
+x^2+y^2&=1\\
+2x+2y\,y'&=0\\
+y'&=-\frac{x}{y}\quad (y\ne0).
+\end{align*}
+The formula works on both branches. At $x=1/2$, the upper branch has slope $-1/\sqrt3$, while the lower branch has slope $1/\sqrt3$.
+On the upper branch, explicit differentiation agrees:
+\[
+\frac{d}{dx}\sqrt{1-x^2}=-\frac{x}{\sqrt{1-x^2}},\quad -1<x<1.
+\]
 \end{frame}
-
-\begin{frame}
-  \frametitle{Comparing Implicit and Explicit Differentiation}
-  \begin{itemize}[<+->]
-  \item Note that in the result of implicit differentiation we have a $y$.
-  \item We usually can't get rid of the $y$ unless the function can be
-    expressed in explicit form $y=f(x)$.
-  \item The two ways of calculating the derivative should agree.  
-    Recall the example $x^2+y^2=1$.
-  \item Differentiating implicitly then substituting 
-    $y=\sqrt{1-x^2}$, we have 
-    $\ds\frac{dy}{dx} = -\frac{x}{y} = -\frac{x}{\sqrt{1-x^2}}$.
-  \item On the other hand, starting with $y=\sqrt{1-x^2}$ 
-    we have 
-    \begin{align*}
-      \frac{dy}{dx} 
-      \uncover{&= \frac{d}{dx} (1-x^2)^{1/2} \\}%
-      \uncover{&= \frac{1}{2} (1-x^2)^{-1/2} \frac{d}{dx} (1-x^2) }%
-      \uncover{= -\frac{x}{\sqrt{1-x^2}}}%
-    \end{align*}
-  \item The two methods agree.  (What happens if $y=-\sqrt{1-x^2}$?)
-  \end{itemize}
+\begin{frame}{Horizontal and vertical tangents}
+\begin{columns}
+\column{.55\textwidth}
+For $x^2+y^2=1$:
+\begin{itemize}
+\item At $(0,\pm1)$, $y'=0$: horizontal tangents.
+\item At $(\pm1,0)$, $y'$ is undefined; the circle has vertical tangents.
+\end{itemize}
+If $y'$ is undefined, check the curve rather than assuming there is a vertical tangent.
+\column{.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.34]
+\draw[->](-1.35,0)--(1.39,0)node[right]{$x$};
+\draw[->](0,-1.35)--(0,1.39)node[above]{$y$};
+\draw[curve](0,0)circle(1);
+\draw[tangent](-1.3,1)--(1.3,1);
+\draw[tangent](-1.3,-1)--(1.3,-1);
+\draw[green!45!black,thick,dashdotted](1,-1.3)--(1,1.3);
+\draw[green!45!black,thick,dashdotted](-1,-1.3)--(-1,1.3);
+\foreach \x/\y in {1/0,-1/0,0/1,0/-1}{\fill(\x,\y)circle(1.4pt);}
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Implicit Differentiation is the Better Option}
-  \begin{itemize}[<+->]
-  \item In most cases, it is difficult or impossible to put an implicit
-    function in explicit form.  Consider $x^3+y^3=6xy$.
-  \item The explicit form for $y$ is too difficult for us to remember.
-  \item The only good option is implicit differentiation:
-    \begin{align*}
-      \uncover<+->{\frac{d}{dx} (x^3+y^3)= \frac{d}{dx} (6xy) }%
-      \uncover<+->{&\implies \frac{d}{dx} x^3 + \frac{d}{dx} y^3 
-      = 6\left(\frac{d}{dx} x\right) y + 6 x \frac{d}{dx} y \\}%
-      \uncover<+->{&\implies 3x^2 + 3y^2 \frac{dy}{dx} 
-      = 6y + 6x \frac{dy}{dx} \\}%
-      \uncover<+->{&\implies (3y^2-6x) \frac{dy}{dx} = 6y-3x^2 \\}%
-      \uncover<+->{&\implies \frac{dy}{dx} = \frac{6y-3x^2}{3y^2-6x}}%
-    \end{align*}
-  \item Note that to complete the calculation I had to solve for $dy/dx$.
-  \end{itemize}
+\begin{frame}{Example: the folium}
+\begin{align*}
+x^3+y^3&=6xy\\
+3x^2+3y^2y'&=6y+6xy'\\
+(3y^2-6x)y'&=6y-3x^2\\
+y'&=\frac{6y-3x^2}{3y^2-6x}.
+\end{align*}
+At $(3,3)$ the slope is $-1$. At $(0,0)$ both numerator and denominator vanish; the formula tells us neither tangent direction.
 \end{frame}
-
-\begin{frame}
-  \frametitle{When Implicit Differentiation is Necessary}
-  \begin{itemize}[<+->]
-  \item Sometimes it is impossible to put an implicit function in
-    explicit form.  Consider $\sin(xy)=x^2+y$.
-    I can't solve for $y$ explicitly.
-  \item We have no choice but to use implicit differentiation.
-    \begin{align*}
-      \uncover<+->{\frac{d}{dx} \sin (xy) = \frac{d}{dx} (x^2 + y)}%
-      \uncover<+->{&\implies \cos(xy) \frac{d}{dx} (xy) 
-        = \frac{d}{dx} x^2 + \frac{d}{dx}y \\}%
-      \uncover<+->{&\implies \cos(xy) (y+xy') = 2x + y' \\}%
-      \uncover<+->{&\implies (x\cos(xy) - 1) y' = 2x - y\cos(xy) \\}%
-      \uncover<+->{&\implies y' = \frac{2x-y\cos(xy)}{x\cos(xy)-1}}%
-    \end{align*}
-  \item We can now construct tangents on the curve, \emph{if we know a point
-    on the curve}.  Points on the curve will be given, or special $x$ values
-    where $y$ can be solved explicitly will be chosen, or points on the curve
-    can be approximated by numerical methods.
-  \end{itemize}
+\begin{frame}{Example: a trigonometric equation}
+\begin{align*}
+\sin(xy)&=x^2+y\\
+\cos(xy)(y+xy')&=2x+y'\\
+(x\cos(xy)-1)y'&=2x-y\cos(xy)\\
+y'&=\frac{2x-y\cos(xy)}{x\cos(xy)-1}.
+\end{align*}
+This formula applies where the denominator is nonzero. Before finding a tangent line, check that the point satisfies the original equation.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Second Derivatives by Implicit Differentiation}
-  \begin{itemize}[<+->]
-  \item We can also find second derivatives by implicit differentiation.
-    Again consider $x^2+y^2=1$.
-  \item By implicit differentiation we have the first derivative is
-    $\ds y' = -\frac{x}{y}$.
-  \item Differentiating a second time by the quotient rule we have
-    \begin{align*}
-      y'' = \frac{-y+xy'}{y^2}
-    \end{align*}
-  \item Substituting $y'=-x/y$ we have
-    \begin{align*}
-      y'' = \frac{-y+x(-x/y)}{y^2} 
-      \uncover<+->{= -\frac{y^2+x^2}{y^3}}%
-      \uncover<+->{= -\frac{1}{y^3}}%
-    \end{align*}
-  \item Compare that with finding the second derivative of the explicit
-    function.
-  \end{itemize}
+\begin{frame}{A useful tangent-line test}
+For a smooth equation $F(x,y)=0$, write the differentiated equation as
+\[
+A+B y'=0,
+\]
+where $A$ and $B$ are evaluated at the point.
+\begin{itemize}
+\item $B\ne0$: slope $-A/B$.
+\item $A=0,\ B\ne0$: horizontal tangent.
+\item $B=0,\ A\ne0$: vertical tangent (differentiate with $y$ as independent variable).
+\item $A=B=0$: this test is inconclusive.
+\end{itemize}
+The tangent equation at $(x_0,y_0)$ is
+\[
+A(x-x_0)+B(y-y_0)=0
+\]
+when $A,B$ are not both zero.
 \end{frame}
-
-
-\subsection{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item Find $y'$ where $x\tan y = y-1$.
-  \item Find $y''$ if $x^6+y^6=1$.
-  \item Find the equations of the tangent line and normal line
-    to the curve $x^2+4xy+y^2=13$ at the point $(2,1)$.
-  \item Find the points on the ellipse $x^2+2y^2=1$ where the
-    tangent line has slope $1$.
-  \item Show that the length of the portion of any tangent
-    line to the astroid $x^{2/3} + y^{2/3} = a^{2/3}$ cut off by
-    the coordinate axes is constant.
-  \end{enumerate} 
+\begin{frame}{Second derivatives: the circle}
+Assume $y\ne0$. Differentiate the first derivative again:
+\begin{align*}
+y'&=-\frac{x}{y},\\
+y''&=\frac{-y+xy'}{y^2}\\
+&=-\frac{y^2+x^2}{y^3}=-\frac{1}{y^3}.
+\end{align*}
+The last step uses the original equation $x^2+y^2=1$.
+The upper branch is concave down; the lower branch is concave up.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~2.6.  After you have finished it,
-  you should try the following additional exercises from Section~2.6:
-  \begin{itemize}
-  \item[2.6] 
-    C-level: 1--4, 5--20, 25--30, 31--32, 33--34, 35--38, 39--40; \\ 
-    B-level: 43, 44--45, 46--47; \\
-    A-level: 48, 49--52, 53--54, 55, 57--62
-  \end{itemize}
+\section{Inverse trigonometric derivatives}
+\begin{frame}{Deriving the inverse sine derivative}
+Let $y=\arcsin x$. Then $\sin y=x$ and $-\pi/2\le y\le\pi/2$.
+For $-1<x<1$:
+\begin{align*}
+\cos y\,y'&=1,\\
+\cos y&=\sqrt{1-\sin^2y}=\sqrt{1-x^2},\\
+\frac{d}{dx}\arcsin x&=\frac{1}{\sqrt{1-x^2}}.
+\end{align*}
+The positive square root is essential: $\cos y>0$ in the interior of the chosen range.
+Here $\sin^{-1}x=\arcsin x$ is an inverse function, not a reciprocal.
 \end{frame}
-
-
+\begin{frame}{Deriving the inverse tangent derivative}
+Let $y=\arctan x$. Then $\tan y=x$ with $-\pi/2<y<\pi/2$.
+\[
+\sec^2y\,y'=1
+\qquad\Longrightarrow\qquad
+y'=\frac{1}{1+\tan^2y}=\frac{1}{1+x^2}.
+\]
+This holds for every real $x$.
+Combine either inverse derivative with the chain rule when the input is a function.
+\end{frame}
+\section{Practice}
+\begin{frame}{Examples}
+\begin{enumerate}
+\item Find $y'$ where $x\tan y=y-1$.
+\item Find $y''$ if $x^6+y^6=1$.
+\item Find the tangent and normal to $x^2+4xy+y^2=13$ at $(2,1)$.
+\item Find the points on $x^2+2y^2=1$ where the slope is $1$.
+\item Optional challenge: for $a>0$, show that the segment of a tangent to $x^{2/3}+y^{2/3}=a^{2/3}$ between the coordinate axes has constant length at points off the axes.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Exercises}
+Work on Problem Set~2.6 and the Section~2.6 mastery quiz.
+Additional textbook exercises:
+\begin{itemize}
+\item C-level: 1--4, 5--20, 25--30, 31--32, 33--34, 35--38, 39--40
+\item B-level: 43, 44--45, 46--47
+\item A-level: 48, 49--52, 53--54, 55, 57--62
+\end{itemize}
+\end{frame}
 \end{document}
-
