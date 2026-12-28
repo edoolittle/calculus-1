@@ -1,305 +1,255 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
-\usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{mathptmx,tikz}
+\usetikzlibrary{arrows.meta}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroTwoEight}
 \subtitle{\commonSubtitleZeroTwoEight}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroTwoEight}
-
+\tikzset{moving/.style={blue!65!black,thick},guide/.style={gray,densely dashed},rate/.style={red!70!black,thick,-{Stealth}}}
+\newcommand{\dt}[1]{\frac{d#1}{dt}}
+\newcommand{\cupdiagram}{%
+\begin{tikzpicture}[scale=.83]
+\fill[blue!15] (-.75,1.5)--(0,0)--(.75,1.5)--cycle;
+\draw[thick] (-1.5,3)--(0,0)--(1.5,3);
+\draw[guide] (0,0)--(0,3);
+\draw[moving] (-.75,1.5)--(.75,1.5);
+\draw[<->] (0,3.25)--(1.5,3.25) node[midway,above] {$3$};
+\draw[<->] (1.8,0)--(1.8,3) node[midway,right] {$10$};
+\draw[<->] (-1.8,0)--(-1.8,1.5) node[midway,left] {$h$};
+\draw[<->] (0,1.7)--(.75,1.7) node[midway,above] {$r$};
+\node[below] at (0,0) {vertex};
+\end{tikzpicture}}
 \begin{document}
-
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Goals}
+\begin{itemize}
+\item Identify changing quantities and their signed rates.
+\item Find an equation relating the quantities, using a labelled diagram when helpful.
+\item Differentiate with respect to time, then evaluate at the specified instant.
+\item Interpret the result, including its sign and units.
+\end{itemize}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\begin{frame}{A method for related rates}
+\begin{enumerate}
+\item Draw a diagram; name the variables and identify the constants.
+\item Translate the given information into values and signed derivatives.
+\item Write an equation valid throughout the motion, not just at one instant.
+\item Differentiate with respect to time, using the chain rule.
+\item Evaluate at the specified instant and solve for the requested rate.
+\end{enumerate}
+\medskip
+Keep changing quantities symbolic until after differentiation. Fixed dimensions may be substituted at the start. Check units and sign before interpreting the result.
 \end{frame}
+\section{One changing input}
+\begin{frame}{Growing colony: set up the model}
+\begin{columns}
+\column{.58\textwidth}
+A hypothetical circular colony begins at radius zero in an idealized model. Its radius increases at $0.2$ cm/h.
+\medskip
 
-%\section{Announcements}
-%\begin{frame}
-%  \frametitle{Announcements}
-%  
-%\end{frame}
-
-
-\section{Related Rates}
-
-\begin{frame}
-  \frametitle{Related Rates}
-  \begin{itemize}[<+->]
-  \item Related rates problems are word problems which can
-    be solved by taking first derivatives.
-  \item Related rates problems have a reputation of being difficult.
-  \item Until now, the skills you have been learning are mostly
-    technical.
-  \item Related rates problems require more conceptual understanding,
-    including the ability to develop your own formulas, but are
-    technically easy.
-  \item With practice, related rates problems will become easier.
-  \end{itemize}
+How fast is its area increasing after five hours?
+\[
+r=r(t),\quad A=A(t),\quad A=\pi r^2.
+\]
+At $t=5$, $r=1$ cm. But $r$ is not a constant during the growth.
+\column{.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.25]
+\draw[gray] (0,0) circle (1.25);
+\fill[blue!10] (0,0) circle (1);
+\draw[moving] (0,0) circle (1);
+\draw[guide] (0,0) circle (.6);
+\draw[->] (0,0)--(1,0) node[midway,above] {$r$};
+\draw[rate] (.72,.72)--(1,1);
+\node[below] at (0,-1.3) {Earlier and later boundaries};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
+\begin{frame}{Growing colony: differentiate and evaluate}
+\[
+ A=\pi r^2
+ \quad\Longrightarrow\quad
+ \dt A=2\pi r\dt r.
+\]
+Only now substitute $r=1$ cm and $dr/dt=0.2$ cm/h:
+\[
+ \dt A=2\pi(1)(0.2)=\frac{2\pi}{5}\ \text{cm}^2/\text{h}.
+\]
+The area is increasing at about $1.26$ cm$^2$/h.
+\medskip
 
-\begin{frame}
-  \frametitle{Colony of Bacteria Problem}
-  \begin{columns}
-  \column{0.65\textwidth}
-  \begin{itemize}[<+->]
-  \item As a simple example, consider a roughly circular shaped
-    colony of bacteria growing in a petri dish.  The colony has
-    initial radius close to $0$ cm.
-  \item We make periodic measurements of the diameter of the colony
-    and find that the radius is increasing at a constant rate
-    of 0.2 cm per hour.
-  \item The real question we have, though, is ``How fast is the area
-    of the colony is increasing after 5 hours?''
-  \item It's not true that the area is increasing at a constant rate!
-  \end{itemize}
-  \column{0.35\textwidth}
-  \only<+>{\includegraphics[width=\textwidth]{colon0.eps}}%
-  \only<+>{\includegraphics[width=\textwidth]{colon1.eps}}%
-  \only<+>{\includegraphics[width=\textwidth]{colon2.eps}}%
-  \only<+>{\includegraphics[width=\textwidth]{colon3.eps}}%
-  \only<+>{\includegraphics[width=\textwidth]{colon4.eps}}%
-  \only<+>{\includegraphics[width=\textwidth]{colon5.eps}}%
-  \end{columns}
+Although $dr/dt$ is constant, $dA/dt$ is not. If we substitute $r=1$ before differentiating, we incorrectly obtain zero.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Colony of Bacteria Solution}
-  \begin{columns}
-  \column{0.5\textwidth}
-  \begin{itemize}[<+->]
-  \item In order to solve this problem, we must take
-    each of the following steps.
-    \begin{enumerate}[<+->]
-    \item Identify the variables in the problem, including time.
-    \item Find a \textbf{relation} between the non-time variables.
-    \item Differentiate the relation.
-    \item Fill in all the numbers we know.
-    \item Solve for the quantity we don't know.
-    \end{enumerate}
-  \item We must take these steps in the correct order, or we will get
-    the wrong answer.
-  \end{itemize}
-  \column{0.5\textwidth}
-  \begin{itemize}[<+->]
-  \item In the colony of bacteria problem, the steps are as follows:
-    \begin{enumerate}[<+->]
-    \item The variables are time $t$, radius $r(t)$, and area $A(t)$.
-    \item The relation between $r$ and $A$ is 
-      $A(t)=\pi \left(r(t)\right)^2$.
-    \item $dA/dt = 2\pi r \; dr/dt$
-    \item At $t=5$, $dr/dt=0.2$, \uncover<+->{and $r=0.2\times 5 = 1$.}%
-    \item $dA/dt = 2\pi \cdot 1 \cdot 0.2 \approx 1.26$ cm$^2/$hr.
-    \end{enumerate}
-  \item Note that we differentiated \textit{before} we substituted any numbers.
-  \end{itemize}
-  \end{columns}
+\section{Implicit relations}
+\begin{frame}{Sliding ladder: set up}
+\begin{columns}
+\column{.59\textwidth}
+A 10 ft ladder leans against a vertical wall. Its top slides downward at $2$ ft/s. Find the signed rate at which the bottom moves away when it is 8 ft from the wall.
+\[
+x^2+y^2=100,\qquad \dt y=-2.
+\]
+The ladder length is constant; both $x$ and $y$ change.
+\column{.41\textwidth}
+\centering
+\begin{tikzpicture}[scale=.37]
+\draw[very thick] (0,8)--(0,0)--(10,0);
+\draw[guide] (0,8)--(6,0);
+\draw[moving,very thick] (0,6)--(8,0) node[midway,above right] {$10$};
+\draw[<->] (-.8,0)--(-.8,6) node[midway,left] {$y$};
+\draw[<->] (0,-.8)--(8,-.8) node[midway,below] {$x$};
+\draw[rate] (0,6)--(0,4.5);
+\draw[rate] (8,0)--(9.5,0);
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-
-\subsection{Relations in Implicit Form}
-
-\begin{frame}
-  \frametitle{Relations in Implicit Form}
-  \begin{columns}
-  \column{0.75\textwidth}
-  \begin{itemize}
-  \item<1-> Consider the following problem: A 10 ft ladder,
-    propped against a wall, slides down
-    at a rate of 2 ft/s.  How fast is the bottom of the ladder moving when 
-    the bottom is 8 ft from the wall?
-  \item<7-> The variables are time, $x$, and $y$.
-  \item<8-> The relation is $x^2+y^2=10^2$.
-  \item<9-> Differentiating, $\ds 2x \frac{dx}{dt} + 2y \frac{dy}{dt} = 0$.
-  \item<10-> Filling in what we know, $\ds \frac{dy}{dt} = -2$, $x=8$.  
-  \item<11-> We are not given $y$ but we can figure it out: $x^2+y^2=10^2$
-    and $x=8$ give $y=6$.
-  \item<12-> So $\ds 16 \frac{dx}{dt} + 12 \cdot -2 = 0$, i.e.,
-    $\ds \frac{dx}{dt}=3/2$ ft/s.
-  \end{itemize}
-  \column{0.25\textwidth}
-  \only<2>{\includegraphics[width=\textwidth]{lad0.eps}}%
-  \only<3>{\includegraphics[width=\textwidth]{lad1.eps}}%
-  \only<4>{\includegraphics[width=\textwidth]{lad2.eps}}%
-  \only<5>{\includegraphics[width=\textwidth]{lad3.eps}}%
-  \only<6-10>{\includegraphics[width=\textwidth]{lad4.eps}}%
-  \only<11->{\includegraphics[width=\textwidth]{lad5.eps}}%
-  \end{columns}
+\begin{frame}{Sliding ladder: solve}
+Differentiate the equation, holding the length fixed:
+\[
+2x\dt x+2y\dt y=0.
+\]
+At $x=8$, the positive height is $y=\sqrt{100-64}=6$.
+\[
+8\dt x+6(-2)=0
+\quad\Longrightarrow\quad
+\dt x=\frac32\ \text{ft/s}.
+\]
+The bottom moves away from the wall. Notice the negative rate of the height and positive rate of the distance.
 \end{frame}
-
-
-\subsection{Relations with 3 non-Time Variables}
-
-\begin{frame}
-  \frametitle{Water Level Problem}
-  \begin{columns}
-  \column{0.75\textwidth}
-  \begin{itemize}[<+->]
-  \item A paper cup has the shape of a cone with height $10$ cm and
-    radius $3$ cm (at the top).  If water is poured into the cup at
-    a rate of $2$ cm$^3/$s, how fast is the water level rising when
-    the water is $5$ cm deep?
-  \item The variables are time, the height $h$ of the water, the 
-    radius $r$ of the surface of the water, and $V$ the volume of 
-    the water.
-  \item The relation is $\ds V=\frac{1}{3}\pi r^2 h$.
-  \item Note that $V(t)$, $r(t)$, and $h(t)$ are all dependent
-    variables.  
-  \end{itemize}
-  \column{0.25\textwidth}
-  \end{columns}
+\section{Eliminating a variable}
+\begin{frame}{Filling a conical cup: geometry}
+\begin{columns}
+\column{.59\textwidth}
+A cone-shaped cup is 10 cm high and has top radius 3 cm. Water enters at $2$ cm$^3$/s with no losses. How fast does its depth increase at $h=5$ cm?
+\[
+V=\frac13\pi r^2h.
+\]
+The water surface radius $r$ changes as the depth $h$ changes. Similar triangles give
+\[
+\frac{r}{h}=\frac3{10},\qquad r^2=\frac{9h^2}{100}.
+\]
+\column{.41\textwidth}
+\centering\cupdiagram
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Eliminating a non-Time Variable}
-  \begin{columns}
-  \column{0.75\textwidth}
-  \begin{itemize}[<+->]
-  \item A paper cup has the shape of a cone with height $10$ cm and
-    radius $3$ cm (at the top).  If water is poured into the cup at
-    a rate of $2$ cm$^3/$s, how fast is the water level rising when
-    the water is $5$ cm deep?
-  \item We need to reduce the number of variables.  We can either
-    try to reduce the number of variables before or after we 
-    differentiate.
-  \item Let's try to reduce the number of variables before we
-    differentiate.
-  \item We need \textit{another relation}.
-  \item Similar triangles give $r/3 = h/10$.
-  \item Then $r^2=9h/100$ so $\ds V=\frac{3\pi}{100} h^3$.
-  \end{itemize}
-  \column{0.25\textwidth}
-  \end{columns}
+\begin{frame}{Filling a conical cup: solve}
+Eliminate $r$ by substituting the geometric relation (valid for all depths):
+\[
+ V=\frac13\pi\left(\frac{3h}{10}\right)^2h
+   =\frac{3\pi}{100}h^3.
+\]
+Differentiate:
+\[
+ \dt V=\frac{9\pi}{100}h^2\dt h.
+\]
+At $h=5$ and $dV/dt=2$,
+\[
+2=\frac{9\pi}{4}\dt h
+\quad\Longrightarrow\quad
+\dt h=\frac{8}{9\pi}\ \text{cm/s}.
+\]
+The water level rises more slowly at greater depths for the same inflow.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Solving the Water Level Problem}
-  \begin{columns}
-  \column{0.75\textwidth}
-  \begin{itemize}[<+->]
-  \item A paper cup has the shape of a cone with height $10$ cm and
-    radius $3$ cm (at the top).  If water is poured into the cup at
-    a rate of $2$ cm$^3/$s, how fast is the water level rising when
-    the water is $5$ cm deep?
-  \item Now $\ds \frac{dV}{dt} = \frac{9\pi}{100} h^2 \frac{dh}{dt}$.
-  \item We know $\ds \frac{dV}{dt}= 2$ and $h=5$.
-  \item Substituting the values we know, we have
-    $\ds 2 = \frac{9\pi}{100} 5^2 \frac{dh}{dt}$.
-  \item Solving, $\ds \frac{dh}{dt}= \frac{8}{9\pi}$.
-  \end{itemize}
-  \column{0.25\textwidth}
-  \end{columns}
+\section{Several changing quantities}
+\begin{frame}{Balloon and cyclist: set up}
+\begin{columns}
+\column{.62\textwidth}
+A balloon rises vertically at $5$ ft/s. A cyclist moves horizontally at $15$ ft/s. When the cyclist passes beneath the balloon it is 45 ft above the cyclist's level. Find the rate of change of their separation 3 seconds later.
+\[
+x^2+y^2=z^2.
+\]
+Here $y$ is the balloon's height above the cyclist's level.
+\column{.38\textwidth}
+\centering
+\begin{tikzpicture}[scale=.65]
+\draw[thick] (-.3,0)--(4,0);
+\draw[guide] (0,0)--(0,4);
+\draw[moving] (0,4)--(3,0) node[midway,above right] {$z$};
+\draw[<->] (0,-.4)--(3,-.4) node[midway,below] {$x$};
+\draw[<->] (-.4,0)--(-.4,4) node[midway,left] {$y$};
+\fill[blue!65!black] (0,4) circle (.12) (3,0) circle (.12);
+\draw[rate] (0,4)--(0,4.8);
+\draw[rate] (3,0)--(3.9,0);
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Two Moving Objects}
-  \begin{columns}
-  \column{0.75\textwidth}
-  \begin{itemize}[<+->]
-  \item A balloon is rising at a constant speed of $5$ ft/s.  A boy is
-    cycling along a straight road at a speed of $15$ ft/s.  When he
-    passes under the balloon, it is $45$ ft above him.  How fast is
-    the distance between the boy and the balloon increasing $3$ s later?
-  \item Let $O$ be the point on the road directly under the balloon.
-  \item The variables are $t$, $x(t)$, $y(t)$, and $z(t)$.
-  \item The relation is $x^2+y^2=z^2$.
-  \item We could try to eliminate variables using our knowledge of
-    the motion, but let's try another approach.
-  \end{itemize}
-  \column{0.25\textwidth}
-  \end{columns}
+\begin{frame}{Balloon and cyclist: solve}
+\[
+x\dt x+y\dt y=z\dt z.
+\]
+At the instant three seconds later,
+\[
+ x=3(15)=45,\qquad y=45+3(5)=60,\qquad
+ z=\sqrt{45^2+60^2}=75.
+\]
+Therefore
+\[
+\dt z=\frac{45(15)+60(5)}{75}=13\ \text{ft/s}.
+\]
+We kept all three changing lengths, because both component rates and the lengths at the instant are available.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Retaining All non-Time Variables}
-  \begin{columns}
-  \column{0.75\textwidth}
-  \begin{itemize}[<+->]
-  \item A balloon is rising at a constant speed of $5$ ft/s.  A boy is
-    cycling along a straight road at a speed of $15$ ft/s.  When he
-    passes under the balloon, it is $45$ ft above him.  How fast is
-    the distance between the boy and the balloon increasing $3$ s later?
-  \item The relation is $x^2+y^2=z^2$.
-  \item Differentiate: $\ds 2x \frac{dx}{dt} + 2y \frac{dy}{dt}
-    = 2z \frac{dz}{dt}$.
-  \item One equation, six variables; we need values for
-    five variables before we can find $\ds \frac{dz}{dt}$.
-  \item We are given $\ds \frac{dx}{dt} = 15$ and $\ds \frac{dy}{dt} = 5$.
-    We still need $x$, $y$, and $z$.
-  \end{itemize}
-  \column{0.25\textwidth}
-  \end{columns}
+\begin{frame}{Example: shadow and angle of elevation}
+\begin{columns}
+\column{.59\textwidth}
+A 400 ft building casts a shadow of length $x$. The angle of elevation $\theta$ decreases at $0.25$ rad/h. Find $dx/dt$ at $\theta=\pi/6$.
+\[
+x=400\cot\theta,
+\quad \dt x=-400\csc^2\theta\dt\theta.
+\]
+Since $\csc^2(\pi/6)=4$,
+\[
+\dt x=400\ \text{ft/h}.
+\]
+\column{.41\textwidth}
+\begin{tikzpicture}[scale=.66]
+\draw[thick] (0,0)--(4,0);
+\draw[moving,very thick] (0,0)--(0,2.31);
+\draw[thick] (0,2.31)--(4,0);
+\draw[<->] (-.45,0)--(-.45,2.31) node[midway,left] {$400$};
+\draw[<->] (0,-.4)--(4,-.4) node[midway,below] {$x$};
+\draw (3.15,0) arc[start angle=180,end angle=150,radius=.85];
+\node at (2.8,.32) {$\theta$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
+\begin{frame}{A local context: modelling a pond}
+Suppose a hypothetical pond has a flat surface of constant area $250$ m$^2$. Water enters at $20$ m$^3$/day and leaves at $15$ m$^3$/day. Assume no other inputs or losses.
+\[
+V=250h,\qquad \dt V=20-15=5.
+\]
+Thus $dh/dt=5/250=0.02$ m/day (2 cm/day).
+\medskip
 
-\begin{frame}
-  \frametitle{Retaining All non-Time Variables}
-  \begin{columns}
-  \column{0.75\textwidth}
-  \begin{itemize}[<+->]
-  \item A balloon is rising at a constant speed of $5$ ft/s.  A boy is
-    cycling along a straight road at a speed of $15$ ft/s.  When he
-    passes under the balloon, it is $45$ ft above him.  How fast is
-    the distance between the boy and the balloon increasing $3$ s later?
-  \item $\ds x \frac{dx}{dt} + y \frac{dy}{dt} = z \frac{dz}{dt}$,
-    $\ds \frac{dx}{dt} = 15$, and $\ds \frac{dy}{dt} = 5$
-  \item After 3 s the boy has traveled $x=3\cdot 15=45$ ft.
-  \item After 3 s the balloon has risen $3\times 5=15 ft$,
-    total height $y=45+15=60$ ft.
-  \item $z$ satisfies $z^2=45^2+60^2=5625$ so $z=75$.
-  \item Solving, $\ds \frac{dz}{dt}
-    =\frac{1}{75}\left(45\cdot 15+60\cdot 5\right)
-    =13$ ft/s. 
-  \end{itemize}
-  \column{0.25\textwidth}
-  \end{columns}
+A real pond may have surface area that varies with depth, and other water gains or losses. A diagram, observations and locally appropriate knowledge may help decide whether the assumptions are justified. This is an illustrative model, not measured data.
 \end{frame}
-
-
-\section{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item The volume of a cube is increasing at a rate of $10$ cm$^3/$min.
-    How fast is the surface area increasing when the length of an
-    edge is $30$ cm?
-  \item A waterskier skis over a ramp in the shape of a right-angled
-    wedge $15$ ft long, $4$ ft above the water at the end.  How 
-    fast is she rising when she leaves the ramp?
-  \item The angle of elevation of the sun is decreasing at a rate of
-    $0.25$ rad/h.  How fast is the shadow cast by a 400 ft tall
-    building increasing when the angle of elevation of the sun is $\pi/6$?
-  \end{enumerate}
+\section{Practice}
+\begin{frame}{Examples for practice}
+\begin{enumerate}
+\item A cube's volume increases at 10 cm$^3$/min. Find the rate of change of its surface area when its edge is 30 cm.
+\item A straight ramp has horizontal run 15 ft and vertical rise 4 ft. A skier moves along it with horizontal velocity 20 ft/s. Find her vertical velocity on the ramp.
+\item A spherical snowball loses surface area at a rate of 1 cm$^2$/min. Find the signed diameter rate when its diameter is 10 cm.
+\end{enumerate}
+\medskip
+For each: identify variables and constants, write the relation, differentiate, substitute, interpret.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~2.8.  After you have finished it,
-  you should try the following additional exercises from Section~2.8:
-  \begin{itemize}
-  \item[2.8] C-level: 1--35; \\
-    B-level: 36--40; \\
-    A-level: 41--50
-  \end{itemize}
+\begin{frame}{Check your answers}
+\begin{enumerate}
+\item $V=s^3$, $S=6s^2$, so $S'=4V'/s=4/3$ cm$^2$/min.
+\item $y=4x/15$, so $y'=4(20)/15=16/3$ ft/s upward.
+\item $S=\pi D^2$, so $D'=-1/(20\pi)$ cm/min.
+\end{enumerate}
 \end{frame}
+\begin{frame}{Exercises}
+Work on Problem Set 2.8 and the Section 2.8 mastery quiz.
+\medskip
 
-
+Additional exercises from Section 2.8 of the textbook:
+\begin{itemize}
+\item C-level: 1--35
+\item B-level: 36--40
+\item A-level: 41--50
+\end{itemize}
+\end{frame}
 \end{document}
-
