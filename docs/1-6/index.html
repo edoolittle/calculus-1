@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.6 · The Squeeze Theorem | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(300px,40vw,410px)}
+select{font:inherit;padding:7px;background:white;color:inherit;border:1px solid #92ada4;border-radius:6px}
+.buttons{margin:12px 0}#formula{font:600 21px Georgia,serif;margin-bottom:10px}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="squeeze.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 1.6</small>
+<h1>The Squeeze Theorem</h1>
+<p>Can a product have a limit when one of its factors keeps oscillating?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Graph with dashed upper and lower bounds. The highlighted sample is described in the readout."></div>
+<figcaption><b class="blue">━ Function</b><b>┄ Bounds</b><b class="red">● Sample</b></figcaption></figure>
+<section aria-label="Explore the bounds">
+<label for="example">Product </label><select id="example"><option>x² cos(1/x²)</option><option>x sin(1/x)</option></select>
+<div class="buttons"><label><input id="multiply" type="checkbox"> Include the multiplier</label></div>
+<div class="reading" aria-live="polite" aria-atomic="true">
+<div id="formula"></div><div id="input"></div><div id="factor"></div><div id="bounds"></div></div>
+<div class="buttons"><button class="primary" id="next">Next extremum of factor</button><button id="side">Switch side</button><button id="reset">Reset</button></div>
+<p>Step towards zero several times. Then include the multiplier and repeat. What happens to the gap between the dashed curves?</p>
+<details><summary>Why does the squeeze work?</summary><p id="proof"></p></details>
+</section></div>
+<p><small>Each curve stops where the oscillations become too dense to draw. The open circle on the product graph marks the excluded input x = 0.</small></p>
+</main></body></html>
