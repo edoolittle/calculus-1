@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.3 · How derivatives affect the shape of a graph | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.plot{position:relative;overflow:hidden;height:clamp(125px,16vw,165px)}
+figcaption{justify-content:space-between;background:#edf2ef;padding:3px 10px}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 9px}
+.reading{margin:10px 0;padding:10px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+@media(max-width:680px){.plot{height:108px}.layout{gap:6px}p{margin-bottom:5px}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="shape.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 3.3</small>
+<h1>How derivatives affect the shape of a graph</h1>
+<p>Move the vertical line. Use the signs of f′ and f″ to predict how the top curve moves and bends.</p>
+<div class="layout">
+<figure>
+<figcaption><b>Function · f</b><span id="n0"></span></figcaption>
+<div id="p0" class="plot" role="img" aria-label="Function and dashed tangent at the selected input"></div>
+<figcaption class="blue"><b>First derivative · f′</b><span id="n1"></span></figcaption>
+<div id="p1" class="plot" role="img" aria-label="First derivative and its dashed tangent"></div>
+<figcaption class="red"><b>Second derivative · f″</b><span id="n2"></span></figcaption>
+<div id="p2" class="plot" role="img" aria-label="Second derivative at the same input"></div>
+</figure>
+<section aria-label="Explore graph shape">
+<label for="example">Choose a function</label>
+<select id="example"><option>x⁴ − 2x² − 3</option><option>x³</option><option>x⁴</option><option>x² / (x² + 3)</option></select>
+<label for="position">x = <output id="value"></output></label>
+<input type="range" id="position" min="0" max="360" value="180" aria-label="Input x">
+<div class="buttons" id="jumps"></div>
+<label><input id="guides" type="checkbox"> Mark zeros of f′ and f″</label>
+<div class="reading" aria-live="polite"><div id="slopeText" class="blue"></div><div id="bend" class="red"></div><strong id="special"></strong></div>
+<p id="ask"></p>
+<details id="why"><summary>Explain the signs</summary><p id="reason"></p>
+<p>The dashed tangents on the first two graphs have slopes f′(x) and f″(x), respectively. The horizontal scales agree. Each graph has its own vertical scale.</p></details>
+<div class="buttons"><button id="reset">Reset</button></div>
+</section></div></main></body></html>
