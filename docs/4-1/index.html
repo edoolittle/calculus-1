@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.1 · Areas and distances | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(280px,35vw,385px)}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:11px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+#total{font-size:19px;font-weight:bold}#comparison{margin-top:6px;border-top:1px solid #9cbdb2;padding-top:5px}
+figcaption{justify-content:space-between}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="rectangles.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 4.1</small>
+<h1>Areas and distances</h1>
+<p>Choose a sample point in each subinterval. How does that choice affect the total area of the rectangles?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Rectangle approximation. Blue dots mark the selected heights. The numerical sum appears in the readout."></div>
+<figcaption><b id="vertical"></b><span id="horizontal"></span></figcaption></figure>
+<section aria-label="Build a Riemann sum">
+<label for="example">Choose an example</label>
+<select id="example"><option>x² on [0, 1]</option><option>x³ on [0, 1]</option><option>1 + x² on [0, 2]</option><option>Speed · lecture</option><option>Speed · problem set</option><option>Survey widths · problem set</option></select>
+<label for="rule">Sample point</label>
+<select id="rule"><option>Left endpoint</option><option>Midpoint</option><option>Right endpoint</option></select>
+<div id="controls">
+<label for="count">Subintervals n = <output id="number"></output></label>
+<input id="count" type="range" min="1" max="64" value="4" aria-label="Number of subintervals">
+</div>
+<div id="data"></div>
+<div class="buttons"><button id="double" class="primary">Double n</button><button id="reset">Reset</button></div>
+<label><input id="show" type="checkbox"> Compare estimates</label>
+<div class="reading" aria-live="polite"><div id="width"></div><div id="sum"></div><div class="blue" id="total"></div><div id="comparison" hidden></div></div>
+<div id="ask"></div>
+<details id="why"><summary>Explain the estimates</summary><p id="reason"></p><p>Values are rounded to six decimal places when needed. The sums use unrounded heights and widths.</p></details>
+</section></div></main></body></html>
