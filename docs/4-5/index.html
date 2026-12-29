@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.5 · The Substitution Rule | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.graph{position:relative;overflow:hidden;height:220px}.graphs{display:grid;gap:10px;min-width:0}.math{font:20px Georgia,serif;margin:8px 0}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:11px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+#total{font-size:19px;font-weight:bold}#comparison{margin-top:6px;border-top:1px solid #9cbdb2;padding-top:5px}
+figcaption{justify-content:space-between}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="substitution.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 4.5</small>
+<h1>The Substitution Rule</h1>
+<p>Move the endpoint b. How can two regions with different shapes represent the same integral?</p>
+<div class="layout"><div class="graphs">
+<figure><div class="graph" id="original" role="img" aria-label="Original integrand shaded from zero to b."></div><figcaption><b class="blue" id="fx"></b><span id="xb"></span></figcaption></figure>
+<figure><div class="graph" id="changed" role="img" aria-label="Transformed integrand with the corresponding interval shaded. Limits and factors appear in the readout."></div><figcaption><b id="fu"></b><span id="ub"></span></figcaption></figure>
+</div>
+<section aria-label="Change variables">
+<label for="example">Choose a substitution</label>
+<select id="example"><option>4(a) · u = sin x</option><option>4(b) · u = 4 − x²</option><option>4(c) · u = 1 + 2x</option><option>5(b) · u = x²</option></select>
+<div class="math" id="rule"></div>
+<label for="end">Upper limit b = <output id="value"></output></label>
+<input id="end" type="range" min="0" max="100" value="50" aria-label="Upper limit b">
+<div class="buttons"><button id="start">Start</button><button id="half">Halfway</button><button class="primary" id="full">Full interval</button></div>
+<div class="reading" aria-live="polite"><div class="blue" id="before"></div><div id="after"></div><div id="total"></div></div>
+<p id="ask"></p>
+<details><summary>Work through the substitution</summary><p id="why"></p><p id="answer"></p></details>
+<p><small>Values rounded to four decimals as needed. Graph scales vary. Angles are in radians.</small></p>
+</section></div></main></body></html>
