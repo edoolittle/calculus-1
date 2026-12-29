@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" font-family="DejaVu Sans, sans-serif" stroke-linejoin="round"><title>A change in the derivative from positive to negative gives a local maximum.</title><rect width="420" height="204" rx="12" fill="#f5f8f7"/>
+<text x="18" y="24" font-size="16" fill="#00694f" text-anchor="start">Slope signs on either side of a peak</text>
+<polyline points="30.0,178.0 35.1,171.2 40.3,164.7 45.4,158.3 50.6,152.1 55.7,146.2 60.9,140.4 66.0,134.8 71.1,129.4 76.3,124.2 81.4,119.2 86.6,114.4 91.7,109.8 96.9,105.4 102.0,101.2 107.1,97.2 112.3,93.4 117.4,89.7 122.6,86.3 127.7,83.1 132.9,80.0 138.0,77.2 143.1,74.6 148.3,72.1 153.4,69.9 158.6,67.8 163.7,65.9 168.9,64.3 174.0,62.8 179.1,61.5 184.3,60.4 189.4,59.6 194.6,58.9 199.7,58.4 204.9,58.1 210.0,58.0 215.1,58.1 220.3,58.4 225.4,58.9 230.6,59.6 235.7,60.4 240.9,61.5 246.0,62.8 251.1,64.3 256.3,65.9 261.4,67.8 266.6,69.9 271.7,72.1 276.9,74.6 282.0,77.2 287.1,80.0 292.3,83.1 297.4,86.3 302.6,89.7 307.7,93.4 312.9,97.2 318.0,101.2 323.1,105.4 328.3,109.8 333.4,114.4 338.6,119.2 343.7,124.2 348.9,129.4 354.0,134.8 359.1,140.4 364.3,146.2 369.4,152.1 374.6,158.3 379.7,164.7 384.9,171.2 390.0,178.0" stroke="#1553b7" stroke-width="2.8" fill="none"/>
+<circle cx="210" cy="58" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<text x="210" y="87" font-size="16" fill="#183633" text-anchor="middle">f′ = 0</text>
+<text x="78" y="71" font-size="16" fill="#00694f" text-anchor="middle">f′ &gt; 0</text>
+<text x="345" y="71" font-size="16" fill="#ac3829" text-anchor="middle">f′ &lt; 0</text>
+<text x="210" y="175" font-size="16" fill="#183633" text-anchor="middle">increasing   →   decreasing</text></svg>

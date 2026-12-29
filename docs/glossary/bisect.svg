@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" font-family="DejaVu Sans, sans-serif" stroke-linejoin="round"><title>The midpoint has the same sign as the left endpoint. Keep the right half.</title><rect width="420" height="204" rx="12" fill="#f5f8f7"/>
+<text x="18" y="24" font-size="16" fill="#00694f" text-anchor="start">Keep the half with a sign change</text>
+<polyline points="40.0,110.0 380.0,110.0" stroke="#183633" stroke-width="1.6" fill="none"/>
+<polyline points="210.0,65.0 210.0,155.0" stroke="#819891" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<polyline points="210.0,110.0 353.0,110.0" stroke="#00694f" stroke-width="6" fill="none"/>
+<circle cx="67" cy="110" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<text x="67" y="148" font-size="16" fill="#183633" text-anchor="middle">a</text>
+<text x="67" y="67" font-size="24" fill="#1553b7" text-anchor="middle">−</text>
+<circle cx="210" cy="110" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<text x="210" y="148" font-size="16" fill="#183633" text-anchor="middle">midpoint</text>
+<text x="210" y="67" font-size="24" fill="#1553b7" text-anchor="middle">−</text>
+<circle cx="353" cy="110" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<text x="353" y="148" font-size="16" fill="#183633" text-anchor="middle">b</text>
+<text x="353" y="67" font-size="24" fill="#1553b7" text-anchor="middle">+</text>
+<text x="284" y="185" font-size="16" fill="#00694f" text-anchor="middle">keep this half</text></svg>

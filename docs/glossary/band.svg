@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" font-family="DejaVu Sans, sans-serif" stroke-linejoin="round"><title>Inside the vertical input strip, excluding a, the line stays inside the horizontal output band.</title><rect width="420" height="204" rx="12" fill="#f5f8f7"/>
+<text x="18" y="24" font-size="16" fill="#00694f" text-anchor="start">Input and output tolerances</text>
+<polyline points="26.0,69.0 392.0,69.0 392.0,155.0 26.0,155.0" stroke="#1553b7" stroke-width="0" fill="#c8e9dd"/>
+<polyline points="143.0,38.0 277.0,38.0 277.0,186.0 143.0,186.0" stroke="#1553b7" stroke-width="0" fill="#e1eaff"/>
+<polyline points="27.0,69.0 392.0,69.0" stroke="#00694f" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<text x="63" y="64" font-size="16" fill="#00694f" text-anchor="middle">L + ε</text>
+<polyline points="27.0,112.0 392.0,112.0" stroke="#00694f" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<text x="63" y="107" font-size="16" fill="#00694f" text-anchor="middle">L</text>
+<polyline points="27.0,155.0 392.0,155.0" stroke="#00694f" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<text x="63" y="150" font-size="16" fill="#00694f" text-anchor="middle">L − ε</text>
+<polyline points="143.0,38.0 143.0,183.0" stroke="#1553b7" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<text x="143" y="199" font-size="16" fill="#1553b7" text-anchor="middle">a − δ</text>
+<polyline points="210.0,38.0 210.0,183.0" stroke="#1553b7" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<text x="210" y="199" font-size="16" fill="#1553b7" text-anchor="middle">a</text>
+<polyline points="277.0,38.0 277.0,183.0" stroke="#1553b7" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<text x="277" y="199" font-size="16" fill="#1553b7" text-anchor="middle">a + δ</text>
+<polyline points="48.0,177.0 372.0,47.0" stroke="#183633" stroke-width="3" fill="none"/>
+<circle cx="210" cy="112" r="5" fill="white" stroke="#1553b7" stroke-width="2.5"/></svg>

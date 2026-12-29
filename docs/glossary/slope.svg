@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" font-family="DejaVu Sans, sans-serif" stroke-linejoin="round"><title>A run of 3 and a rise of 2 give slope 2/3.</title><rect width="420" height="204" rx="12" fill="#f5f8f7"/>
+<text x="18" y="24" font-size="16" fill="#00694f" text-anchor="start">Two points determine a slope</text>
+<polyline points="68.0,164.0 358.0,164.0" stroke="#819891" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<polyline points="358.0,164.0 358.0,48.0" stroke="#819891" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+<polyline points="44.0,173.6 382.0,38.4" stroke="#1553b7" stroke-width="3" fill="none"/>
+<circle cx="68" cy="164" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<circle cx="358" cy="48" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<text x="75" y="138" font-size="16" fill="#183633" text-anchor="middle">(1, 2)</text>
+<text x="299" y="54" font-size="16" fill="#183633" text-anchor="middle">(4, 4)</text>
+<text x="210" y="187" font-size="16" fill="#183633" text-anchor="middle">run = 3</text>
+<text x="310" y="126" font-size="16" fill="#183633" text-anchor="middle">rise = 2</text></svg>
