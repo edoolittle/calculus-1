@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.4 · Why radians matter | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(320px,40vw,420px)}
+figcaption{display:block}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+td,th{padding:4px;text-align:right;border-bottom:1px solid #d9e3df}th:first-child{text-align:left}
+.buttons{gap:6px;margin-bottom:8px}button:disabled{opacity:.45;cursor:default}
+.reading{margin:10px 0;padding:10px;font-variant-numeric:tabular-nums}
+#bounds{font-size:clamp(14px,2vw,18px);font-weight:bold}
+input[type=range]{margin:8px 1%}summary{color:#12594b}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="radians.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.4</small>
+<h1>Why radians matter</h1>
+<p>What is the slope of sine at zero? Shrink the angle and compare the two triangles with the sector between them.</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Unit circle centred at O. A is at (1,0). The ray from O crosses the circle at P and the tangent at T."></div>
+<figcaption>O is the centre. The ray OP meets the tangent at T. The sector runs from OA to OP. Its area is half the angle in radians.</figcaption></figure>
+<section aria-label="Explore the two limits">
+<label for="angle">Angle h = <output id="value"></output></label>
+<input id="angle" type="range" min="0" max="10" value="9" aria-label="Angle magnitude">
+<div class="buttons"><button id="less" class="primary">Shrink angle</button><button id="side">Switch side</button><button id="reset">Reset</button></div>
+<div aria-live="polite">
+<table aria-label="Areas for the magnitude of the angle"><thead><tr><th>Region</th><th>Area</th></tr></thead>
+<tbody><tr class="blue"><th>Inner triangle OAP</th><td id="inner"></td></tr>
+<tr><th>Sector OAP</th><td id="sector"></td></tr>
+<tr class="red"><th>Outer triangle OAT</th><td id="outer"></td></tr></tbody></table>
+<div class="reading"><div id="rule"></div><div class="blue" id="bounds"></div><div id="cosine"></div></div>
+<div id="note"></div></div>
+<details><summary>Why do the two quotients approach 1 and 0?</summary>
+<p>Write u = |h|. For 0 &lt; u &lt; π/2, doubling the three areas gives sin u ≤ u ≤ tan u. Dividing the first inequality by u gives the upper bound. Multiplying the second by cos u and dividing by u gives the lower bound.</p>
+<p>Since sin h / h is even, cos h ≤ sin h / h ≤ 1 on both sides. Both bounds approach 1.</p>
+<p>Multiplying by the conjugate gives (cos h − 1)/h = −(sin h / h) · sin h / (1 + cos h), which tends to zero. These limits give the slopes of sine and cosine at zero.</p></details>
+<details><summary>What if we measure the angle in degrees?</summary><p id="degrees"></p><p>One degree is π/180 radians. With degree input the sine slope at zero is π/180 ≈ 0.0174533. Radian input gives slope 1.</p></details>
+</section></div></main></body></html>
