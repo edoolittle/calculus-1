@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.2 · The Mean Value Theorem | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{height:clamp(305px,40vw,420px);position:relative;overflow:hidden}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{margin:8px 0;gap:7px}button{padding:6px 10px}
+.reading{margin:10px 0;padding:12px;font-variant-numeric:tabular-nums}
+#status{font-weight:bold;margin-top:6px}summary{color:#12594b}input[type=range]{margin:9px 0}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="mvt.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 3.2</small>
+<h1>The Mean Value Theorem</h1>
+<p>Move c between the endpoints. Can you make the tangent parallel to the secant?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Graph with a fixed secant through the endpoints and a moving tangent at c. Both slopes are given in the readout."></div>
+<figcaption><b>━ Function</b><b class="blue">┄ Secant</b><b class="red" id="key">━ Tangent</b></figcaption></figure>
+<section aria-label="Match the slopes">
+<label for="example">Choose a graph</label>
+<select id="example"><option>1 · x² on [0, 2]</option><option>2 · x³ + x − 1 on [0, 2]</option><option>3 · x² on [−1, 1]</option><option>4 · |x| on [−1, 1]</option><option>5 · A changed endpoint on [0, 2]</option></select>
+<div id="ask"></div>
+<label for="position">c = <output id="value"></output></label>
+<input type="range" id="position" min="1" max="199" value="50" aria-label="Interior point c">
+<div class="buttons"><button id="solve" class="primary">Show conclusion</button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite">
+<div id="secant" class="blue"></div><div id="tangent" class="red"></div>
+<div id="status"></div><div id="answer"></div></div>
+<details><summary>When is a match guaranteed?</summary>
+<p>If f is continuous on [a, b] and differentiable on (a, b), then at least one c in (a, b) satisfies</p>
+<p><strong>f′(c) = (f(b) − f(a))/(b − a).</strong></p>
+<p>When f(a) = f(b), the secant is horizontal. This is Rolle’s theorem. If a hypothesis fails, check the slopes directly.</p></details>
+<details><summary>Optional · Bounding a change in x²</summary>
+<p>On [1, 3], the slope 2t has magnitude at most 6. For x ≠ 2 in this interval, apply the theorem between 2 and x. Some c between them satisfies x² − 4 = 2c(x − 2).</p>
+<p>Thus |x² − 4| ≤ 6|x − 2|, also true at x = 2. Keeping x within 0.01 of 2 keeps x² within 0.06 of 4, with strict inequalities in both cases.</p></details>
+</section></div></main></body></html>
