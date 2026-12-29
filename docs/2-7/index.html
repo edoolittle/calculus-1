@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.7 · Velocity, acceleration and speed | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.plot{position:relative;overflow:hidden;height:clamp(152px,20vw,205px)}
+figcaption{justify-content:space-between;padding:6px 12px;background:#edf2ef}
+#track{margin:22px 18px 8px;border-top:2px solid #728680;position:relative;display:flex;justify-content:space-between;font-size:13px;padding-top:9px}
+#ball{position:absolute;top:-9px;width:16px;height:16px;transform:translateX(-50%);background:#135e50;border:2px solid white;box-shadow:0 0 0 1px #135e50;border-radius:50%}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}
+.reading{margin:12px 0;padding:12px;font-variant-numeric:tabular-nums}
+#state{margin-top:6px;font-weight:bold}summary{color:#12594b}
+@media(max-width:680px){.plot{height:135px}.layout{gap:6px}input[type=range]{margin:7px 0}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="motion.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.7</small>
+<h1>Velocity, acceleration and speed</h1>
+<p>A particle moves along a line with position s(t) = t³ − 12t² + 36t metres. Can it move left and speed up?</p>
+<div class="layout">
+<figure>
+<figcaption><b>Position on the line</b><span id="position"></span></figcaption>
+<div id="track" aria-hidden="true"><span>0 m</span><span id="ball"></span><span>16 m</span><span>32 m</span></div>
+<figcaption><b class="blue">Velocity (m/s)</b><span>Time (s) →</span></figcaption>
+<div class="plot" id="velocity" role="img" aria-label="Velocity is a parabola with zeros at 2 and 6 seconds and minimum −12 metres per second at 4 seconds."></div>
+<figcaption><b class="red">Acceleration (m/s²)</b><span>Time (s) →</span></figcaption>
+<div class="plot" id="acceleration" role="img" aria-label="Acceleration increases linearly from −24 to 24 metres per second squared, passing through zero at 4 seconds."></div>
+</figure>
+<section aria-label="Explore the motion">
+<label for="time">Time t = <output id="clock"></output></label>
+<input id="time" type="range" min="0" max="8" step="0.01" value="3">
+<div class="buttons"><button class="primary" id="play">Play</button><button id="reset">Reset</button></div>
+<div class="buttons" id="times"><button>2 s</button><button>3 s</button><button>4 s</button><button>5 s</button><button>6 s</button></div>
+<label><input type="checkbox" id="speed"> Overlay speed on velocity</label>
+<div class="reading" id="reading" aria-live="polite" aria-atomic="true">
+<div class="blue" id="v"></div><div class="red" id="a"></div><div id="magnitude"></div><div id="state"></div></div>
+<p>Compare 3 s and 5 s. The velocity is the same. Which sign changes, and what does that tell you about speed?</p>
+<details><summary>How do the signs work?</summary>
+<p>Differentiate position twice to get v(t) = 3(t − 2)(t − 6) and a(t) = 6(t − 4). The slope of the velocity graph is the acceleration.</p>
+<p>Speed is |v|. When v and a have the same sign, speed increases. When their signs differ, speed decreases. At 2 s and 6 s the particle reverses direction. At 4 s its acceleration is zero while it moves left at 12 m/s.</p>
+<p>The dashed speed graph coincides with velocity wherever v ≥ 0 and reflects negative velocities above the axis.</p></details>
+</section></div></main></body></html>
