@@ -1,15 +1,20 @@
 % Course outline converted from the instructor's Winter 2026 Word outline.
 % Term dates, times and section identifiers are in common.tex.
 % Institutional resource links checked 2026-12-26.
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.78in]{geometry}
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage[scaled=.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\setlength{\tabcolsep}{4pt}
 \usepackage{array}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
 \input{common.tex}
-\hypersetup{pdftitle={DRAFT -- MATH 110 Calculus I -- Course Outline -- \commonTermName},
+\hypersetup{pdflang={en-CA},pdftitle={DRAFT -- MATH 110 Calculus I -- Course Outline -- \commonTermName},
   pdfauthor={\commonAuthor}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \makeatletter
@@ -50,17 +55,16 @@
   {\large DRAFT --- Course Outline --- \commonTermName\ (\commonTerm)\par}
   Sections \commonSections\par
   \vspace{2pt}
-  \textit{The schedule is subject to change.}
+  \textit{Winter classes run January 6--April 12. Our first lecture is January 7.}
 \end{center}
 \hrule
-\vspace{5pt}
-
 \section*{Instructor and course logistics}
-\begin{tabular}{@{}>{\bfseries}p{1.12in}p{\dimexpr\textwidth-1.12in-2\tabcolsep\relax}@{}}
+\begin{tabular}{@{}>{\bfseries}p{1.24in}p{\dimexpr\textwidth-1.24in-2\tabcolsep\relax}@{}}
 Instructor & \commonAuthor \\
 Email & \email{edoolittle@firstnationsuniversity.ca} \\
 Office phone & \href{tel:+13067905950}{+1 (306) 790-5950}, ext.\ 3260 \\
-Office hours & By appointment on Zoom; \href{\officeHoursURL}{book a MATH 110 help appointment through Calendly}. \\
+Office hours & Zoom appointments (1--3 hours weekly). \href{\officeHoursURL}{Book a MATH 110 help appointment through Calendly}. \\
+Replies & I reply within two business days. Send lab inquiries to me for now.\\
 Course site & \urcourses\ (course materials, announcements, Zoom links, assessments). \\
 Lectures & Tuesdays and Thursdays, \commonLectureTime\; (first lecture: \commonDateZeroOneFour). \\
 Labs & Mondays, \commonLabTime\; (first lab: \commonDateLabZero). \\
@@ -73,9 +77,8 @@ Tutoring & \href{\tutoringURL}{Campion College Math/Stats Help Centre} (free tut
 
 \textbf{Time zone:} All course times are Saskatchewan time (CST, UTC$-6$) throughout the term.
 
-\section*{Textbook}
-James Stewart, \textit{Calculus}, 9th edition. If you do not plan to take second-year calculus, you may instead use \textit{Single Variable Calculus}, 9th edition. \textbf{Do not buy an Early Transcendentals version.} The textbook is available from \href{https://www.cengage.ca/}{Cengage} and other booksellers. E-book rental (including a 365-day option if continuing to MATH 111), print copies and optional supplementary features may be available.
-
+\section*{Required textbook}
+James Stewart, Daniel K. Clegg and Saleem Watson, \textit{Calculus}, 9th ed., Cengage, 2021 (ISBN 9781337624183). \href{https://www.cengage.ca/c/new-edition/9781337624183/?filterBy=Student}{Cengage Canada} lists options from \$77.95. Prices vary by format and rental term. If you will not take second-year calculus, \textit{Single Variable Calculus}, 9th ed., is also suitable. Avoid the \textit{Early Transcendentals} editions. WebAssign is optional.
 \section*{Course description and prerequisites}
 An introductory class in the theory and techniques of differentiation and integration of algebraic and trigonometric functions. Topics include limits, optimization, curve sketching, and areas.
 
@@ -84,18 +87,10 @@ Credit may not be received for both MATH 103 and MATH 110.
 \textbf{Prerequisite:} Precalculus 30 with at least 75\%, Calculus 30, or MATH 102. Consult the \href{\catalogueURL}{official Course Catalogue} for the applicable term and registration requirements.
 
 \newpage
-\section*{Detailed description}
-This is the first calculus class for students who plan to take more than one calculus class. It is required for students in mathematics, statistics, actuarial science, engineering, and most programs in the Faculty of Science.
-
-\begin{itemize}
-\setlength{\itemsep}{1pt}\renewcommand{\labelitemi}{\ensuremath{\bullet}}
-\item \textbf{Derivatives:} Limits and continuity, derivatives (including trigonometric functions), implicit differentiation, and antiderivatives.
-\item \textbf{Applications:} Linear approximations, related rates, the Mean Value Theorem, maximum and minimum problems and curve sketching.
-\item \textbf{Integration:} Area, definite integrals, the Fundamental Theorem of Calculus, the method of substitution, and areas between curves.
-\end{itemize}
+\section*{What you will learn}
+By the end of this course, you should be able to evaluate and justify limits, interpret rates of change, use derivatives to sketch curves and solve optimization problems, and evaluate integrals to find net change and area.
 
 Textbook sections: 1.4--1.6, 1.8, 2.1--2.8, 3.1--3.5, 3.7, 1.7, 4.1--4.5, and 5.1. Section 1.7 (the precise definition of a limit) will be studied after Chapter 3. See the separate Course Syllabus in \urcourses\ for the week-by-week schedule.
-
 \section*{Evaluation}
 Weekly quizzes open online at \commonAssessmentOpen\ after lab. Quizzes 2--9 allow one attempt and close at midnight that Monday. Both midterms take place during lab with Proctortrack (see page 3).
 
@@ -103,7 +98,8 @@ Weekly quizzes open online at \commonAssessmentOpen\ after lab. Quizzes 2--9 all
 
 \textbf{Permitted resources vary by assessment.} Read the academic integrity and AI rules on page 5 before you begin. Approved accommodations apply throughout.
 
-\begin{tabular}{@{}>{\bfseries}p{1.58in}p{\dimexpr\textwidth-2.18in-4\tabcolsep\relax}r@{}}
+\textbf{Table 1. Course grade and assessment dates}\par
+\begin{tabular}{@{}>{\bfseries}p{1.58in}p{\dimexpr\textwidth-2.35in-4\tabcolsep\relax}r@{}}
 \hline
 Assessment & \textbf{Dates / details} & \textbf{Weight} \\
 \hline
@@ -116,43 +112,34 @@ Final exam & \commonDateFinal, \commonFinalTime. Online (Proctortrack). & 50\% \
 Total & & 100\% \\
 \hline
 \end{tabular}
-
-\smallskip
-Check UR Courses for any schedule changes and announcements. A grade of NP will be assigned to students who do not write the final exam.
-
 \section*{Attendance and participation}
-Attendance and participation account for 10\% of the final grade: 4 percentage points for class attendance (taken at the beginning of each class), 1 point for participation in student evaluations of the instructor and course, and 5 points for completing a variety of UR Courses activities. Earn 300 online points for full credit. See page 4 for scoring and the syllabus for deadlines.
+Attendance and participation account for 10\% of the final grade: 4 percentage points for class attendance (taken at the beginning of each class), 1 point for participation in student evaluations of the instructor and course, and 5 points for completing a variety of UR Courses activities. Earn 300 online points for full credit. See page 4 for scoring and the syllabus for deadlines. Join on time and let the instructor know promptly about barriers to attendance.
 
-\section*{Assignment policy}
+\section*{Preparing for labs}
 Each class has a problem set. Monday labs review these problems before the quiz. Quizzes closely follow the problems, and exams test the same skills. Ask questions in class or lab and use office hours for individual help.
-
 \newpage
-\section*{Test and exam policy}
+\section*{Weekly quizzes and missed work}
+Your eight highest weekly quiz scores count equally. A missed quiz earns zero and can be the dropped score. There are no routine make-ups. Contact the instructor promptly about exceptional circumstances. See page 4 for participation deadlines.
+
+\section*{Midterms and final examination}
+\textbf{Midterm labs (\commonLabTime).} Start verification at 3:30 p.m. Write from 3:40 to 4:15 p.m. (35 minutes). Confirm submission by 4:20 p.m. Report technical problems immediately to Proctortrack support and the instructor. Both midterms and the final are online with Proctortrack. Complete onboarding by \commonParticipationDueA. See page 6 for equipment and privacy information.
+
 There will be no make-up tests for a missed midterm. If you have a legitimate, documented excuse for missing the midterm (such as a medical emergency), the portion of the grade for the missed midterm will be added to the weight of the final exam. Undocumented or insufficiently legitimate excuses for absence from an exam may result in a grade of zero for that exam. There are no make-up final exams except as permitted by your faculty's \calendarPage{65}{deferred examination rules} in the Undergraduate Calendar.
 
+\textbf{Essential assessment.} You must write the final to receive a numerical course grade. Missing it results in NP (Not Passed), subject to the deferral process. This requirement concerns writing the exam, without a separate minimum exam score.
+
+\textbf{Deferral.} If you cannot write the scheduled final, notify the instructor or your faculty, federated college or academic unit immediately. Submit the Application for Deferral of Course Work and/or Final Exam with supporting documentation to your academic unit within three business days of the scheduled exam. NP is interim if a deferral is approved and remains if denied.
+
+\section*{Interpreting your grade}
 See \calendarPage{67}{Percentage Grades (2026--2027 Undergraduate Calendar, p.~62)} for the meaning of various grades. In practice, out of ten questions on a test, about seven will test routine calculations that all students should be able to do; one question should test above-average performance, one very good performance, and one outstanding performance. A few hard questions testing comprehensive grasp of the subject matter and originality will appear on the midterms and final exam.
 
-\section*{Specialized accommodations}
-Students who require specialized accommodations should contact \href{\accessibilityURL}{Student Accessibility} at the University of Regina (\href{tel:+13063372200}{306-337-2200}; \email{accessibility@uregina.ca}) and discuss their accommodations with the instructor. Please register and arrange accommodations through Student Accessibility; instructors do not have the authority to arrange accommodations independently of that office.
-
-\section*{Honesty and integrity}
-Refer to the \calendarPage{53}{Student Code of Conduct} and \calendarPage{54}{Academic Misconduct} in the 2026--2027 Undergraduate Calendar. Quizzes, tests and examinations are designed for students to demonstrate how well they have mastered the course material. Work presented must therefore be the student's own. See page 5 for examples, permitted aids and University guidance.
-
-Academic misconduct is dishonest behaviour or attempted dishonest behaviour that contravenes academic honesty. This may include using books, notes, diagrams, electronic devices or other aids during an assessment without explicit permission; copying from other students; communicating with others during the evaluation; commissioning or allowing another person to write a test on one's behalf; communicating advance knowledge of an exam to others; and altering answers on a returned assessment. Suspected cases of academic misconduct will be referred to the Academic Vice-President's office for further investigation.
-
-\section*{Proctortrack}
-This course will use online invigilation software to verify student identity and monitor both midterms and the final examination. As a result, personal information will be securely and temporarily collected and stored under the legal authority of \textit{The Local Authority Freedom of Information and Protection of Privacy Act}. This includes first and last name, institution name, student number, image, and recordings of the student and computer screen during a proctored exam.
-
-Complete onboarding by \commonParticipationDueA\ at 11:59 p.m. Contact the instructor promptly about technical or accessibility barriers. Check the \href{\proctorURL}{Remote Proctoring FAQ} and \href{https://www.uregina.ca/is/study-off-campus.html}{off-campus equipment requirements} before each exam.
-
-\textbf{Midterm labs (\commonLabTime).} Start verification at 3:30 p.m. Write from 3:40 to 4:15 p.m. (35 minutes). Confirm submission by 4:20 p.m. Report technical problems immediately to Proctortrack support and the instructor.
-
+Changes to assessment dates or weights require written circulation and student consent, subject to University rules. Check \urcourses\ for announcements.
 \newpage
 \section*{Online participation: earning up to 5\%}
 Every 60 points earn one percentage point toward your final course grade. Partial credit is proportional. For example, 150 points earn 2.5 percentage points and 240 earn 4. \textbf{At 300 points you earn all 5 percentage points.} Extra points cannot raise this mark above 5 or replace attendance or student feedback.
 
 \medskip
-\begin{tabular}{@{}p{.83\linewidth}r@{}}
+\textbf{Table 2. Participation points by activity}\par\begin{tabular}{@{}p{.83\linewidth}r@{}}
 \hline
 \textbf{Activity} & \textbf{Points}\\\hline
 Prerequisite diagnostic & 36\\
@@ -203,4 +190,45 @@ Do not copy, photograph, record, upload or share assessment questions, responses
 
 \section*{University of Regina rules and guidance}
 The 2026--2027 Undergraduate Calendar sets out the \calendarPage{53}{Student Code of Conduct and Right to Appeal} and \calendarPage{54}{Academic Misconduct} rules. See also \href{https://www.uregina.ca/university-leadership/governance/student-appeals.html}{discipline and appeal procedures} and \href{https://www.uregina.ca/generative-ai-hub/student-resources.html}{GenAI guidance for students}. These course rules specify permitted assistance. Employee policies for context: \href{https://www.uregina.ca/policy/browse-policy/policy-ops-080-050.html}{OPS-080-050, Responsible Use of Generative Artificial Intelligence}, \href{https://www.uregina.ca/policy/browse-policy/policy-OPS-080-005.html}{OPS-080-005 (computer and network systems)} and \href{https://www.uregina.ca/policy/browse-policy/policy-GOV-050-010.html}{GOV-050-010 (copyrighted materials)}.
+\newpage
+\section*{Proctortrack for both midterms and the final}
+This course will use an online invigilation software/platform for verification of student identity and monitoring of class exams. As a result, your personal information will be securely and temporarily collected and stored under the legal authority of The Local Authority Freedom of Information and Protection of Privacy Act. This personal information will include your first and last name, institution name, student number, image, as well as recordings of you and your computer screen during a proctored exam. Students are advised to ensure that their computer device is compliant with the requirements of the online invigilation software early in the term to allow as much time as possible to resolve any issues that may arise.
+\section*{What you need}
+These are the Winter 2027 requirements. You will be notified of changes. Check the \href{https://proctortrack.com/tech-requirements/}{Proctortrack specifications} and \href{\proctorURL}{UR Courses remote proctoring guide} before each exam.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Windows 10 or later on an Intel or AMD PC (dual-core 2.4 GHz, 8 GB RAM minimum). Windows ARM and Snapdragon devices are unsupported.
+\item Mac with macOS Monterey 12 or later, Intel or Apple silicon and at least 8 GB RAM.
+\item Chromebook 100 or later works only on selected platforms. Confirm support with UR Courses and complete onboarding before relying on one. Phones and tablets cannot be used for these exams.
+\item Use current Chrome (recommended) or Firefox, version 100 or later. Enable JavaScript and third-party cookies.
+\item Use an 800 by 600 or better webcam, a microphone and a stable connection with at least 1.5 Mbps in each direction.
+\end{itemize}
+\section*{Before and during an exam}
+Complete onboarding by \commonParticipationDueA\ at 11:59 p.m., even if you have earned full participation credit. Onboarding must be complete at least 72 hours before an exam. Contact me early about equipment, access or accommodations.
+
+Have your student card or government photo ID ready. Write alone in a quiet space. Late arrivals receive no extra time and cannot start more than 30 minutes after opening except for technical problems. The scheduled closing time still applies.
+
+Report problems immediately using the exam support contact in the quiz description. Use Proctortrack live chat for software issues and notify me promptly. Give the time and describe the problem without sharing exam content.
+\newpage
+\section*{Land acknowledgement}
+The First Nations University of Canada is situated on Treaty 4 and Treaty 6 Territories, the original lands of the Cree, Dene, Saulteaux, Blackfoot, Dakota, Lakota, Nakoda, Nakota Sioux, and homeland of the Métis Nation.
+\section*{Registration and important dates}
+Check your registration, prerequisites and section in UR Self-Service. Stopping attendance does not withdraw you from the course. Consult your academic unit and the \href{\scheduleURL}{University academic schedule} for withdrawal procedures and deadlines.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item January 19: last day to add or drop without a record for the regular term.
+\item February 2: end of the 50\% refund and penalty-free payment periods.
+\item March 15: last day to withdraw with a grade of W.
+\item April 12: last day of classes. The exam period runs April 15--28.
+\end{itemize}
+\section*{Specialized accommodations}
+Students in this course who, because of a disability, may have need for specialized accommodations should please contact the \href{\accessibilityURL}{Centre for Student Accessibility} (Paskwaw Tower 119, 306 337-2200, \email{accessibility@uregina.ca}) and should also discuss these accommodations with their instructors. Please note that instructors do not have the authority to arrange for any accommodations independent of the Centre for Student Accessibility.
+
+\section*{Wellness and support}
+\raggedright Visit \href{https://www.uregina.ca/student-mental-health/index.html}{Student Mental Health} or request free FNUniv counselling by emailing \email{advising@firstnationsuniversity.ca} with the subject line \emph{counselling}.
+
+\section*{Conduct and intellectual property}
+Treat others respectfully in class, labs, Zoom and online discussions. The Student Code of Conduct covers non-academic misconduct too. Suspected academic misconduct is referred with supporting evidence to the Associate Dean Academic and Academic Administrator for investigation.
+
+Do not present another person's words or work as your own. Acknowledge borrowed ideas and follow the licence on each resource. Where no open licence applies, seek permission before redistributing teaching materials. The assessment restrictions on page 5 apply throughout.
 \end{document}

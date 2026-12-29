@@ -1,12 +1,17 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=.8in]{geometry}
-\usepackage{array,mathptmx}
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.68in]{geometry}
+\usepackage[scaled=.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\setlength{\tabcolsep}{4pt}
+\usepackage{array}
 \input{common.tex}
 \setlength{\parindent}{0pt}
 \newcommand{\heading}[1]{{\Large\bfseries MATH 110 Calculus I \hfill DRAFT\par}
 \medskip{\large Syllabus \quad \commonTermName\hfill #1\par}
 \smallskip \commonAuthor\quad Sections \commonSections\quad All times are Saskatchewan time.\par\medskip}
-\newcommand{\starttable}{\par\medskip\small\renewcommand{\arraystretch}{1.34}\begin{tabular}{@{}p{.285\linewidth}p{.145\linewidth}p{.505\linewidth}@{}}
+\newcommand{\starttable}{\par\medskip\normalsize\renewcommand{\arraystretch}{1.13}\begin{tabular}{@{}p{.30\linewidth}p{.145\linewidth}p{.492\linewidth}@{}}
 \hline\textbf{Date}&\textbf{Event}&\textbf{Topic or milestone}\\\hline}
 \newcommand{\topic}[2]{\csname commonDate#1\endcsname & #2 & \csname commonSubtitle#1\endcsname\\}
 \newcommand{\lab}[2]{\csname commonDate#1\endcsname & Lab & \textbf{#2}\\}
@@ -36,10 +41,10 @@ Lectures meet Tuesdays and Thursdays, \commonLectureTime\ Monday labs run \commo
 \topic{ZeroTwoEight}{2.8}
 \topic{ZeroThreeOne}{3.1}
 \hline\end{tabular}
-\par\bigskip\normalsize\textbf{Online review.} Sections 0.1, 0.A--0.D and 1.1 cover algebra, inequalities, coordinate geometry, quadratic graphs, trigonometry and functions. See page 3 for participation deadlines.
+\par\bigskip\normalsize\textbf{Online review.} Sections 0.1, 0.A--0.D and 1.1 cover algebra, inequalities, coordinate geometry, quadratic graphs, trigonometry and functions. Read the matching textbook section and attempt the problem set before lab. See page 3 for participation deadlines.
 \newpage
 \heading{March and April}
-Section 1.7 follows Chapter 3. We will use our experience with derivatives and graphs to revisit the precise definition of a limit.
+No class on Good Friday, March 26. Section 1.7 follows Chapter 3. We will use our experience with derivatives and graphs to revisit the precise definition of a limit.
 \starttable
 \lab{LabSix}{Quiz 5}
 \topic{ZeroThreeTwo}{3.2}
@@ -60,7 +65,7 @@ Section 1.7 follows Chapter 3. We will use our experience with derivatives and g
 \topic{ZeroFourFive}{4.5}
 \topic{ZeroFiveOne}{5.1}
 \topic{LabTwelve}{Review lab}
-\commonDateFinalClass & Review & Optional review class, \commonLectureTime\\
+\commonDateFinalClass & Review & Optional review (outside term classes), \commonLectureTime\\
 \commonDateFinal & \textbf{Final exam} & \textbf{\commonFinalTime}. Online, comprehensive (Proctortrack).\\
 \hline\end{tabular}
 \par\medskip\normalsize \textbf{Academic integrity.} Use AI for independent study only. Between practice attempts, ask about different examples only. Never submit assessment items to AI. No AI or external solvers during quizzes or exams. Weekly quizzes allow course resources. Both midterms and the final allow one personal handwritten letter-sized sheet (both sides), an approved scientific calculator and any supplied formula sheet. See outline page 5 for details and Undergraduate Calendar links.
@@ -69,7 +74,7 @@ Section 1.7 follows Chapter 3. We will use our experience with derivatives and g
 \textbf{Submit by 11:59 p.m. on the dates below.} Mastery quizzes close on the first Sunday at least 14 days after the lecture, with two exceptions. Work due during the February break moves to the following Sunday. All remaining mastery quizzes close on Wednesday, April 14, before the final.
 
 \medskip
-{\renewcommand{\arraystretch}{1.55}
+{\renewcommand{\arraystretch}{1.22}
 \begin{tabular}{@{}p{.185\linewidth}p{.235\linewidth}p{.51\linewidth}@{}}
 \hline\textbf{Due date}&\textbf{Mastery quizzes}&\textbf{Other participation activities}\\\hline
 \commonParticipationDueA & 1.4 & Hello, course outline quiz and Proctortrack onboarding\\
