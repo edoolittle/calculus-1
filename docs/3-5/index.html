@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.5 · Curve sketching | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{height:clamp(310px,40vw,415px);position:relative;overflow:hidden}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:10px 0}button{padding:6px 10px}button:disabled{opacity:.45;cursor:default}
+.reading{margin:9px 0;padding:10px}#clues{padding-left:22px;margin:6px 0}li{margin:5px 0}
+summary{color:#12594b}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="sketch.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 3.5</small>
+<h1>Curve sketching</h1>
+<p>Sketch on paper as you reveal each clue. Predict the shape of every branch before you show the curve.</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Coordinate axes with the features described in the numbered clues. The curve appears in the final step."></div>
+<figcaption><span>● Intercept</span><b class="red">┄ Asymptote</b><span>■ Extremum</span><span>◆ Inflection</span><b class="blue">━ Curve</b></figcaption></figure>
+<section aria-label="Build a sketch">
+<label for="example">Choose a function</label>
+<select id="example"><option>2x² / (x² − 1)</option><option>x⁴ − 4x² + 4</option><option>x³ / (x² + 1)</option><option>√(x² − 4x)</option></select>
+<div class="buttons"><button id="back">Back</button><button class="primary" id="next">Next clue</button><button id="reset">Start over</button></div>
+<div aria-live="polite">
+<ol id="clues"></ol><div class="reading" id="prompt"></div>
+</div>
+<details id="why" hidden><summary>Check the derivatives</summary><p id="first"></p><p id="second"></p></details>
+</section></div></main></body></html>
