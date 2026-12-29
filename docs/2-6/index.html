@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 · Implicit differentiation | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(315px,43vw,455px)}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin-bottom:10px}button{padding:6px 9px}
+input[type=range]{margin:8px 0}.reading{margin:10px 0;padding:12px;font-variant-numeric:tabular-nums}
+#result{font-weight:bold;margin-top:6px}summary{color:#12594b}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="implicit.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.6</small>
+<h1>Implicit differentiation</h1>
+<p>Move P along the curve. Can you tell from the differentiated equation when the tangent is horizontal or vertical?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Implicit curve and tangent at P. The point and tangent direction are described in the readout."></div>
+<figcaption><b class="blue">━ Curve</b><b class="red" id="key">┄ Tangent</b><span>● P</span></figcaption></figure>
+<section aria-label="Explore tangent directions">
+<label for="curve">Choose a curve</label>
+<select id="curve"><option>Circle · x² + y² = 1</option><option>Ellipse · 4x² + 9y² = 36</option><option>Folium · x³ + y³ = 6xy</option></select>
+<label for="position">Position of P along the curve</label>
+<input type="range" id="position" min="0" max="360" value="45">
+<div class="buttons"><button id="one"></button><button id="two"></button><button id="three"></button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite">
+<div id="point"></div><div id="equation"></div><div id="numbers"></div><div class="red" id="result"></div>
+</div>
+<div id="ask"></div>
+<details id="why"><summary>Explain the tangent test</summary>
+<p>Collect terms to get D y′ = N. If D ≠ 0, the slope is N/D. If N = 0 and D ≠ 0, the tangent is horizontal. On these curves, D = 0 and N ≠ 0 give a vertical tangent.</p>
+<p id="reason"></p>
+<p>Values are rounded to four decimal places when needed. The tangent uses unrounded coordinates.</p></details>
+</section></div></main></body></html>
