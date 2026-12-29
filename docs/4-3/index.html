@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.3 · The Fundamental Theorem of Calculus | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.graph{position:relative;overflow:hidden;height:220px}.graphs{display:grid;gap:10px;min-width:0}.math{font:20px Georgia,serif;margin:8px 0}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:11px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+#total{font-size:19px;font-weight:bold}#comparison{margin-top:6px;border-top:1px solid #9cbdb2;padding-top:5px}
+figcaption{justify-content:space-between}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="ftc.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 4.3</small>
+<h1>The Fundamental Theorem of Calculus</h1>
+<p>Move x. Can the accumulated area be negative while its graph is rising?</p>
+<div class="layout">
+<div class="graphs">
+<figure><div class="graph" id="upper" role="img" aria-label="Integrand with the region between the limits shaded and a vertical line at the moving limit."></div><figcaption><b class="blue" id="fn"></b><span>Shaded region between limits</span></figcaption></figure>
+<figure><div class="graph" id="lower" role="img" aria-label="Accumulation function with its tangent at x. Values and slope appear beside the controls."></div><figcaption><b>Accumulation g(x)</b><span class="red">Tangent at x</span></figcaption></figure>
+</div>
+<section aria-label="Explore accumulation">
+<label for="example">Choose an integral</label>
+<select id="example"><option>Signed area · upper limit x</option><option>Lower limit x · problem 1(c)</option><option>Upper limit x² · problem 1(d)</option><option>Evaluate an integral · problem 2(a)</option></select>
+<div class="math" id="formula"></div>
+<label for="x">x = <output id="value"></output></label>
+<input id="x" type="range" step="0.01">
+<div class="buttons"><button class="primary" id="try"></button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite"><div class="blue" id="height"></div><div id="total"></div><b class="red" id="rate"></b></div>
+<div id="ask"></div>
+<details id="why"><summary>Explain the slope</summary><p id="reason"></p><p>For continuous f, the derivative of the integral from a to x is f(x). A moving endpoint contributes its height times its rate of change, with a minus sign for a lower limit.</p></details>
+<details><summary>Evaluate using an antiderivative</summary><p id="primitive"></p><p id="calc"></p></details>
+<p><small>Values rounded to four decimal places as needed.</small></p>
+</section></div></main></body></html>
