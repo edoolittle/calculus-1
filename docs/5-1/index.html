@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.1 · Area between curves | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(325px,43vw,440px)}.math{font:18px Georgia,serif;margin:8px 0}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:11px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+#total{font-size:19px;font-weight:bold}#comparison{margin-top:6px;border-top:1px solid #9cbdb2;padding-top:5px}
+figcaption{justify-content:space-between}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="area.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 5.1</small>
+<h1>Area between curves</h1>
+<p>Move the green slice. Which boundary comes first in the subtraction? Use rectangles to estimate the area, then check your integral.</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Shaded region with a moving green slice. Boundary equations and slice measurements follow."></div>
+<figcaption><b class="blue" id="first"></b><b class="red" id="second"></b></figcaption></figure>
+<section aria-label="Explore the region">
+<label for="example">Choose a region</label>
+<select id="example"><option>Two parabolas · lecture</option><option>Crossing curves · lecture</option><option>Sideways parabola · lecture</option><option>Line and parabola · problem 2(a)</option></select>
+<div id="switch" hidden><label for="direction">Slice direction</label>
+<select id="direction"><option>Horizontal · integrate in y</option><option>Vertical · integrate in x</option></select></div>
+<label for="position">Slice at <output id="value"></output></label>
+<input id="position" type="range" min="0" max="100" aria-label="Slice position">
+<div class="reading" aria-live="polite"><div id="ends"></div><div id="total"></div></div>
+<label><input id="rect" type="checkbox"> Show right-endpoint rectangles</label>
+<div id="controls" hidden>
+<label for="count">Subintervals n = <output id="n"></output></label>
+<input type="range" id="count" min="1" max="64" aria-label="Number of subintervals">
+<div class="buttons"><button class="primary" id="double">Double n</button><button id="reset">Reset</button></div>
+<div id="estimate" aria-live="polite"></div>
+</div>
+<p id="ask"></p>
+<details id="solution"><summary>Reveal the integral and exact area</summary><div class="math" id="setup"></div><p id="why"></p></details>
+<small>Lengths and areas rounded to four decimal places as needed.</small>
+</section></div></main></body></html>
