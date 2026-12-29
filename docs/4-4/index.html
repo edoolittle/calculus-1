@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.4 · Indefinite integrals and net change | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.graph{position:relative;overflow:hidden;height:220px}.graphs{display:grid;gap:10px;min-width:0}.math{font:20px Georgia,serif;margin:8px 0}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:11px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+#total{font-size:19px;font-weight:bold}#comparison{margin-top:6px;border-top:1px solid #9cbdb2;padding-top:5px}
+figcaption{justify-content:space-between}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="change.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 4.4</small>
+<h1>Indefinite integrals and the Net Change Theorem</h1>
+<p id="intro"></p>
+<div class="layout"><div class="graphs">
+<figure><div class="graph" id="upper" role="img" aria-label="Rate graph shaded from the start to the selected time. Readings follow the controls."></div><figcaption><b id="rate"></b><span id="units"></span></figcaption></figure>
+<figure><div class="graph" id="lower" role="img" aria-label="Two accumulated quantities at the same time. Values follow the controls."></div><figcaption><b id="net"></b><b class="red" id="amount"></b></figcaption></figure>
+</div>
+<section aria-label="Investigate net change">
+<label for="example">Choose an example</label>
+<select id="example"><option>Changing direction · lecture</option><option>Velocity · problem 3(a)</option><option>Acceleration · problem 3(b)</option><option>Draining tank · problem 4</option></select>
+<div id="initial" hidden><label for="constant">v(0) = C = <output id="C"></output> m/s</label>
+<input id="constant" type="range" min="-6" max="0" step="1"></div>
+<div class="math" id="formula"></div>
+<label for="time">Time t = <output id="value"></output></label>
+<input id="time" type="range" step="0.01">
+<div class="buttons"><button class="primary" id="turn"></button><button id="end">End</button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite"><div id="height"></div><div id="total"></div><b class="red" id="sum"></b></div>
+<div id="ask"></div>
+<details><summary>Explain the graphs</summary><p id="why"></p><p id="calc"></p></details>
+<p><small>Readings rounded to three decimal places as needed.</small></p>
+</section></div></main></body></html>
