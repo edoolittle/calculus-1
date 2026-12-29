@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.5 · The chain rule | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(275px,36vw,390px)}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin-bottom:10px}button{padding:6px 9px}
+input[type=range]{margin:8px 0}.reading{margin:10px 0;padding:10px;font-variant-numeric:tabular-nums}
+#product{border-top:1px solid #aecac0;margin-top:6px;padding-top:6px;font-weight:bold}
+figcaption{gap:5px 14px}summary{color:#12594b}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="chain.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.5</small>
+<h1>The chain rule</h1>
+<p>At the origin, sin x and sin(3x) have the same height. Which curve rises faster? Predict both slopes before revealing the tangents.</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Sine and a composite sine curve from negative pi over two to pi over two. A vertical guide marks the shared input."></div>
+<figcaption><b class="blue">━ sin x</b><b class="red" id="legend"></b><span>Input x in radians</span></figcaption></figure>
+<section aria-label="Compare tangent slopes">
+<label for="inner">Inner function u = g(x)</label>
+<select id="inner"><option>3x</option><option>−3x</option><option>2x + π</option><option>x² + 1</option></select>
+<label for="input">Input x = <output id="value"></output></label>
+<input id="input" type="range" min="-180" max="180" value="0" aria-label="Input x in radians">
+<div class="buttons"><button id="left">−π/6</button><button id="origin">0</button><button id="right">π/6</button><button id="third">π/3</button><button id="reset">Reset</button></div>
+<label><input type="checkbox" id="show"> Show tangents and rates</label>
+<div class="reading" aria-live="polite">
+<div class="blue" id="base"></div><div class="red" id="composite"></div>
+<div id="rates" hidden><div id="outside"></div><div id="inside"></div><div id="product"></div></div></div>
+<div id="ask"></div>
+<details id="why"><summary>Why multiply the rates?</summary>
+<p>For a small change in x, the inner function changes by approximately g′(x) times that change. Sine then changes by approximately cos(u) times the change in u. Combining these two approximations gives the chain rule in the limit.</p>
+<p><strong>dy/dx = cos(g(x)) · g′(x)</strong></p><p id="answer"></p>
+<p>Displayed values are rounded to four decimal places when needed. Products use unrounded values.</p></details>
+</section></div></main></body></html>
