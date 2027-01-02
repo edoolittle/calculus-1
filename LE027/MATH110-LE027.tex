@@ -1,270 +1,254 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
 \usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{tikz}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroTwoSeven}
 \subtitle{\commonSubtitleZeroTwoSeven}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroTwoSeven}
-
+\tikzset{curve/.style={blue!65!black,very thick},guide/.style={gray,densely dotted},tangent/.style={red!75!black,dashed,thick}}
 \begin{document}
-
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Goals}
+\begin{itemize}
+\item Distinguish a quantity, its average rate of change and its instantaneous rate.
+\item Interpret the sign and units of a derivative in an application.
+\item Apply derivatives to motion, density, chemical reactions, populations and cost.
+\item Distinguish a mathematical model from observations of the world.
+\end{itemize}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\section{Rates and units}
+\begin{frame}{What does a derivative measure?}
+For $y=f(x)$:
+\[
+\text{average rate}=\frac{f(x+h)-f(x)}h,\qquad
+\text{instantaneous rate}=f'(x).
+\]
+If the derivative exists, it is the limit of the average rate as $h\to0$.
+\begin{itemize}
+\item Units: units of output divided by units of input.
+\item Sign: positive means an upward instantaneous rate; negative means a downward rate. On an interval, a consistently positive derivative implies increasing values.
+\item A zero derivative does not by itself establish an extremum or a constant function.
+\end{itemize}
 \end{frame}
+\section{Physics}
+\begin{frame}{Common physical rates}
+\begin{tabular}{lll}
+Quantity & Derivative & Units (SI)\\ \hline
+Position $s$ & $v=ds/dt$ & m/s\\
+Velocity $v$ & $a=dv/dt$ & m/s$^2$\\
+Charge $Q$ & $I=dQ/dt$ & C/s (A)\\
+Work $W$ & $dW/dt$ & J/s (W)\\
+Cumulative mass $m$ & $dm/dx$ & kg/m\\
+\end{tabular}
+\medskip
 
-
-\section{Rates of Change in the Natural and Social Sciences}
-
-\begin{frame}
-  \frametitle{Rates of Change}
-  \begin{itemize}[<+->]
-  \item Recall the concept of average rate of change.
-  \item If a variable $y$ depends on a variable $x$, then as $x$ goes
-    from $x_1$ to $x_2$, $y$ will go from $y_1$ to $y_2$.
-  \item The change in $x$ is $\Delta x = x_2-x_1$.  The corresponding
-    change in $y$ is $\Delta y = y_2-y_1$.
-  \item The average rate of change is $\ds \frac{\Delta y}{\Delta x}$.
-  \item However, it turns out that in many applications an easier concept to 
-    work with is the instantaneous rate of change
-    $\ds \frac{dy}{dx} = \lim_{\Delta x\to 0} \frac{\Delta y}{\Delta x}$.
-  \item We will explore applications of these ideas in physics, chemistry,
-    biology, and (micro-)economics.
-  \end{itemize}
+The independent variable need not be time. For charge accumulated along a wire, $dQ/dx$ is charge per unit length. A decay rate is often reported as the positive magnitude $-dN/dt$ for a decreasing amount $N$.
 \end{frame}
-
-
-\subsection{Physics}
-
-\begin{frame}
-  \frametitle{Rates of Change in Physics}
-  \begin{itemize}[<+->]
-  \item The derivative concept is common in many physical applications.
-  \item There are often different names associated with derivatives of
-    different quantities in physics.
-  \item For example, the derivative of position with respect to time
-    is velocity; the derivative of velocity with respect to time
-    is acceleration.
-  \item The derivative of charge with respect to time is 
-    called \textbf{current}.
-  \item The derivative of charge with respect to position is \textbf{charge
-    gradient}.
-  \item The derivative of work with respect to time is \textbf{power}.
-  \item The derivative of the amount of radioactive substance is called
-    item the \textbf{rate of decay}.
-  \end{itemize}
+\begin{frame}{Velocity, acceleration and speed}
+For motion along one line,
+\[
+v=s',\qquad a=v'=s'',\qquad \text{speed}=|v|.
+\]
+\begin{center}
+\begin{tabular}{c|cc}
+ & $a>0$ & $a<0$\\ \hline
+$v>0$ & speeding up & slowing down\\
+$v<0$ & slowing down & speeding up
+\end{tabular}
+\end{center}
+When $v\ne0$, speed increases if velocity and acceleration have the same nonzero sign, and decreases if their signs are opposite.
+At an instant with $v=0$, inspect motion on either side.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Velocity and Acceleration}
-  \begin{itemize}[<+->]
-  \item We have already encountered a common application of the rate-of-change
-    concept to physics: velocity and acceleration.
-  \item Time is the independent variable, usually represented by $t$.
-    Position along some line is the dependent variable, usually represented
-    by $s(t)$ or $x(t)$.
-  \item Velocity means instantaneous velocity, the derivative of the position
-    function.  Acceleration means instantaneous acceleration, the derivative
-    of the velocity function.
-  \item We can interpret the velocity and make conclusions
-    about the motion.  When the velocity is positive, the position is
-    increasing; when the velocity is negative, the position is decreasing,
-    and when the velocity is zero, the position is stationary.
-  \item We can make similar interpretations for the acceleration.
-  \end{itemize}
+\begin{frame}{Example: motion on a line}
+For $t\ge0$, suppose position is $s(t)=t^3-12t^2+36t$ metres,
+where $t$ is in seconds.
+\[
+v(t)=3(t-2)(t-6),\qquad a(t)=6(t-4).
+\]
+\begin{center}
+\begin{tabular}{c|cccc}
+$t$ & $(0,2)$ & $(2,4)$ & $(4,6)$ & $(6,\infty)$\\ \hline
+$v$ & $+$ & $-$ & $-$ & $+$\\
+$a$ & $-$ & $-$ & $+$ & $+$\\
+speed & decreasing & increasing & decreasing & increasing
+\end{tabular}
+\end{center}
+The object is at rest at $t=2,6$. It moves in the negative direction between these times. At $t=4$, acceleration is zero but velocity is not.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Velocity and Acceleration}
-  \begin{itemize}[<+->]
-  \item Suppose, for example, a prticle moves on a line according to a law
-    of motion given by $s(t)=t^3-12t^2+36t$.
-  \item The velocity of the particle at time $t$ is $s'(t)=3t^2-24t+36$.
-  \item The acceleration of the particle at time $t$ is $s''(t)=6t-24$.
-  \item The particle is at rest when $s'(t)=0$, i.e., when $3t^2-24t+36=0$.
-    \uncover<+->{Solving the quadratic equation we have $t^2-8t+12=0$ which
-    implies $t=2$ and $t=6$.}
-  \item The particle is moving in the positive direction when $s'(t)>0$, i.e.,
-    when $3t^2-24t+36 > 0$.
-    \uncover<+->{Solving that inequality, we have $3(t-2)(t-6)>0$, which is
-    the case when both factors have the same sign, i.e., when $t<2$ or $t>6$.}
-  \item Similarly, we can figure out when the particle is speeding up by
-    solving the inequality $s''(t)>0$.
-  \end{itemize}
+\begin{frame}{Compare the velocity and acceleration graphs}
+\begin{center}
+\begin{tikzpicture}[scale=.86,x=.8cm,y=.045cm]
+\draw[->](-.25,0)--(8.6,0)node[right]{$t$ (s)};
+\draw[->](0,-16)--(0,43)node[above]{$v$ (m/s)};
+\foreach \t in {2,4,6}{\draw[guide](\t,-14)--(\t,37);\node[below,fill=white,inner sep=1pt]at(\t,0){\scriptsize $\t$};}
+\draw[curve,domain=0:8,samples=100]plot(\x,{3*(\x-2)*(\x-6)});
+\node[left]at(0,36){\scriptsize $36$};\node[left]at(0,-12){\scriptsize $-12$};
+\fill(2,0)circle(1.7pt);\fill(6,0)circle(1.7pt);
+\begin{scope}[yshift=-3.45cm,y=.05cm]
+\draw[->](-.25,0)--(8.6,0)node[right]{$t$ (s)};
+\draw[->](0,-27)--(0,29)node[above]{$a$ (m/s$^2$)};
+\foreach \t in {2,4,6}{\draw[guide](\t,-25)--(\t,25);\node[below,fill=white,inner sep=1pt]at(\t,0){\scriptsize $\t$};}
+\draw[red!75!black,very thick,domain=0:8]plot(\x,{6*(\x-4)});
+\node[left]at(0,24){\scriptsize $24$};\node[left]at(0,-24){\scriptsize $-24$};
+\fill(4,0)circle(1.7pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Linear Density}
-  \begin{itemize}[<+->]
-  \item In the previous example, we differentiated with respect to time
-    to get a \textit{rate}.
-  \item We can also differentiate with respect to a space variable.
-  \item Consider a metal rod manufactured in such a way that the 
-    cumulative mass at a given location $x$ on the rod
-    is $m(x)=\sqrt{x}$, where $m$ is measured in kg and $x$ is measured
-    in meters from the end of the rod.
-  \item The mass of material between locations $x_1$ and $x_2$ 
-    is $\Delta m = m(x_2)-m(x_1)$.
-  \item The density of material between locations $x_1$ and $x_2$ is
-    $[m(x_2)-m(x_1)]/(x_2-x_1)=\Delta m/\Delta x$.
-  \item The \textit{linear density} of material is the limit as 
-    $\Delta x\to 0$, namely $dm/dx$.
-  \item In the above example, the linear density is $d\sqrt{x}/dx
-    = 1/(2\sqrt{x})$.
-  \end{itemize}
+\begin{frame}{Linear density}
+Suppose the cumulative mass of a rod from its left end to position $x$ is
+$m(x)=\sqrt{x}$ kg, with $x$ measured in metres.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.7cm]
+\draw[fill=gray!15](0,0)rectangle(5,.45);
+\draw[fill=blue!35](2,0)rectangle(3,.45);
+\draw[guide](2,-.45)--(2,.7);\draw[guide](3,-.45)--(3,.7);
+\draw[<->](2,.85)--node[above]{$\Delta x$}(3,.85);
+\node[below]at(0,0){$0$};\node[below]at(2,0){$x_1$};\node[below]at(3,0){$x_2$};
+\node[above]at(2.5,.45){\small $\Delta m$};
+\end{tikzpicture}
+\end{center}
+The mass per unit length averaged over a segment is
+$\Delta m/\Delta x$. At $x>0$, the instantaneous (local) linear density is
+\[
+m'(x)=\frac{1}{2\sqrt{x}}\quad\text{kg/m}.
+\]
+This idealized model has an unbounded density near $x=0$.
 \end{frame}
-
-
-\subsection{Chemistry}
-
-\begin{frame}
-  \frametitle{The Rate of a Reaction}
-  \begin{itemize}[<+->]
-  \item Consider a chemical reation like NaOH + HCl $\to$ NaCl + H$_2$O.
-  \item NaOH and HCl are \textit{reactants}, 
-    and NaCl and water H$_2$O are \textit{products}.
-  \item We measure the amount of NaCl, say, by its
-    \textit{concentration} in moles per liter,
-    represented by [NaCl].
-  \item Chemists are interested in the rate of change of concentration.
-  \item Mass conservation tells us that
-    \begin{align*}
-      \frac{d[\mbox{NaCl}]}{dt} 
-      \uncover<+->{= \frac{d[\mbox{H$_2$O}]}{dt} }%
-      \uncover<+->{= -\frac{d[\mbox{NaOH}]}{dt} }%
-      \uncover<+->{= -\frac{d[\mbox{HCl}]}{dt} }%
-    \end{align*}
-  \item That derivative is called the \textit{rate of the reaction}.
-  \item In a reaction like 2H$_2$ + O$_2$ $\to$ 2H$_2$O, we write
-    \begin{align*}
-      \frac{1}{2} \frac{d[\mbox{H$_2$O}]}{dt} 
-      \uncover{= -\frac{d[\mbox{O$_2$}]}{dt} }%
-      \uncover{= -\frac{1}{2} \frac{d[\mbox{H$_2$}]}{dt} }%
-    \end{align*}
-  \end{itemize}
+\section{Chemistry and biology}
+\begin{frame}{Chemical reaction rates}
+For an idealized, well-mixed reaction at constant volume,
+\[
+A+B\longrightarrow C,
+\]
+the brackets $[A]$ denote concentration in mol/L. Stoichiometry gives
+\[
+\frac{d[C]}{dt}=-\frac{d[A]}{dt}=-\frac{d[B]}{dt}.
+\]
+More generally, for $2\mathrm{H_2}+\mathrm{O_2}\to2\mathrm{H_2O}$,
+\[
+r=\tfrac12\frac{d[\mathrm{H_2O}]}{dt}
+=-\frac{d[\mathrm{O_2}]}{dt}
+=-\tfrac12\frac{d[\mathrm{H_2}]}{dt}.
+\]
+Rates are expressed in concentration per unit time, e.g.\ mol/(L\,s).
 \end{frame}
-
-
-\subsection{Biology}
-
-\begin{frame}
-  \frametitle{Population Dynamics}
-  \begin{itemize}[<+->]
-  \item A standard application of calculus to biology is in the study
-    of population changes over time, i.e., population dynamics.
-  \item We measure the size of a population by counting individuals,
-    so the number is really \textit{discrete}.  However, it is
-    convenient to use a continuous
-    variable for the size of large populations.
-  \item The simplest model of population growth is exponential, $P(t)
-    = P_0 2^t$.  You will learn about exponential functions in MATH 111.
-  \item Typically, we have some relationship between $dP/dt$ and $P$,
-    e.g., 
-    \begin{align*}
-      \frac{dP}{dt} = r_0 \left(1-\frac{P(t)}{P_c}\right) P(t)-\beta P(t)
-    \end{align*}
-    and we have to determine something about $P(t)$, e.g., when is $P(t)$
-    constant.
-  \end{itemize}
+\begin{frame}{Population dynamics}
+A count of individuals is discrete, but we can model its trend by a differentiable function $P(t)$.
+One model with proportional harvesting is
+\[
+P'=r_0(1-P/P_c)P-\beta P,
+\]
+where $P_c$ is carrying capacity and $r_0,\beta$ are rates per unit time.
+\begin{itemize}
+\item $P'>0$: modeled population increases.
+\item $P'<0$: modeled population decreases.
+\item An equilibrium is a constant solution, so $P'=0$ at its population level.
+\end{itemize}
+We can find equilibria by algebra, without solving the differential equation. Exponential growth and decay receive further attention in MATH 111.
 \end{frame}
-
-
-\subsection{Economics}
-
-\begin{frame}
-  \frametitle{Marginal Cost}
-  \begin{itemize}[<+->]
-  \item Suppose we need to produce a widget.  
-  \item Producing one widget is very expensive because we have to retool
-    our factory.
-  \item However, producing \textbf{one more} widget after producing 100
-    widgets is probably much less expensive.
-  \item The cost of producing one more widget after producing $x$ units
-    is called \textbf{the marginal cost at production level $x$.}
-  \item The formula for marginal cost is $C(x+1)-C(x)$, where $x$ is the
-    production level and $C(x)$ is the cost for an entire production run
-    of $x$ units.  For example, the marginal cost of producing one more 
-    unit after you have produced 100 units is $C(101)-C(100)$.
-  \item The word \textit{marginal} comes from the practice of keeping track
-    of the differences $C(x+1)-C(x)$ in the margin of an account.
-  \end{itemize}
+\begin{frame}{Equilibrium versus stability}
+Example: $P_c=10000$, $r_0=0.05$/year, $\beta=0.04$/year.
+\[
+P'=0.01P-0.000005P^2.
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.13cm,y=.083cm]
+\draw[->](-.12,0)--(3.35,0)node[right]{$P$ (fish)};
+\draw[->](0,-22)--(0,8)node[above]{$P'$ (fish/year)};
+\draw[curve,domain=0:3.1,samples=90]plot(\x,{10*\x-5*\x*\x});
+\draw[guide](2,-20)--(2,7);
+\fill(0,0)circle(1.5pt)node[above left]{\scriptsize $0$};
+\fill(2,0)circle(1.5pt)node[above right]{\scriptsize $2000$};
+\node[left]at(0,5){\scriptsize $5$};
+\draw[->,thick] (.4,-18)--(1.5,-18);
+\draw[->,thick] (2.9,-18)--(2.2,-18);
+\node[below]at(1,-18){\scriptsize increase};
+\node[below]at(2.55,-18){\scriptsize decrease};
+\end{tikzpicture}
+\end{center}
+The positive equilibrium is attracting in this model. Zero is also an equilibrium, but it is not attracting from small positive populations.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Marginal Cost and Derivatives}
-  \begin{itemize}[<+->]
-  \item Marginal cost can be approximated well using derivatives.
-  \item Recall that $\ds C'(x) = \lim_{h\to 0} \frac{C(x+h)-C(x)}{h}$.
-  \item Since $h=1$ is close to $0$ in a typical economics 
-    application, we have
-    $\ds C'(x) \approx \frac{C(x+1)-C(x)}{1} = C(x+1)-C(x)$.
-  \item In other words, the marginal cost at production level $x$ 
-    is usually close enough to $C'(x)$ for the latter to be a useful
-    approximation.
-  \item Suppose, for example, that the cost of producing $x$ cases 
-    of cigars is $C(x)=1000+30x-0.1x^2$.  The $1000$ is the fixed
-    start-up cost; the 30 in $20x$ is the cost of materials per unit,
-    and the term $-0.1x^2$ is a correction factor for economy of scale.
-  \item The marginal cost at production level $50$ is approximately
-    $C'(50)=30-0.2(50)=20$.
-  \end{itemize}
+\section{Environmental applications}
+\begin{frame}{A hypothetical prairie creek}
+Imagine monitoring spring water level near Regina. For practice, use a hypothetical model, not recorded data:
+\[
+H(t)=1.2+0.12t-0.01t^2,\quad 0\le t\le12,
+\]
+where $H$ is in metres above a reference level and $t$ in days.
+\begin{columns}
+\column{.55\textwidth}
+At day 4,
+\[
+H'(4)=0.12-0.02(4)=0.04
+\]
+m/day (4 cm/day). At day 8, $H'(8)=-0.04$ m/day. The level is above the reference, but falling.
+\column{.45\textwidth}
+\begin{tikzpicture}[x=.235cm,y=1.65cm]
+\draw[->](0,0)--(13,0)node[right]{$t$};
+\draw[->](0,0)--(0,1.8)node[above]{$H$};
+\draw[curve,domain=0:12,samples=70]plot(\x,{1.2+.12*\x-.01*\x*\x});
+\draw[guide](4,0)--(4,1.52);\draw[guide](8,0)--(8,1.52);
+\draw[tangent](2,1.44)--(6,1.60);
+\draw[tangent](6,1.60)--(10,1.44);
+\foreach \t in {4,8,12}{\node[below]at(\t,0){\scriptsize $\t$};}
+\node[left]at(0,1.2){\scriptsize $1.2$};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
-
-
-\section{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item A particle moves along a horizontal line so that its coordinate
-    at time $t$ is $x=\sqrt{b^2+c^2t^2}$, $t \ge 0$, where $b$ and $c$
-    are positive constants.
-    \begin{enumerate}
-    \item Find the velocity and acceleration functions.
-    \item Show that the particle always moves in a positive direction.
-    \end{enumerate}
-  \item The mass of part of a wire is $x(1+\sqrt{x})$ kilograms, where
-    $x$ is measured in meters from one end of the wire.  Find the linear
-    density of the wire when $x=4$ m.
-  \item The cost, in dollars, of producing $x$ units of a certain commodity
-    is $\ds C(x)=920+2x-0.02x^2 + 0.00007x^3$.
-    \begin{enumerate}
-    \item Find the marginal cost function.
-    \item Find $C'(100)$ and explain its meaning.
-    \item Compare $C'(100)$ with the cost of producing the 101st item.
-    \end{enumerate}
-  \end{enumerate}
+\begin{frame}{From a model to observations}
+\begin{itemize}
+\item Water level, flow, ice conditions, temperature, and seasonal events are different quantities. Choose the one you intend to measure and state its units.
+\item An observed change over several days gives an average rate, not an exact instantaneous rate.
+\item Discuss which features of the land, water, weather, or season a smooth model leaves out.
+\item Local observations and Indigenous knowledge may help identify relevant questions; include community-held knowledge only with appropriate permission and attribution.
+\end{itemize}
+A model is a tool for reasoning, not a replacement for local knowledge or measurement.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~2.7.  After you have finished it,
-  you should try the following additional exercises from Section~2.7:
-  \begin{itemize}
-  \item[2.7] C-level: 1--4, 6--10, 17--18, 22, 27--30; \\
-    B-level: 11--16, 19--21, 23--24, 25--26; \\
-    A-level: 31--36
-  \end{itemize}
+\section{Economics}
+\begin{frame}{Marginal cost}
+Let $C(x)$ be a total cost in dollars at production level $x$.
+In calculus, the marginal cost function is $C'(x)$, in dollars/item.
+The exact additional cost of the next item is
+\[
+C(x+1)-C(x)\quad\text{dollars}.
+\]
+Numerically, $C'(x)$ can approximate this change for a one-item increment, if the cost derivative varies little over that interval.
+There is no general guarantee that the one-item approximation is accurate.
 \end{frame}
-
-
+\begin{frame}{Example: comparing costs}
+A workshop has the hypothetical cost model
+\[
+C(x)=1000+30x-0.1x^2,\qquad 0\le x\le100.
+\]
+The fixed cost is 1000 dollars. At production level 50:
+\[
+C'(50)=30-0.2(50)=20\quad\text{dollars/item}.
+\]
+The exact additional cost of item 51 is
+\[
+C(51)-C(50)=19.90\quad\text{dollars}.
+\]
+The derivative overestimates the additional cost by 10 cents in this model.
+\end{frame}
+\section{Practice}
+\begin{frame}{Examples}
+\begin{enumerate}
+\item For $s(t)=\sqrt{b^2+c^2t^2}$ with $t\ge0$, $b,c>0$, find velocity and acceleration. Show that velocity is positive for $t>0$.
+\item A wire has cumulative mass $m(x)=x(1+\sqrt{x})$ kg, with $x$ in metres. Find linear density at $x=4$.
+\item The cost in dollars is $C(x)=920+2x-0.02x^2+0.00007x^3$. Find $C'(100)$, interpret it, and compare with $C(101)-C(100)$.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Exercises}
+Work on Problem Set~2.7 and the Section~2.7 mastery quiz.
+Additional exercises from the textbook:
+\begin{itemize}
+\item C-level: 1--4, 6--10, 17--18, 22, 27--30
+\item B-level: 11--16, 19--21, 23--24, 25--26
+\item A-level: 31--36
+\end{itemize}
+\end{frame}
 \end{document}
-

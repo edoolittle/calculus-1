@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.3 · The product rule | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{height:clamp(285px,35vw,385px);position:relative;overflow:hidden}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+td,th{text-align:right;padding:5px 0;border-bottom:1px solid #cbdad4}
+th:first-child{text-align:left}tbody th{font-weight:500}
+tbody th:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--swatch);border:1px solid #536661}
+.reading{padding:10px;margin:8px 0}figcaption{display:block}input[type=range]{margin:9px 0}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:420px){table{font-size:13px}tbody th:before{display:none}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="area.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.3</small>
+<h1>Why the product rule has two terms</h1>
+<p>At x = 1 the rectangle has width f(1) and height g(1). Increase x to 1 + h. Three pieces appear. Why do only two contribute to the derivative?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Original rectangle with an added right strip, top strip and corner. Dimensions and areas are given below."></div>
+<figcaption id="dims"></figcaption></figure>
+<section aria-label="Compare areas and rates">
+<label for="example">Width and height</label>
+<select id="example"><option>f(x) = x + 2, g(x) = x + 1</option><option>f(x) = x, g(x) = x²</option><option>f(x) = 1, g(x) = x</option></select>
+<label for="gap">Increment h <output id="value"></output></label>
+<input type="range" id="gap" min="0" max="7" value="7">
+<div class="buttons"><button class="primary" id="shrink">Shrink h</button><button id="limit">Take the limit</button><button id="reset">Reset</button></div>
+<div aria-live="polite">
+<table aria-label="Added areas and contributions to the difference quotient">
+<thead><tr><th>Piece</th><th>Area</th><th id="rate">Area / h</th></tr></thead>
+<tbody>
+<tr style="--swatch:#ffc675"><th>Right · g Δf</th><td id="a0"></td><td id="r0"></td></tr>
+<tr style="--swatch:#86d6ae"><th>Top · f Δg</th><td id="a1"></td><td id="r1"></td></tr>
+<tr style="--swatch:#b8afce"><th>Corner · Δf Δg</th><td id="a2"></td><td id="r2"></td></tr>
+</tbody><tfoot><tr><th>Total</th><th id="area"></th><th id="total"></th></tr></tfoot></table>
+<div class="reading" id="result"></div></div>
+<div id="ask"></div>
+<details id="why"><summary>Explain the product rule</summary>
+<p>Divide the change in area by h ≠ 0. The strips give g(Δf/h) and f(Δg/h). The corner gives (Δf/h)Δg. As h → 0, Δf/h approaches f′ and Δg approaches zero, so the corner contributes zero.</p>
+<p><strong>(fg)′ = f′g + fg′</strong></p>
+<p>The picture uses positive h. The same algebra works with signed changes and gives the two-sided derivative for differentiable functions.</p>
+<p id="worked"></p></details>
+</section></div></main></body></html>

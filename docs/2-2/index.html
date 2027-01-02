@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.2 · The derivative as a function | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.plot{position:relative;overflow:hidden;height:clamp(170px,22vw,225px)}
+figcaption{border:0;background:#edf2ef;padding:5px 12px;justify-content:space-between}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 12px}
+.buttons{gap:6px;margin-bottom:12px}button{padding:6px 9px}
+.reading{margin:10px 0;padding:12px}#slope{font-size:20px}
+@media(max-width:680px){.plot{height:155px}.layout{gap:8px}p{margin-bottom:6px}input[type=range]{margin:8px 0}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="trace.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.2</small>
+<h1>The derivative as a function</h1>
+<p>Move the slider. The slope of the tangent above becomes the height of the point below.</p>
+<div class="layout">
+<figure>
+<figcaption><b>Function · f(x)</b><b class="red" id="topLabel"></b></figcaption>
+<div class="plot" id="upper" role="img" aria-label="Function and tangent at the selected input"></div>
+<figcaption><b class="blue">Derivative · f′(x)</b><b class="blue" id="bottomLabel"></b></figcaption>
+<div class="plot" id="lower" role="img" aria-label="Trace of tangent slopes at the same inputs"></div>
+</figure>
+<section aria-label="Explore the derivative">
+<label for="example">Choose a function</label>
+<select id="example"><option>x³/3 − x + 1</option><option>x³</option><option>|x|</option><option>cos x</option></select>
+<label for="position">Input x = <output id="value"></output></label>
+<input type="range" id="position" min="-200" max="200" value="-150">
+<div class="buttons"><button id="left">−1</button><button id="zero">0</button><button id="right">1</button><button id="clear">Clear trace</button><button id="reset">Reset</button></div>
+<label><input type="checkbox" id="reveal"> Show the full derivative and formula</label>
+<div class="reading" aria-live="polite" aria-atomic="true">
+<div id="point"></div><div id="slope" class="blue"></div><div id="formula"></div></div>
+<div id="ask"></div>
+<details id="why"><summary>Explain the graph</summary><p id="reason"></p></details>
+</section></div></main></body></html>

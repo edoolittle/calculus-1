@@ -17,7 +17,7 @@ GREP=grep
 PDFLATEX=pdflatex
 
 #TEXFILE	= slides.tex
-TEXFILES	= MATH110-Syllabus.tex
+TEXFILES	= MATH110-Syllabus.tex MATH110-Outline.tex
 SUBDIRS		= $(wildcard LE* PS* FE FS MT* QZ* SF* SG)
 
 .PHONY: default

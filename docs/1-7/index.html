@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.7 · The epsilon–delta challenge | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.plot{position:relative;overflow:hidden;height:clamp(180px,21vw,235px)}
+#wide{height:clamp(155px,17vw,190px)}
+figcaption{background:#edf2ef;padding:5px 12px;justify-content:space-between}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 9px}
+.reading{margin:10px 0;padding:12px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:5px 0 8px}summary{color:#12594b}
+.purple{color:#693e9e}.green{color:#126246}
+input[type=number]{width:8em;font:inherit;padding:3px;border:1px solid #92ada4;border-radius:5px}
+@media(max-width:680px){.plot{height:170px}#wide{height:130px}.layout{gap:6px}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="challenge.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 1.7</small>
+<h1>The epsilon–delta challenge</h1>
+<p>In lim<sub>x → a</sub> f(x) = L, the function is f(x) = x², the input approaches a = 2 and the proposed limit is L = 4. Given ε &gt; 0, choose δ &gt; 0 so that <strong>0 &lt; |x − 2| &lt; δ implies |x² − 4| &lt; ε.</strong></p>
+<div class="layout">
+<figure>
+<figcaption><b class="blue">Overview · y = x²</b><span>Centre (2, 4)</span></figcaption>
+<div class="plot" id="wide" role="img" aria-label="Parabola with the input and output bands centred at (2, 4)."></div>
+<figcaption><b>Close-up · h = x − 2</b><span>e = x² − 4</span></figcaption>
+<div class="plot" id="zoom" role="img" aria-label="Error curve and tangent. Open circles exclude the centre and both input boundaries. The result describes whether the entire punctured input band works."></div>
+<figcaption><span class="blue">━ e = 4h + h²</span><span>┄ Tangent e = 4h</span><span class="red" id="key">● Counterexample</span></figcaption>
+</figure>
+<section aria-label="Choose the tolerances">
+<label for="eps" class="green">Output tolerance ε</label> <input id="eps" type="number" min=".1" max="1.5" step="any" value=".5">
+<input id="es" type="range" min=".1" max="1.5" step=".01" value=".5" aria-label="Output tolerance slider">
+<label for="delta" class="purple">Input tolerance δ</label> <input id="delta" type="number" min=".005" max=".45" step="any" value=".125">
+<input id="ds" type="range" min=".005" max=".45" step=".001" value=".125" aria-label="Input tolerance slider">
+<div class="buttons"><button id="guess">Tangent ε/4</button><button id="factor">Factoring ε/5</button><button id="mvt">MVT ε/6</button><button id="exact">Largest valid δ</button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite"><div id="choice"></div><strong id="status"></strong><div id="edge"></div><div class="red" id="witness"></div></div>
+<p>Compare the four choices at ε = 0.5, then try 0.1 and 1.5. Why can the curve touch the boundary at h = δ?</p>
+<details><summary>From an estimate to a proof</summary>
+<p>The tangent predicts δ = ε/4, but the actual error on the right includes h². For 0 &lt; |h| &lt; δ, we have |4h + h²| ≤ 4|h| + h² &lt; 4δ + δ².</p>
+<p><b>Factoring.</b> If |x − 2| &lt; 1, then |x + 2| &lt; 5. Thus |x² − 4| &lt; 5|x − 2|. Choose δ = min(1, ε/5).</p>
+<p><b>Mean Value Theorem.</b> On [1, 3], |2x| ≤ 6. Hence |x² − 4| ≤ 6|x − 2|. Choose δ = min(1, ε/6).</p>
+<p><b>Largest valid δ.</b> Solve 4δ + δ² = ε to get δ = √(4 + ε) − 2. Equality is safe because h = δ is excluded. Any larger choice includes that input, where the output error equals ε.</p></details>
+<details><summary>Reading the graphs</summary><p>The purple vertical lines bound the input band. The green horizontal lines bound the output band. The close-up rescales automatically. The controls allow 0.1 ≤ ε ≤ 1.5 and 0.005 ≤ δ ≤ 0.45. The strategy buttons use unrounded values. Changing ε keeps the current δ for a new challenge.</p></details>
+</section></div></main></body></html>

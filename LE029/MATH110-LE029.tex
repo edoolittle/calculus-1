@@ -1,214 +1,189 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
-\documentclass[serif,ignorenonframetext]{beamer}
-
+\documentclass[ignorenonframetext]{beamer}
 \input{../common.tex}
-
-\usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
-\mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
+\usepackage{mathptmx,tikz}
+\usefonttheme{serif}
+\usetheme{\commonTheme}
+\usecolortheme{\commonColorTheme}
 \title{\commonTitleZeroTwoNine}
 \subtitle{\commonSubtitleZeroTwoNine}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroTwoNine}
-
 \begin{document}
-
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}[plain]\centering
+{\large\inserttitle\par}\medskip
+{\Large\bfseries\insertsubtitle\par}\bigskip
+\insertauthor\par\smallskip\insertinstitute\par\bigskip
+\alert{\insertdate}
 \end{frame}
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\begin{frame}{How much does the output change?}
+A point moves along the upper half of a circle of radius 5. At $x=3$ its height is 4.
+\[
+ f(x)=\sqrt{25-x^2},\qquad f(3.1)=\sqrt{15.39}.
+\]
+Without a calculator, predict the direction and size of the change.
+\begin{itemize}
+\item Use a tangent line to estimate a nearby value.
+\item Compare the predicted change with the actual change.
+\item Translate uncertainty in a measurement into uncertainty in a result.
+\end{itemize}
 \end{frame}
-
-\section{Linear Approximations and Differentials}
-
-
-\subsection{Linear Approximations}
-
-\begin{frame}
-  \frametitle{Linear Approximations}
-  \begin{itemize}[<+->]
-  \item Recall that the big idea of differential calculus is that
-    the tangent line is the ``best linear approximation'' to a curve.
-  \item The equation of the tangent line in point-slope form
-    is $y-f(a)=f'(a)(x-a)$.
-  \item Solving for $y$, we have $y=f(a) + f'(a) (x-a)$.
-  \item To say that the tangent line is an approximation to the curve
-    means $f(x) \approx f(a) + f'(a) (x-a)$.
-  \item The function on the right side of the above expressions is
-    called the \textbf{linearization} of $f$ at $a$ and is sometimes
-    denoted $L(x)$.
-  \end{itemize}
+\begin{frame}{From a derivative to a linearization}
+If $f$ is differentiable at $a$, then
+\[
+ \frac{f(a+h)-f(a)}h\longrightarrow f'(a)\quad(h\to0).
+\]
+For small $h$, estimate $f(a+h)$ by $f(a)+f'(a)h$.
+With $x=a+h$, the tangent line gives the \alert{linearization}
+\[
+ \boxed{L(x)=f(a)+f'(a)(x-a).}
+\]
+The value and slope agree at $a$. The error divided by $|h|$ tends to zero as $h\to0$.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Example: $f(x)=\sqrt{25-x^2}$ near $3$}
-  \begin{itemize}[<+->]
-  \item Let's find the best linear approximation to $f(x)=\sqrt{25-x^2}$
-    near $x=3$.
-  \item We need to compute $f(3)$ and $f'(3)$.
-  \item $\ds f(3)=\sqrt{25-3^2} = \sqrt{16} = 4$.
-  \item $\ds f'(x) = \frac{1}{2} (25-x^2)^{-1/2} \cdot -2x$ by the chain
-    rule.
-  \item $\ds f'(3)= \frac{1}{2} \frac{1}{4} \cdot -6 = -\frac{3}{4}$.
-  \item So the linearization of $f(x)$ near $x=3$ is 
-    \begin{align*}
-      L(x)= f(3) + f'(3) (x-3) = 4 - \frac{3}{4} (x-3)
-    \end{align*}
-  \item So we can say $\ds \sqrt{25-x^2} \approx 4-\frac{3}{4} (x-3)$.
-  \end{itemize}
+\begin{frame}{Return to the circle}
+\begin{columns}
+\column{.49\textwidth}
+\begin{tikzpicture}[scale=.77]
+\draw[->] (0,0)--(5.4,0) node[right]{$x$};
+\draw[->] (0,0)--(0,6.2) node[above]{$y$};
+\draw[blue!75!black,very thick] (5,0) arc(0:90:5);
+\draw[red!75!black,thick,dashed] (.5,5.875)--(5,2.5) node[right]{$L$};
+\draw[dotted] (3,0)node[below]{3}--(3,4)--(0,4)node[left]{4};
+\fill (3,4) circle(2pt) node[above right]{$(3,4)$};
+\node at (4.1,1.8){$f$};
+\end{tikzpicture}
+\column{.51\textwidth}
+\[
+ f'(x)=\frac{-x}{\sqrt{25-x^2}}
+\]
+At $3$ the slope is $-3/4$.
+\[
+ L(x)=4-\tfrac34(x-3).
+\]
+A step of $0.1$ to the right lowers the tangent by $0.075$.
+\[
+ \sqrt{15.39}\approx 3.925.
+\]
+\end{columns}
 \end{frame}
-
-\begin{frame}
-  \frametitle{The Error in a Linear Approximation}
-  \begin{itemize}[<+->]
-  \item The approximation $\ds \sqrt{25-x^2} \approx 4-\frac{3}{4} (x-3)$ is
-    exact at $x=3$.
-  \item The further from $x=3$ we get, the worse the approximation.
-  \item The error is exactly $\ds 4-\frac{3}{4} (x-3)-\sqrt{25-x^2}$.
-  \item If we knew the error exactly we could figure out $\sqrt{25-x^2}$
-    exactly and we wouldn't need an approximation!
-  \item So the game now is to estimate the error.
-  \item You will study the problem of estimating the error when you study
-    Taylor series, beginning in MATH 111.
-  \item For now, we will just make some educated guesses.
-  \end{itemize}
+\begin{frame}{How close is close enough?}
+The upper semicircle is concave down. Its tangent overestimates the height away from the point of contact.
+\[
+ E(x)=|L(x)-f(x)|=L(x)-\sqrt{25-x^2}.
+\]
+\begin{center}
+\begin{tabular}{c|ccc}
+$x$ & $L(x)$ & $f(x)$ & $E(x)$\\\hline
+3.1&3.925&3.9230&0.0020\\
+3.5&3.625&3.5707&0.0543\\
+4&3.250&3.0000&0.2500
+\end{tabular}
+\end{center}
+Values are rounded. Which estimates meet a tolerance of $0.1$?
+The slope alone does not guarantee a particular accuracy.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Range of Applicability of a Linear Approximation}
-  \begin{itemize}[<+->]
-  \item We will actually turn the problem around.  We will not ask
-    for the error or a bound on the error.
-  \item Instead we will ask, ``For what $x$ values is the approximation
-    $f(x) \approx f(a) + f'(a)(x-a)$ within an error of $0.1$?''
-  \item We can translate that statement to an inequality to be solved
-    for $x$:
-    \begin{align*}
-      \left(f(a) + f'(a)(x-a)\right) - 0.1 
-      < f(x) 
-      < \left(f(a) + f'(a)(x-a)\right) + 0.1
-    \end{align*}
-  \item For now, the best way for us to solve that inequality is
-    graphically.
-  \end{itemize}
+\begin{frame}{Choosing an easy centre}
+Use $f(x)=\sqrt{1-x}$ at $a=0$. Since $f(0)=1$ and $f'(0)=-1/2$,
+\[
+ \sqrt{1-x}\approx 1-\tfrac12 x.
+\]
+\begin{align*}
+ \sqrt{0.9}&=f(0.1)\approx 0.95,\\
+ \sqrt{1.01}&=f(-0.01)\approx 1.005.
+\end{align*}
+Both are overestimates. Check by squaring the proposed answers.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Applications of Linear Approximations}
-  \begin{itemize}[<+->]
-  \item Let's find the best linear approximations to $\sin x$ and
-    $\cos x$ near $x=0$.
-  \item We have $\sin(0)=0$, $\sin'(0)=1$, $\cos(0)=1$, $\cos'(0)=0$.
-  \item The best linear approximations are then
-    \begin{align*}
-      \sin x &\approx \sin(0) + \sin'(0) (x-0) = 0 + 1(x-0) = x \\
-      \cos x &\approx \cos(0) + \cos'(0) (x-0) = 1 + 0(x-0) = 1
-    \end{align*}
-  \item Those approximations are commonly used in physics.
-  \item For example, gravitational force on a pendulum is $-mg \sin x$,
-    but for small $x$ the approximation $-mg x$ is much easier to work
-    with.
-  \item In optics, $\sin x \approx x$
-    and $\cos x \approx 1$ are used to make lens grinding much easier.
-    Those approximations lead to lenses with spherical surfaces, 
-    which are very easy to manufacture and work reasonably well
-    near the center of the field of vision.
-  \end{itemize}
+\begin{frame}{Small angles}
+At zero, the sine function has slope 1 and the cosine function has slope 0. For $x$ near zero in \alert{radians},
+\[
+ \sin x\approx x,\qquad \cos x\approx 1.
+\]
+A pendulum has a restoring force component $-mg\sin x$. For small angular displacements this becomes approximately $-mgx$.
+\[
+ 5^\circ=\frac{\pi}{36}\text{ radians},\qquad
+ \sin(5^\circ)\approx\frac{\pi}{36}\approx 0.0873.
+\]
+Why would substituting the number 5 directly fail?
 \end{frame}
-
-
-\subsection{Differentials}
-
-\begin{frame}
-  \frametitle{Differentials}
-  \begin{itemize}[<+->]
-  \item We have the approximation $f(x) \approx f(a) + f'(a)(x-a)$.
-  \item We can re-write that as $f(x)-f(a) \approx f'(a) (x-a)$.
-  \item Writing $\Delta x = x-a$ and $\Delta y = f(x)-f(a)$ we have
-    $\Delta y \approx f'(a) \Delta x$.
-  \item Because that approximation applies at any value $a$, we often
-    write $\Delta y \approx f'(x) \Delta x$ instead.
-  \item For small values of $\Delta x$ the approximation
-    is as good as we like.
-  \item We imagine that there is a value of $\Delta x$ so small that
-    the approximation is perfect, or at least good enough that the
-    error is of no consequence.
-  \item We write $dx$ instead of $\Delta x$ for such small value of
-    the change in $x$; we also write $dy$ instead of $\Delta y$.
-  \item In that case, we write $dy = f'(x) \; dx$ exactly.
-  \item Instead of ``differences'' $\Delta x$ and $\Delta y$ we talk
-    of ``differentials'' $dx$ and $dy$.
-  \end{itemize}
+\begin{frame}{Differentials and actual changes}
+For $y=f(x)$ choose $dx=\Delta x$. Compare
+\[
+ \Delta y=f(x+dx)-f(x),\qquad dy=f'(x)\,dx.
+\]
+\begin{columns}
+\column{.53\textwidth}
+\begin{tikzpicture}[x=2.55cm,y=1.7cm]
+\draw[blue!70!black,thick,domain=0:1.65] plot(\x,{\x*\x});
+\draw[red!70!black,dashed,thick] (.1,-.15)--(1.7,1.45);
+\draw[<->] (.5,.25)--(1.5,.25)node[midway,below]{$dx$};
+\draw[<->] (1.5,.25)--(1.5,1.25)node[midway,left]{$dy$};
+\draw[dotted] (1.5,.25)--(1.95,.25) (1.5,2.25)--(1.95,2.25);
+\draw[<->] (1.9,.25)--(1.9,2.25)node[midway,right]{$\Delta y$};
+\foreach \x/\y in {.5/.25,1.5/1.25,1.5/2.25}\fill (\x,\y) circle(1.5pt);
+\end{tikzpicture}
+\column{.46\textwidth}
+For $y=x^2$,
+\[
+ \Delta y=2x\,dx+(dx)^2.
+\]
+The tangent predicts $dy=2x\,dx$. The omitted term is $(dx)^2$.
+\end{columns}
 \end{frame}
+\begin{frame}{A zero differential}
+At $x=0$ the graph of $y=x^2$ has a horizontal tangent.
+\[
+ dx=0.1,\qquad dy=0,\qquad \Delta y=0.01.
+\]
+Halve the input step. What happens to the actual change?
 
-\begin{frame}
-  \frametitle{Measurement Error}
-  \begin{itemize}[<+->]
-  \item A common application of differentials is to estimating the
-    consequences of measurement error.
-  \item If we have a function $y=f(x)$ and we get $x$ from a measurement,
-    there will be a measurement error in $x$ which we can call $dx$.
-  \item Then the error in the calculated value $y$ will be approximately
-    $dy=f'(x) \; dx$.
-  \item For example, consider a circle.  We measure its radius $r$
-    and then calculate its area $A$ using the formula $A=\pi r^2$.
-  \item We have the error in the calculated value $A$ is approximately
-    $dA = A'(r) \; dr = 2\pi r \; dr$.
-  \item Suppose we have $r=3 cm$ with an error of $0.1$ cm or so.
-  \item Then we have $A=\pi r^2 = 9\pi$ with an error of
-    $dA = 2\pi r \; dr = 0.6 \pi$ or so.
-  %\item The error in the volume of a hypersphere is approximately
-  %  $r \; dr \; r \; r$.
-  \end{itemize}
+\[
+ (0.05)^2=0.0025.
+\]
+The actual change is one quarter as large. A zero slope means there is no first-order change.
 \end{frame}
-
-
-\section{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item Find the linear approximation of $f(x)=\sqrt{1-x}$ near $a=0$
-    and use it to approximate $\sqrt{0.9}$ and $\sqrt{1.01}$.
-  \item For the function $y=2x-x^2$, compute $\Delta y$ and $dy$ for
-    $x=2$ and $dx=\Delta x=-0.4$.  Sketch a diagram illustrating $dx$,
-    $dy$, and $\Delta y$.
-  \item The radius of a circular disk is given as $24$ cm with a maximum
-    error in measurement of $0.2$ cm
-    \begin{enumerate}
-    \item Use differentials to estimate the maximum error in the calculated
-      area of the disk.
-    \item What is the relative error?  What is the percentage error?
-    \end{enumerate}
-  \item Use differentials to estimate the amount of paint needed to
-    apply a coat of paint $0.05$ cm thick to a hemispherical dome with
-    diameter $50$ m.
-  \end{enumerate} 
+\begin{frame}{Measurement error in a disk}
+A radius is measured as $3$ cm with uncertainty $0.1$ cm.
+\[
+ A=\pi r^2,\qquad dA=2\pi r\,dr.
+\]
+The estimated maximum error magnitude is
+\[
+ |dA|\approx 2\pi(3)(0.1)=0.6\pi\ \mathrm{cm}^2.
+\]
+The exact increase at $r=3.1$ is $0.61\pi\ \mathrm{cm}^2$. The differential gives an estimate, which here falls short of the maximum.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~2.9.  After you have finished it,
-  you should try the following additional exercises from Section~2.9:
-  \begin{itemize}
-  \item[2.9] C-level: 1--30; \\
-    B-level: 31--34; \\
-    A-level: 35--42
-  \end{itemize}
+\begin{frame}{Relative and percentage error}
+Compare the magnitude of the differential with the calculated value.
+For a disk,
+\[
+ \frac{|dA|}{A}=\frac{2\pi r|dr|}{\pi r^2}=2\frac{|dr|}{r}.
+\]
+Try $r=24$ cm with possible error $0.2$ cm.
+\[
+ |dA|\approx9.6\pi\ \mathrm{cm}^2,\qquad
+ \frac{|dA|}{A}\approx\frac1{60}.
+\]
+The estimated maximum percentage error is $100/60\%\approx1.67\%$.
 \end{frame}
-
-
+\begin{frame}{A thin coat of paint}
+A hemispherical dome has diameter 50 m. Estimate the volume of a coat of thickness $0.05$ cm on its curved surface.
+\[
+ r=25\ \mathrm m,\qquad dr=0.0005\ \mathrm m.
+\]
+Use the volume of a hemisphere, $V=\tfrac23\pi r^3$.
+\[
+ dV=2\pi r^2\,dr=0.625\pi\ \mathrm m^3\approx1.96\ \mathrm m^3.
+\]
+The factor $2\pi r^2$ is precisely the curved surface area. Check that the units are cubic metres.
+\end{frame}
+\begin{frame}{Practice}
+Work through Problem Set 2.9.
+\begin{itemize}
+\item Check a linearization at its centre using both value and slope.
+\item Label the changes along the tangent and the curve separately.
+\item Convert angle errors to radians before differentiating.
+\item Distinguish an estimated maximum error from an exact bound.
+\end{itemize}
+Additional Section 2.9 practice: C-level 1--30, B-level 31--34, A-level 35--42.
+\end{frame}
 \end{document}
-

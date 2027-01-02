@@ -1,85 +1,116 @@
-%\documentclass{article}
-%\usepackage{beamerarticle}
 \documentclass[serif,ignorenonframetext]{beamer}
-
 \input{../common.tex}
-
-\usepackage{mathptmx}
-\usepackage{multirow}
-
-\newcommand{\ds}{\displaystyle}
-
-\mode<article>{}
+\usepackage{mathptmx,tikz}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
-
 \title{\commonTitleZeroFourFour}
 \subtitle{\commonSubtitleZeroFourFour}
 \author{\commonAuthor}
 \institute{\commonInstitute}
 \date{\commonDateZeroFourFour}
-
-
+\tikzset{curve/.style={blue!65!black,very thick},guide/.style={gray,densely dashed},positivearea/.style={fill=blue!15,draw=blue!55!black},neg/.style={fill=orange!25,draw=orange!80!black}}
 \begin{document}
+\begin{frame}\titlepage\end{frame}
 
-%\section*{Outline}
-
-\begin{frame}
-  \titlepage
+\begin{frame}{Indefinite versus definite integrals}
+If $F'=f$ on an interval, $F$ is an antiderivative.
+\[
+\underbrace{\int f(x)\,dx=F(x)+C}_{\text{family of functions}},
+\qquad
+\underbrace{\int_a^b f(x)\,dx=F(b)-F(a)}_{\text{number}}.
+\]
+All antiderivatives differ by a constant on a connected interval. An initial value can determine that constant.
 \end{frame}
-
-% EJD Complete this slide show
-
-\begin{frame}
-  \frametitle{Contents}
-  \tableofcontents
+\begin{frame}{Basic rules}
+\[
+\begin{aligned}
+\int x^n\,dx&=\frac{x^{n+1}}{n+1}+C\quad(n\ne -1),\\
+\int \sin x\,dx&=-\cos x+C,\qquad
+\int\cos x\,dx=\sin x+C,\\
+\int\sec^2 x\,dx&=\tan x+C,\quad
+\int\sec x\tan x\,dx=\sec x+C.
+\end{aligned}
+\]
+Use the power rule where both functions are defined and differentiable on the interval. The exceptional case $1/x$ is not handled by the power rule; its logarithmic antiderivative is treated separately. Use linearity and check by differentiation.
 \end{frame}
-
-\section{THIS FILE IS A STUB}
-
-
-\subsection{STUB}
-
-\begin{frame}
-  \frametitle{STUB}
+\begin{frame}{Simplify first}
+\[
+\int(u+2)(3u+1)\,du=\int(3u^2+7u+2)\,du
+=u^3+\tfrac72u^2+2u+C.
+\]
+Also, where $\sin x\ne0$,
+\[
+\int\frac{\sin 2x}{\sin x}\,dx
+=\int 2\cos x\,dx=2\sin x+C.
+\]
+Simplification does not enlarge the original domain; the constant may differ on disconnected intervals.
 \end{frame}
-
-
-\section{Examples and Exercises}
-
-\begin{frame}
-  \frametitle{Examples}
-  \begin{enumerate}
-  \item Find the general indefinite integral.
-    \begin{enumerate}
-    \item $\int (u+2)(3u+1) \; du$
-    \item $\int \frac{\sin 2x}{\sin x} \; dx$
-    \end{enumerate}
-  \item Evaluate the integral.
-    \begin{enumerate}
-    \item $\int_1^2 \left(\frac{1}{x^2} - \frac{4}{x^3}\right) \; dx$
-    \item $\int_0^{\pi/3} \frac{\sin\theta + \sin\theta\tan^2\theta}{\sec^2\theta} \; d\theta$
-    \end{enumerate}
-  \item The current in a wire at any time is defined as the derivative
-    of the charge with respect to time: $I(t)=Q'(t)$.  What does
-    $\int_a^b I(t) \; dt$ represent?
-  \item The velocity function of a particle moving on a line is
-    $v(t)=t^2-2t-3$, $2\le t\le 4$.  Find the displacement and the
-    distance travelled by the particle in the given time interval.
-  \end{enumerate}
+\begin{frame}{An initial-value problem}
+If $v'(t)=2t+3$ and $v(0)=-4$, then
+\[
+v(t)=t^2+3t+C,\quad C=-4.
+\]
+Thus $v(t)=t^2+3t-4$. Differentiate to check the acceleration and substitute $t=0$ to check the initial velocity.
 \end{frame}
-
-\begin{frame}
-  \frametitle{Exercises}
-  Now you should work on Problem Set~4.4.  After you have finished it,
-  you should try the following additional exercises from Section~4.4:
-  \begin{itemize}
-  \item[4.4]
-    C-level: 1--42, 47--58 \\
-    B-level: 45--46, 59--60 \\
-    A-level: 61--68
-  \end{itemize}
+\begin{frame}{Net Change Theorem}
+If $Q$ is a quantity with continuous rate $Q'$ on $[a,b]$, then
+\[
+\boxed{Q(b)-Q(a)=\int_a^b Q'(t)\,dt.}
+\]
+Examples: current integrated over time gives net charge; flow rate integrated over time gives net volume; velocity integrated over time gives displacement. Units multiply: (litres/minute) $\times$ minutes = litres.
 \end{frame}
+\begin{frame}{Example: accumulated water flow}
+A hypothetical tank drains at $r(t)=200-4t$ litres per minute, $0\le t\le50$.
+\[
+\text{Water out in 10 minutes}=\int_0^{10}(200-4t)\,dt
+=[200t-2t^2]_0^{10}=1800\text{ L}.
+\]
+If $V(t)$ is the volume remaining in the tank, then $V'(t)=-r(t)$ and $V(10)-V(0)=-1800$ L.
+\end{frame}
+\begin{frame}{Displacement versus distance}
+\begin{columns}\column{.55\textwidth}
+If $v(t)=t^2-2t-3=(t+1)(t-3)$ on $[2,4]$, velocity changes sign at 3.
+\[
+\begin{aligned}
+D&=\int_2^4 v(t)\,dt,\\
+S&=-\int_2^3 v(t)\,dt+\int_3^4 v(t)\,dt.
+\end{aligned}
+\]
+$D$ is signed displacement and $S$ is total distance.
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[x=1.35cm,y=.40cm]
+\fill[orange!25](2,0)--(2,-3)--plot[domain=2:3,samples=40](\x,{\x*\x-2*\x-3})--cycle;
+\fill[blue!15](3,0)--plot[domain=3:4,samples=40](\x,{\x*\x-2*\x-3})--(4,0)--cycle;
+\draw[->](1.7,0)--(4.4,0)node[right]{$t$};\draw[->](1.8,-3.7)--(1.8,5.9)node[above]{$v$};
+\draw[curve,domain=2:4,samples=70]plot(\x,{\x*\x-2*\x-3});
+\foreach \x in {2,3,4}{\node[below]at(\x,0){$\x$};}
+\draw[guide](2,0)--(2,-3);\draw[guide](4,0)--(4,5);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+\begin{frame}{Evaluate the two quantities}
+An antiderivative is $F(t)=t^3/3-t^2-3t$. Hence
+\[
+\int_2^3 v(t)\,dt=-\frac53,\qquad
+\int_3^4 v(t)\,dt=\frac73.
+\]
+Displacement: $-5/3+7/3=2/3$ m.
+\medskip
 
-
+Total distance: $5/3+7/3=4$ m. The position change is not the distance travelled.
+\end{frame}
+\begin{frame}{A definite integral with algebra}
+\[
+\int_1^2\left(\frac1{x^2}-\frac4{x^3}\right)\,dx
+=\left[-\frac1x+\frac2{x^2}\right]_1^2
+=0-1=-1.
+\]
+Check that the denominator never vanishes on the interval. Use FTC II only where its hypotheses apply.
+\end{frame}
+\begin{frame}{Practice}
+\begin{itemize}
+\item Work through Problem Set~4.4; check antiderivatives by differentiating.
+\item For any net change problem identify the rate, units, interval, initial amount (if needed), and whether signs must be retained.
+\item Textbook C-level: 1--42, 47--58.
+\end{itemize}
+\end{frame}
 \end{document}
-

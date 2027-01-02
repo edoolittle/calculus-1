@@ -1,0 +1,67 @@
+\documentclass[tikz,border=3pt]{standalone}
+\definecolor{ink}{HTML}{16354D}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{rust}{HTML}{AE401C}
+\tikzset{every picture/.style={x=1cm,y=1cm,ink,font=\sffamily},graph/.style={line width=1.3pt,sea},hint/.style={rust,thick,dashed}}
+\newcommand{\base}{\fill[white] (0,0) rectangle (10,4.6);}
+\begin{document}
+\begin{tikzpicture}
+\base
+\draw[->] (.55,.95)--(9.65,.95) node[above] {$x$};
+\draw[->] (5,.6)--(5,4.3) node[right] {$y$};
+\draw[graph] plot[domain=-2:2,samples=51] ({5+1.65*\x},{.95+.68*\x*\x});
+\foreach \x in {1.7,8.3}{\fill[sea] (\x,3.67) circle(2pt);\draw[hint] (\x,3.56)--(\x,.99);}
+\draw[hint] (.92,3.67)--(4.94,3.67);
+\draw[very thick,rust,|-|] (1.7,.68)--(8.3,.68) node[midway,below]{Domain $[-2,2]$};
+\draw[very thick,rust,|-|] (.92,.95)--(.92,3.67) node[midway,left,rotate=90,anchor=south]{Range $[0,4]$};
+\node at (3,4.1) {$y=x^2$};
+\end{tikzpicture}
+\begin{tikzpicture}
+\base
+\foreach \x in {2.5,7.5}{
+\draw[->] (\x-2,2.45)--(\x+2,2.45);\draw[->] (\x,.8)--(\x,4.3);
+\draw[hint] (\x+.75,.85)--(\x+.75,4.2);}
+\draw[graph] plot[domain=-1.4:1.4,samples=51] ({2.5+\x},{1.1+1.5*\x*\x});
+\draw[graph] (7.5,2.45) circle(1.5);
+\foreach \x/\y in {3.25/1.944,8.25/3.749,8.25/1.151}{\fill[rust] (\x,\y) circle(2.5pt);}
+\node at (2.5,.38){One output};
+\node at (7.5,.38){Two outputs};
+\end{tikzpicture}
+\begin{tikzpicture}
+\base
+\foreach \y/\label in {3.93/Time,2.98/Velocity,2.12/Acceleration,1.14/Speed}{\node[anchor=west] at (.05,\y){\label};}
+\foreach \x/\t/\v/\a/\s/\c in {3.34/1/+/-/Falls/rust,5.2/3/-/-/Rises/sea,7.06/5/-/+/Falls/rust,8.92/7/+/+/Rises/sea}{
+\fill[\c!8] (\x-.88,.72) rectangle (\x+.88,3.44);
+\node at (\x,2.98){$\v$};\node at (\x,2.12){$\a$};\node[\c] at (\x,1.14){\bfseries\s};}
+\foreach \x/\t in {3.34/{(0,2)},5.2/{(2,4)},7.06/{(4,6)},8.92/{(6,\infty)}}{\node at (\x,3.93){$\t$};}
+\node at (5,.31){$v=3(t-2)(t-6)\qquad a=6(t-4)$};
+\end{tikzpicture}
+\begin{tikzpicture}
+\base
+\draw[->] (.6,2.9)--(9.6,2.9) node[above]{$x$};
+\draw[->] (5,1.52)--(5,4.47);
+\draw[graph] plot[domain=-2:2,samples=81] ({5+2*\x},{2.9+.54*(\x*\x*\x-3*\x)});
+\foreach \x/\y/\t in {3/3.98/-1,7/1.82/1}{\fill[sea] (\x,\y) circle(2pt);\draw[hint] (\x,\y)--(\x,.75) node[below]{$\t$};}
+\node at (7.62,4.17){$f(x)=x^3-3x$};
+\draw (.8,.75)--(9.2,.75);
+\node at (.39,.75){$f'$};
+\foreach \x/\t/\s in {1.9/+/rises,5/-/falls,8.1/+/rises}{\node[fill=white] at (\x,.75){$\t$};\node at (\x,.26){\s};}
+\end{tikzpicture}
+\begin{tikzpicture}
+\base
+\node[scale=1.7] at (4.7,2.6){$\displaystyle\sum_{i=1}^{4} i^2$};
+\draw[->,rust,thick] (2.75,3.93) node[left]{Last index}--(4.25,3.47);
+\draw[->,rust,thick] (2.9,1.49) node[left]{Start at 1}--(3.96,1.72);
+\draw[->,sea,thick] (7.05,2.6) node[right]{Summand}--(5.92,2.6);
+\node at (5,.49){$1^2+2^2+3^2+4^2=30$};
+\end{tikzpicture}
+\begin{tikzpicture}
+\base
+\node[scale=1.75] at (4.9,2.5){$\displaystyle\int_{1}^{3} x^2\,dx$};
+\draw[->,rust,thick] (2.68,3.91) node[left]{Upper limit}--(4.20,3.28);
+\draw[->,rust,thick] (2.7,1.15) node[left]{Lower limit}--(3.97,1.36);
+\draw[->,sea,thick] (6.55,4.05) node[right]{Integrand}--(4.78,3.07);
+\draw[->,sea,thick] (6.7,1.36) node[right]{Differential}--(5.93,2.12);
+\node at (5,.43){Integrate with respect to $x$.};
+\end{tikzpicture}
+\end{document}

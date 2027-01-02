@@ -1,5 +1,5 @@
 \documentclass{article}
-\usepackage{amsmath}
+\usepackage{amsmath,mathptmx}
 \usepackage{fullpage}
 % \usepackage{graphicx}
 \usepackage[aux]{rerunfilecheck}
@@ -73,9 +73,9 @@
     f(x) = 2x(15-x-\pi x/2) + \pi x^2/2
     = 30 x - 2x^2 - \pi x^2 + \pi x^2/2 = 30 x - 2x^2 - \pi x^2/2
   \end{displaymath}
-  on the domain $0\le x$.  The derivative is
+  on the feasible domain $0\le x\le 30/(2+\pi)$.  The derivative is
   $f'(x)=30-4x-\pi x$, so $f(x)$ is increasing on $0\le x<30/(\pi+4)$ and
-  decreasing on $30/(\pi+4)<x$.  The function has an absolute maximum
+  decreasing on $30/(\pi+4)<x<30/(2+\pi)$.  The function has an absolute maximum
   at $x=30/(\pi+4)$.  The dimensions of the window admitting the greatest
   possible amount of light are width of $2x=60/(\pi+4)$ ft and height of
   \begin{displaymath}
@@ -117,13 +117,13 @@
     = \frac{1}{2} - \sin(\theta/2)
   \end{displaymath}
   The derivative is $0$ when $\sin(\theta/2)=1/2$ which occurs when
-  $\theta/2=\pi/3$, $\theta= 2\pi/3$.  The derivative is positive on
-  $0< \theta< 2\pi/3$ and negative on $2\pi/3 < x < \pi$, so
-  $\theta=2\pi/3$ is a local maximum.  The local minimum occurs at one
+  $\theta/2=\pi/6$, $\theta=\pi/3$.  The derivative is positive on
+  $0< \theta< \pi/3$ and negative on $\pi/3 < \theta < \pi$, so
+  $\theta=\pi/3$ is a local maximum.  The local minimum occurs at one
   or the other of the endpoints.  $f(0)=0/2+2\cos(0/2)=2$ hours, and
   $f(\pi)=\pi/2 + 2\cos(\pi/2)=\pi/2\approx 1.5708$ hours, so the
   absolute minimum is $\pi/2$ hours which occurs when the woman walks
-  all the way around the lake and doesn't use the boat at all.
+  along a semicircle of the shore and doesn't use the boat at all.
   \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}
@@ -152,7 +152,7 @@
     y-100 = -\frac{1}{10} (x-800) \implies
     y = p(x) = -\frac{1}{10} x + 180
   \end{displaymath}
-  The revenue is the rent charged times the number of units rented, or
+  Restrict the price-increase model to $800\le x\le1800$ so demand stays between 0 and 100. The revenue is the rent charged times the number of units rented, or
   \begin{displaymath}
     R(x) = x \cdot p(x) = -\frac{1}{10} x^2 + 180 x
   \end{displaymath}
@@ -160,7 +160,7 @@
   \begin{displaymath}
     R'(x) = -\frac{1}{5} x + 180
   \end{displaymath}
-  which is positive for $0\le x < 900$ and negative for $900<x$, so
+  which is positive for $800\le x < 900$ and negative for $900<x\le1800$, so
   $R(x)$ is maximized when $x=900$.
 \item %5
   See Figure~\ref{fig:gutterSoln}.  The height of the dashed triangle

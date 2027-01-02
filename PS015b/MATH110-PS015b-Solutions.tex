@@ -23,12 +23,12 @@
   possible for $\ds \lim_{x\to 2} f(x)$ to exist, because the two
   one-sided limits at $2$ are not equal.
 \item %2
-  The limit statement means that $f(x)$ can be made arbitrarily large
-  negative by taking $x$ close to (but not equal to) $-1$.
+  The limit statement means that $f(x)$ is smaller than any prescribed negative number whenever we take $x$ close to (but not equal to) $-1$.
 \item\label{prob:cases} %3
   See Figure~\ref{fig:cases} for the graph.  We see from the graph
-  that almost everywhere the left hand limit is equal to the right
-  hand limit, except at $x=-2$.  So the only value of $a$ for which
+  that at every point other than $x=-2$ the left-hand limit equals the
+  right-hand limit. At $x=-2$, the left-hand limit is $3$ and the
+  right-hand limit is $-4$. At $x=1$ both limits equal $2$.  So the only value of $a$ for which
   $\ds \lim_{x\to a} f(x)$ does not exist is $a=-2$.
   % EJD: check against argument given in textbook
   \begin{figure}[htbp]
@@ -37,43 +37,70 @@
       \draw[very thin,lightgray] (-6,-6) grid (6,6);
       \draw[->] (-6,0)--(6,0) node[above]{$x$};
       \draw[->] (0,-6)--(0,6) node[left]{$y$};
+      \foreach \x in {-4,-2,1,2,4} \node[below] at (\x,0) {\small$\x$};
+      \foreach \y in {-4,-2,2,3,4} \node[left] at (0,\y) {\small$\y$};
       \clip (-6,-6)--(6,-6)--(6,6)--(-6,6)--cycle;
       \draw[red] (-6,7)--(-2,3);
       \node[draw=red,fill=white,inner sep=1.5pt,shape=circle] at (-2,3) {};
       \draw[red] (-2,-4)--(1,2);
       \node[draw=red,fill=red,inner sep=1.5pt,shape=circle] at (-2,-4) {};
-      \node[draw=red,fill=white,inner sep=1.5pt,shape=circle] at (1,2)
-           {};
       \node[draw=red,fill=red,inner sep=1.5pt,shape=circle] at (1,2) {};
       \clip (1,-6)--(6,-6)--(6,6)--(1,6)--cycle;
       % EJD: grumble, why can't the bend be outside of the graph
-      \draw[red] (1,2) parabola bend (0,3) (6,-33);
+      \draw[red,domain=1:3,samples=60] plot (\x,{3-\x*\x});
     \end{tikzpicture}
     \caption{Graph of $y=f(x)$ for question~\ref{prob:cases}}
     \label{fig:cases}
   \end{figure}
-\item %4 
-  The following graph is perhaps the simplest answer to the question.
-  Many others are possible.
+\item One example is shown below. Many others are possible.
   \begin{center}
-    \includegraphics[width=0.8\textwidth]{ps01q3.eps}
+  \begin{tikzpicture}[x=1.15cm,y=1cm]
+    \draw[->] (-2,0)--(4,0) node[right]{$x$};
+    \draw[->] (0,-1.65)--(0,1.75) node[above]{$y$};
+    \draw[gray,dashed] (2,-.25)--(2,1.25);
+    \draw[blue!65!black,thick] (-2,1)--(0,1) (0,-1)--(2,0) (2,1)--(4,1);
+    \foreach \xx/\yy in {0/1,0/-1,2/0}
+      \node[draw=blue!65!black,fill=white,circle,inner sep=1.8pt] at (\xx,\yy) {};
+    \node[fill=blue!65!black,circle,inner sep=2pt] at (2,1) {};
+    \node[below right] at (2,0) {$2$};
+    \node[left] at (0,1) {$1$};
+    \node[left] at (0,-1) {$-1$};
+  \end{tikzpicture}
   \end{center}
-  The important features of the graph are the four points drawn with open
-  or solid dots at $(0,1)$, $(0,-1)$, $(2,0)$, and $(2,1)$, and the portions
-  of the curves coming out of those points.  The exact shapes of the curves
-  are not important, so the following graph is also a correct answer
-  to the question:
+  At $0$ the left branch approaches $1$ and the right branch
+  approaches $-1$, and both endpoints are excluded. At $2$ the
+  left branch approaches $0$ and the right branch approaches $1$,
+  with the filled dot at $(2,1)$ giving $f(2)=1$.
+  The exact shapes of the branches away from these points are not important.
+\item For $x\ne1,-2$, cancellation gives
+  $f(x)=x/(x+2)$. The table below uses that equivalent expression.
   \begin{center}
-    \includegraphics[width=0.8\textwidth]{ps01q3b.eps}
+    \begin{tabular}{r|r@{\qquad}r|r}
+    $x<1$ & $f(x)$ & $x>1$ & $f(x)$\\\hline
+0 & 0.000000 & 2 & 0.500000 \\
+0.9 & 0.310345 & 1.1 & 0.354839 \\
+0.99 & 0.331104 & 1.01 & 0.335548 \\
+0.999 & 0.333111 & 1.001 & 0.333555 \\
+0.9999 & 0.333311 & 1.0001 & 0.333356 \\
+0.99999 & 0.333331 & 1.00001 & 0.333336 \\
+    \end{tabular}
   \end{center}
-  However the following graph is not a correct answer to the question
-  because most of the curves don't approach the correct points so the
-  limits don't satisfy the conditions of the problem:
+  The entries nearest $1$ suggest $0.3333$ to four decimal places.
+  The simplified expression has limit $1/3$.
+\item The same simplified expression $x/(x+2)$ applies. Near $-2$:
   \begin{center}
-    \includegraphics[width=0.8\textwidth]{ps01q3c.eps}
+    \begin{tabular}{r|r@{\qquad}r|r}
+    $x<-2$ & $f(x)$ & $x>-2$ & $f(x)$\\\hline
+-3 & 3 & -1 & -1 \\
+-2.1 & 21 & -1.9 & -19 \\
+-2.01 & 201 & -1.99 & -199 \\
+-2.001 & 2001 & -1.999 & -1999 \\
+    \end{tabular}
   \end{center}
-\item %5 EJD: table
-\item %6 EJD: table
+  The left-hand limit is $+\infty$, while the right-hand limit is
+  $-\infty$. The two-sided limit does not exist (DNE); neither
+  infinite sign describes both sides.
+
 \item %7
   \begin{enumerate}
   \item %7a
@@ -83,7 +110,18 @@
     or you can argue as follows.
     \begin{figure}
       \begin{center}
-        \includegraphics{ps01q5a.eps}
+        \begin{tikzpicture}[x=.9cm,y=.45cm]
+      \draw[->] (-6,0)--(2.5,0) node[right]{$x$};
+      \draw[->] (0,-5)--(0,5) node[above]{$y$};
+      \draw[gray,dashed] (-3,-5)--(-3,5);
+      \node[below left] at (-3,0) {$-3$};
+      \node[above right] at (-2,0) {$-2$};
+      \begin{scope}
+      \clip (-6,-5) rectangle (2.4,5);
+      \draw[blue!65!black,thick,domain=-6:-3.05,samples=80] plot (\x,{(\x+2)/(\x+3)});
+      \draw[blue!65!black,thick,domain=-2.95:2.4,samples=80] plot (\x,{(\x+2)/(\x+3)});
+      \end{scope}
+      \end{tikzpicture}
       \end{center}
       \caption{Graph of $y=(x+2)/(x+3)$}
       \label{fig:5a}
@@ -103,7 +141,19 @@
     % EJD: this graph is wrong near $x=-2$!
     \begin{figure}
       \begin{center}
-        \includegraphics{ps01q5b.eps}
+        \begin{tikzpicture}[x=1.05cm,y=.38cm]
+        \draw[->] (-4,0)--(3.5,0) node[right]{$x$};
+        \draw[->] (0,-7)--(0,7) node[above]{$y$};
+        \draw[gray,dashed] (-2,-7)--(-2,7);
+        \node[above left] at (-2,0) {$-2$};
+        \node[above right] at (1,0) {$1$};
+        \begin{scope}
+        \clip (-4,-7) rectangle (3.4,7);
+        \draw[blue!65!black,thick,domain=-4:-2.05,samples=80] plot (\x,{(\x-1)/(\x*\x*(\x+2))});
+        \draw[blue!65!black,thick,domain=-1.95:-.06,samples=100] plot (\x,{(\x-1)/(\x*\x*(\x+2))});
+        \draw[blue!65!black,thick,domain=.06:3.4,samples=100] plot (\x,{(\x-1)/(\x*\x*(\x+2))});
+        \end{scope}
+      \end{tikzpicture}
       \end{center}
       \caption{Graph of $y=(x-1)/(x^2(x+2))$}
       \label{fig:5b}
@@ -113,11 +163,11 @@
     $\ds \lim_{x\to 0^-} \frac{x-1}{x^2(x+2)} = -\infty$.  Similarly, as
     $x\to 0^+$ we have $x^2$ again a very small positive number, so
     $\ds \lim_{x\to 0^+} \frac{x-1}{x^2(x+2)} = -\infty$.  Since both one-sided
-    limits agree, the two sided limit exists and we can say
+    limits tend to $-\infty$, we can describe the two-sided infinite limit as follows:
     $\ds \lim_{x\to 0} \frac{x-1}{x^2(x+2)} = -\infty$.
 
-    The $x^2$ factor in the denominator ensures that the two-sided limit
-    exists.  What if $x^2$ were replaced by $x$, $x^3$, or $x^4$?
+    The even power $x^2$ is positive on both sides of zero, giving
+    the same sign of divergence near zero.  What if $x^2$ were replaced by $x$, $x^3$, or $x^4$?
   \item %7c
     Recall that $\ds \cot x = \frac{\cos x}{\sin x}$. Since $x\to \pi^-$
     we can assume that $x$ is close to $\pi$ so $\cos x$ is close to $-1$
@@ -140,29 +190,49 @@
     to $0$ and negative, so the quotient is a large negative number, i.e.
     $\lim_{x\to 2^-} \frac{x}{x-2} = -\infty$.
   \end{enumerate}
-\item %8
-  The function tends to a finite limit
-  everywhere except possibly where the denominator is $0$.  So our 
-  candidates for asymptotes are where $3x-2x^2=0$, i.e., $x=0$ and $x=3/2$.
-
-  Just to the left of $x=0$ the numerator 
-  is close to $1$, a positive number, and the
-  denominator $x(3-2x)$ is close to $x(3)$, a small negative number,
-  so we have $\ds \lim_{x\to 0^-} \frac{x^2+1}{3x-2x^2} = -\infty$.
-  Just to the right of $x=0$ the numerator is still close to $1$ and the
-  denominator $x(3-2x)$ is close to $x(3)$, a small positive number,
-  so $\ds\lim_{x\to 0^+} \frac{x^2+1}{3x-2x^2} = +\infty$.
-
-  Just to the left of $x=3/2$, the numerator is positive and the denominator
-  $x(3-2x)$ is small and positive, 
-  so $\ds\lim_{x\to \frac{3}{2}^-} \frac{x^2+1}{3x-2x^2}
-  = +\infty$, and just to the right of $x=3/2$, the numerator is still 
-  positive and the denominator $x(3-2x)$ is small and negative, so
-  $\ds\lim_{x\to \frac{3}{2}^+} \frac{x^2+1}{3x-2x^2} = -\infty$.
-
-  In summary, the function $\ds \frac{x^2+1}{3x-2x^2}$ has asymptotes at
-  $x=0$ and $x=3/2$.
-\item %9 EJD: graph, and trig
+\item Factor the denominator of the function in the question:
+  \[
+      f(x)=\frac{x^2+4}{2x-3x^2}=\frac{x^2+4}{x(2-3x)}.
+  \]
+  The numerator is strictly positive, so neither denominator zero
+  cancels. Candidates are $x=0$ and $x=2/3$.
+  \[
+  \begin{array}{c|cc}
+    a & \lim_{x\to a^-}f(x) & \lim_{x\to a^+}f(x)\\\hline
+    0 & -\infty & +\infty\\
+    2/3 & +\infty & -\infty
+  \end{array}
+  \]
+  The sign follows from the product $x(2-3x)$: negative to the left
+  of $0$, positive between $0$ and $2/3$, and negative to the right
+  of $2/3$. Hence the vertical asymptotes are $x=0$ and $x=2/3$.
+\item The function $\tan(2\cos x)$ has a vertical asymptote whenever
+  $2\cos x=\pi/2+k\pi$ for some integer $k$. Since
+  $-2\le 2\cos x\le2$, the only possibilities are $\pm\pi/2$.
+  Thus $\cos x=\pm\pi/4$.
+  \[
+    x=\pm\arccos(\pi/4),\qquad
+    x=\pm\arccos(-\pi/4).
+  \]
+  In radians these are approximately $\pm0.6675$ and $\pm2.4741$.
+  All four are genuine asymptotes because $2\cos x$ crosses a pole of
+  the tangent at each point.
+  \begin{center}
+  \begin{tikzpicture}[x=1.25cm,y=.35cm]
+    \draw[->] (-3.3,0)--(3.4,0) node[right]{$x$};
+    \draw[->] (0,-6)--(0,6) node[above]{$y$};
+    \foreach \a in {-2.4741,-0.6675,0.6675,2.4741} {
+      \draw[gray,dashed] (\a,-6)--(\a,6);
+    }
+    \node[below] at (-3.14159,0) {$-\pi$};
+    \node[below] at (3.14159,0) {$\pi$};
+    \begin{scope}
+    \clip (-3.15,-6) rectangle (3.15,6);
+    \foreach \aa/\bb in {-3.14159/-2.479,-2.469/-.672,-.663/.663,.672/2.469,2.479/3.14159}{
+      \draw[blue!65!black,thick,domain=\aa:\bb,samples=140] plot (\x,{tan((2*cos(\x r)) r)});
+    }
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
 \end{enumerate}
 \end{document}
-

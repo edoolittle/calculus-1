@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" font-family="DejaVu Sans, sans-serif" stroke-linejoin="round"><title>The derivative of x² is negative to the left of zero and positive to the right.</title><rect width="420" height="204" rx="12" fill="#f5f8f7"/>
+<text x="18" y="24" font-size="16" fill="#00694f" text-anchor="start">The derivative records slope</text>
+<polyline points="22.0,124.0 400.0,124.0" stroke="#819891" stroke-width="1.6" fill="none"/>
+<polyline points="210.0,37.0 210.0,187.0" stroke="#819891" stroke-width="1.6" fill="none"/>
+<polyline points="40.0,56.8 44.9,63.1 49.7,69.2 54.6,75.1 59.4,80.8 64.3,86.3 69.1,91.7 74.0,96.9 78.9,101.9 83.7,106.7 88.6,111.3 93.4,115.7 98.3,120.0 103.1,124.1 108.0,128.0 112.9,131.7 117.7,135.2 122.6,138.6 127.4,141.8 132.3,144.8 137.1,147.6 142.0,150.2 146.9,152.7 151.7,154.9 156.6,157.0 161.4,158.9 166.3,160.7 171.1,162.2 176.0,163.6 180.9,164.7 185.7,165.7 190.6,166.5 195.4,167.2 200.3,167.6 205.1,167.9 210.0,168.0 214.9,167.9 219.7,167.6 224.6,167.2 229.4,166.5 234.3,165.7 239.1,164.7 244.0,163.6 248.9,162.2 253.7,160.7 258.6,158.9 263.4,157.0 268.3,154.9 273.1,152.7 278.0,150.2 282.9,147.6 287.7,144.8 292.6,141.8 297.4,138.6 302.3,135.2 307.1,131.7 312.0,128.0 316.9,124.1 321.7,120.0 326.6,115.7 331.4,111.3 336.3,106.7 341.1,101.9 346.0,96.9 350.9,91.7 355.7,86.3 360.6,80.8 365.4,75.1 370.3,69.2 375.1,63.1 380.0,56.8" stroke="#1553b7" stroke-width="2.8" fill="none"/>
+<polyline points="40.0,182.0 380.0,66.0" stroke="#ac3829" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<text x="114" y="63" font-size="16" fill="#1553b7" text-anchor="middle">f(x) = x²</text>
+<text x="268" y="78" font-size="16" fill="#ac3829" text-anchor="middle">f′(x) = 2x</text>
+<circle cx="210" cy="124" r="5" fill="#ac3829" stroke="#ac3829" stroke-width="2.5"/></svg>

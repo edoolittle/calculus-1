@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.1 · Derivatives and rates of change | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(300px,39vw,410px)}
+.buttons{margin:9px 0;gap:6px}button{padding:6px 9px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:12px}select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+#rate{font:bold 21px Georgia,serif;margin:7px 0}#instant{border-top:1px solid #92ada4;padding-top:7px}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="motion.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.1</small>
+<h1>Derivatives and rates of change</h1>
+<p>A ball thrown straight up has height <strong>s(t) = 40t − 16t²</strong> feet after t seconds. It passes 24 feet twice. Does it have the same velocity both times?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Height in feet versus time in seconds. P marks the chosen instant and Q the comparison time. Slopes and coordinates appear in the readout."></div>
+<figcaption><b>● P  ○ Q  ━ Height (ft) vs time (s)</b><b class="blue">┄ Secant PQ</b><b class="red" id="key" hidden>━ Tangent at P</b></figcaption></figure>
+<section aria-label="Explore velocity">
+<label for="time">Choose the instant a</label>
+<select id="time"><option value="0">0 s · Launch</option><option value="1" selected>1 s · Rising</option><option value="1.25">1.25 s · Highest point</option><option value="1.5">1.5 s · Falling</option><option value="2.5">2.5 s · Return to ground</option></select>
+<label for="gap">Time difference h = <output id="value"></output></label>
+<input type="range" id="gap" min="0" max="12" value="12" aria-label="Magnitude of the time difference h">
+<div class="buttons"><button id="near" class="primary">Move Q closer</button><button id="flip">Switch side</button><button id="reset">Reset</button></div>
+<label><input type="checkbox" id="show"> Show tangent, velocity and speed</label>
+<div class="reading" aria-live="polite" aria-atomic="true"><div id="points"></div><div id="fraction"></div><div class="blue" id="rate"></div><div id="instant" class="red" hidden></div></div>
+<div id="ask"></div>
+<details><summary>Find the velocity from first principles</summary>
+<p>For h ≠ 0, expand the difference in heights and cancel h.</p>
+<p>[s(a + h) − s(a)] / h<br>= [(40 − 32a)h − 16h²] / h<br>= 40 − 32a − 16h.</p>
+<p>As h tends to zero, the slope tends to v(a) = 40 − 32a ft/s. Speed is |v(a)|. At launch use the right-hand limit. At landing use the left-hand limit for velocity just before impact.</p></details>
+</section></div></main></body></html>

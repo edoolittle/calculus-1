@@ -5,9 +5,7 @@
 % \usepackage{mathptmx}
 % \usepackage{txfonts}
 \usepackage{multicol}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
-\usepgfplotslibrary{fillbetween}
+\usepackage{mathptmx}
 \usepackage[aux]{rerunfilecheck}
 \usepackage{tikz}
 \usetikzlibrary{calc}
@@ -57,7 +55,13 @@
         &= \frac{1+0+0}{4} = \frac{1}{4}
     \end{align*}
   \end{enumerate}
-  % EJD: diagram
+  \begin{center}
+  \begin{tikzpicture}[x=3cm,y=2cm]
+  \draw[->](0,0)--(1.2,0)node[right]{$x$};\draw[->](0,0)--(0,1.2)node[above]{$y$};
+  \foreach \i in {0,1,2,3}{\pgfmathsetmacro{\l}{\i/4}\pgfmathsetmacro{\r}{(\i+1)/4}\draw[fill=blue!15](\l,0)rectangle(\r,{\r*\r*\r});}
+  \draw[blue!60!black,thick,domain=0:1,samples=70]plot(\x,{\x*\x*\x});\node[below]at(1,0){$1$};\node[left]at(0,1){$1$};
+  \end{tikzpicture}
+  \end{center}
 \item We need to make an educated guess about which part of the
   summand is $\Delta x$ and which part is $f(x_i)$.  Let's guess
   $\Delta x = 2/n$ and $f(x_i)= (5+2i/n)^{10}$.  That would mean that
@@ -75,6 +79,24 @@
   so our guesses were correct.  Then the region which answers the
   question is the region bounded by the curve $y=x^{10}$ and the lines
   $x=5$, $x=7$, and $y=0$.
-  % EJD: diagram
+\item $\Delta x=1/2$. The left samples are $0,1/2,1,3/2$, the right samples $1/2,1,3/2,2$, and the midpoints $1/4,3/4,5/4,7/4$.
+\[
+L_4=\frac12(1+5/4+2+13/4)=\frac{15}{4},\quad
+R_4=\frac12(5/4+2+13/4+5)=\frac{23}{4},
+\]
+\[
+M_4=\frac12(17/16+25/16+41/16+65/16)=\frac{37}{8}.
+\]
+The function increases, so the left sum is a lower estimate and right is upper.
+\begin{center}
+\begin{tikzpicture}[x=2.0cm,y=.55cm]
+\foreach \i in {0,1,2,3}{\pgfmathsetmacro{\l}{\i/2}\pgfmathsetmacro{\r}{(\i+1)/2}\draw[fill=blue!15](\l,0)rectangle(\r,{1+\r*\r});}
+\draw[->](0,0)--(2.2,0)node[right]{$x$};\draw[->](0,0)--(0,5.5)node[above]{$y$};
+\draw[blue!60!black,thick,domain=0:2,samples=70]plot(\x,{1+\x*\x});
+\foreach \x in {.5,1,1.5,2}{\node[below]at(\x,0){$\x$};}
+\end{tikzpicture}
+\end{center}
+\item Left: $5(3+4+6+5)=90\,\mathrm{m}^2$. Right: $5(4+6+5+2)=85\,\mathrm{m}^2$. The widths are not monotone; without information between stations neither estimate is a guaranteed bound.
+\item Left: $2(1+3+4+3)=22$ m. Right: $2(3+4+3+2)=24$ m. If signed velocities were used, the sums would estimate signed displacement rather than total distance; in this example all the samples are positive.
 \end{enumerate}
 \end{document}

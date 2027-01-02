@@ -564,63 +564,38 @@
       \caption{Graphs for problem~\ref{prob:5deg}}
       \label{fig:5deg}
     \end{figure}
-  \item\label{prob:CubeRoot} %3b
-    The derivatives are
-    \begin{align*}
-      B'(x) &= 3\cdot \frac{2}{3} x^{-1/3} - 1 = 2 x^{-1/3} - 1
-      \\
-      B''(x) &= -\frac{2}{3} x^{-4/3}
-    \end{align*}
-    The critical numbers are where $B'(x)$ doesn't exist (at $x=0$
-    because we can't take a negative power of $0$) and where
-    $B'(x)=0$:
-    \begin{align*}
-      B'(x) = 0 \implies 2x^{-1/3}-1 = 0 \implies x^{-1/3} =
-      \frac{1}{2}
-      \implies x^{1/3} = 2 \implies x = 2^3 = 8
-    \end{align*}
-    So the list of critical numbers is $c=0$, $c=8$.  With those
-    critical numbers as boundaries, we obtain the following table:
-    \begin{table}[htbp]
-      \centering
-      \begin{tabular}{|c|c|c|}
-        \hline
-        Interval         & $h'(x)$      & $h$
-        \\
-        \hline\hline
-        $-\infty<x<0$    & $-$          & decreasing
-        \\
-        \hline
-        $x=0$            & $\infty$     & stationary
-        \\
-        \hline
-        $0<x<8$          & $+$          & decreasing
-        \\
-        \hline
-        $x=8$            & $0$          & stationary
-        \\
-        \hline
-        $8<x<\infty$     & $+$          & increasing
-        \\
-        \hline
-      \end{tabular}
-      \caption{Intervals of Increase/Decrease for problem~\ref{prob:CubeRoot}}
-      \label{tab:CubeRootfp}
-    \end{table}
-  \item %3c
-    The derivatives are
-    \begin{align*}
-      G'(x) &= 1 - 4 \cdot \frac{1}{2} x^{-1/2} = 1 - 2 x^{-1/2}
-      \\
-      G''(x) &= -2 \cdot -\frac{1}{2} x^{-3/2} = x^{-3/2}
-    \end{align*}
-  \item %3d
-    The derivatives are
-    \begin{align*}
-      f'(t) &= 1 - \sin t
-      \\
-      f''(t) &= -\cos t
-    \end{align*}
+  \item For $B(x)=3x^{2/3}-x$, $B'=2x^{-1/3}-1$ and $B''=-2x^{-4/3}/3$ for $x\ne0$. Critical numbers are 0 (undefined derivative) and 8 (zero derivative).
+    \[
+    \begin{array}{c|ccc}
+    x&(-\infty,0)&(0,8)&(8,\infty)\\\hline
+    B'&-&+&-\\ B''&-&-&-
+    \end{array}
+    \]
+    Thus the function decreases, increases, then decreases; local minimum $(0,0)$ and local maximum $(8,4)$. Concave down on both sides of zero, so no inflection point.
+    \begin{center}
+    \begin{tikzpicture}[xscale=.24,yscale=.25]
+    \draw[->](-9,0)--(20,0)node[right]{$x$};\draw[->](0,-3)--(0,21)node[above]{$B$};
+    \draw[blue!65!black,thick,domain=-8:0,samples=100]plot(\x,{3*abs(\x)^(2/3)-\x});
+    \draw[blue!65!black,thick,domain=0:19,samples=100]plot(\x,{3*abs(\x)^(2/3)-\x});
+    \draw[dashed,gray](8,0)--(8,4);\fill (0,0)circle(3pt)(8,4)circle(3pt);\node[above]at(8,4){$(8,4)$};
+    \end{tikzpicture}
+    \end{center}
+  \item For $G(x)=x-4\sqrt{x}$, domain $[0,\infty)$. For $x>0$, $G'=1-2/\sqrt{x}$ and $G''=x^{-3/2}>0$. Decreasing on $(0,4)$, increasing on $(4,\infty)$; local (and absolute) minimum $(4,-4)$. The endpoint $(0,0)$ is a one-sided local maximum relative to the domain. Concave up for $x>0$, no inflections. Intercepts at 0 and 16.
+    \begin{center}
+    \begin{tikzpicture}[xscale=.25,yscale=.5]
+    \draw[->](-1,0)--(22,0)node[right]{$x$};\draw[->](0,-5)--(0,4)node[above]{$G$};
+    \draw[blue!65!black,thick,domain=0:21,samples=100]plot(\x,{\x-4*sqrt(\x)});
+    \draw[dashed,gray](4,0)--(4,-4);\fill(0,0)circle(2pt)(4,-4)circle(2pt)(16,0)circle(2pt);\node[below]at(4,-4){$(4,-4)$};
+    \end{tikzpicture}
+    \end{center}
+  \item For $f(t)=t+\cos t$, $f'=1-\sin t\ge0$ and $f''=-\cos t$. The derivative vanishes only at $-3\pi/2$ and $\pi/2$ on the stated interval. It is strictly increasing throughout, with no interior local extrema. On the restricted domain the endpoints give the minimum and maximum. Concave down on $(-2\pi,-3\pi/2)$, $(-\pi/2,\pi/2)$, $(3\pi/2,2\pi)$; concave up on $(-3\pi/2,-\pi/2)$ and $(\pi/2,3\pi/2)$. The four inflection points are $(t,t)$ at the odd multiples of $\pi/2$ in the interval.
+    \begin{center}
+    \begin{tikzpicture}[scale=.45]
+    \draw[->](-6.7,0)--(6.8,0)node[right]{$t$};\draw[->](0,-6)--(0,8)node[above]{$f$};
+    \draw[blue!65!black,thick,domain=-6.283185:6.283185,samples=120]plot(\x,{\x+cos(\x r)});
+    \foreach \a in {-4.712389,-1.570796,1.570796,4.712389}{\draw[dashed,gray](\a,0)--(\a,\a);\fill (\a,\a)circle(2pt);}
+    \end{tikzpicture}
+    \end{center}
   \end{enumerate}
 \item\label{prob:x4x-13} %7
   By the product and chain rules, the first derivative of $f$ is

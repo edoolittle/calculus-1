@@ -153,7 +153,17 @@
     y - \frac{\pi}{2} = -1 \left(x - \frac{\pi}{2}\right)
     \implies y = -x + \pi
   \end{equation*}
-  % EJD: graph
+  \begin{center}
+    \begin{tikzpicture}[x=1.7cm,y=1.7cm]
+    \draw[->](0,0)--(2.7,0)node[right]{$x$};
+    \draw[->](0,-1)--(0,2.5)node[above]{$y$};
+    \draw[blue!65!black,very thick,domain=.85:2.2,samples=120]plot(\x,{\x*sin(deg(3*\x-pi))});
+    \draw[red!75!black,dashed,thick](.65,.65)--(2.4,2.4)node[right]{$y=x$};
+    \draw[green!45!black,dashdotted,thick](.65,{pi-.65})--(2.4,{pi-2.4})node[right]{$y=\pi-x$};
+    \draw[gray,dotted]({pi/2},0)--({pi/2},{pi/2});
+    \fill({pi/2},{pi/2})circle(2pt)node[above]{$(\pi/2,\pi/2)$};
+    \end{tikzpicture}
+  \end{center}
 \item %3
   The first derivative is found by applying the product rule then the
   chain rule:
@@ -196,7 +206,8 @@
   The equation is true if and only if $\cos x =0$ or $1+\sin x = 0$,
   i.e., if $x=\pi/2 + k\pi$, $k=0,\pm 1, \pm 2, \ldots$ or
   $x=3\pi/2+2k\pi$, $k=0,\pm 1, \pm 2, \ldots$.
-  % EJD: graph
+  The second family is already included in the first. The points
+  are $(\pi/2+2k\pi,3)$ and $(3\pi/2+2k\pi,-1)$ for every integer $k$.
 \item %5
   By the chain rule, we have
   \begin{equation*}
@@ -230,7 +241,7 @@
     = 6x g'(x^2) + 4x^3 g''(x^2) 
   \end{multline*}
 \item %7
-  % Differentiating by the product and chain rules,
+  % Differentiating by the constant multiple and chain rules,
   % \begin{equation*}
   %   y' = 2A e^{2x} + B e^{2x} + 2Bx e^{2x} = (2A+B) e^{2x} + 2Bxe^{2x}
   % \end{equation*}
@@ -251,19 +262,19 @@
   %   \\
   %   &= (4A+4B-8A-4B+4A) e^{2x} + (4B - 8B + 4B) xe^{2x} = 0
   % \end{align*}
-  Differentiating by the product and chain rules,
+  Differentiating by the constant multiple and chain rules,
   \begin{align*}
     y' &= 2A \cos 2t - 2B \sin 2t
   \end{align*}
   Differentiating again,
   \begin{align*}
-    y'' &= -4A \cos 2t - 4B \sin 2t
+    y'' &= -4A \sin 2t - 4B \cos 2t
   \end{align*}
   So we have
   \begin{align*}
-    y'' + 4y &= -4A \cos 2t - 4B \sin 2t + 4(A\sin 2t + B\cos 2t)
+    y'' + 4y &= -4A \sin 2t - 4B \cos 2t + 4(A\sin 2t + B\cos 2t)
     \\
-             &= -4A \cos 2t - 4B \sin 2t + 4A \sin 2t + 4B \cos 2t
+             &= -4A \sin 2t - 4B \cos 2t + 4A \sin 2t + 4B \cos 2t
     \\
              &= 0
   \end{align*}
@@ -271,7 +282,7 @@
   We take a few derivatives and look for a pattern.  By the chain rule
   we have
   \begin{align*}
-    y &= 2\cos 2x \\
+    y &= \cos 2x \\
     y' &= -2\sin 2x \\
     y'' &= -2^2 \cos 2x \\
     y^{(3)} &= 2^3 \sin 2x \\
@@ -300,29 +311,47 @@
   $t=365 - 31 + 1 = 335$.  So on April 1 we have
   \begin{equation*}
     L'(91) = \frac{8.5\pi}{365} \cos \left[ \frac{2\pi}{365}
-      (91-80)\right] = 0.072
+      (91-80)\right] \approx 0.072
   \end{equation*}
   i.e., the number of hours of daylight is increasing by 0.072 hours
   per day; on June 21 we have 
   \begin{equation*}
     L'(172) = \frac{8.5\pi}{365} \cos \left[ \frac{2\pi}{365}
       (172-80)\right]
-    = -0.001
+    \approx -0.001
   \end{equation*}
   i.e., the length of the day is changing hardly at all, and on
   December 1 we have
   \begin{equation*}
     L'(335) = \frac{8.5\pi}{365} \cos \left[ \frac{2\pi}{365}
       (335-80)\right]
-    = -0.023
+    \approx -0.023
   \end{equation*}
   i.e., the amount of daylight is decreasing by about 0.023 hours per day.
-  % EJD: graph?
+  \begin{center}
+  \begin{tikzpicture}[x=.026cm,y=.038cm]
+    \draw[->](0,0)--(380,0)node[right]{$t$ (day)};
+    \draw[->](0,-85)--(0,85)node[above]{$L'(t)$ (hours/day)};
+    \draw[gray,dotted](0,0)--(365,0);
+    \draw[blue!65!black,very thick,domain=1:365,samples=150]plot(\x,{73.16*cos((360/365)*(\x-80))});
+    \foreach \t/\lab in {91/Apr 1,172/Jun 21,335/Dec 1}{
+      \draw[gray,densely dotted](\t,-85)--(\t,75);
+      \fill(\t,{73.16*cos((360/365)*(\t-80))})circle(2pt);
+      \node[below] at(\t,-85){\small \lab};}
+    \node[left]at(0,0){$0$};
+    \node[left]at(0,73.16){$0.073$};
+    \node[left]at(0,-73.16){$-0.073$};
+  \end{tikzpicture}
+  \end{center}
   When do you think the amount of daylight is changing the fastest?
-  When is it hardly changing at all?
+  When is it hardly changing at all? In this model, the greatest
+  increase occurs at day 80, greatest decrease at day $262.5$, and zero
+  rate at days $171.25$ and $353.75$. These are approximate model
+  predictions, not measured dates.
+\clearpage
 \item %10
   \begin{enumerate}
-  \item We have a semicircle is $\pi$ radians or $180$ degrees, so if
+  \item A semicircle subtends an angle of $\pi$ radians or $180$ degrees, so if
     an angle measures $\theta$ radians it must measure
     \begin{equation*}
       t = \frac{180}{\pi} \theta
@@ -345,6 +374,28 @@
     would include higher powers of that factor, which would be
     somewhat inconvenient.
   \end{enumerate}
+\item The chain rule gives $(\sin x)'=\cos x$ and
+  $(\sin(3x))'=3\cos(3x)$. At zero the slopes are 1 and 3.
+  \begin{center}
+  \begin{tikzpicture}[x=2.2cm,y=1.2cm]
+    \draw[->](-1.65,0)--(1.75,0)node[right]{$x$};
+    \draw[->](0,-1.3)--(0,1.4)node[above]{$y$};
+    \node[below]at(-1.57,0){$-\pi/2$};\node[above]at(1.57,0){$\pi/2$};
+    \draw[blue!65!black,very thick,domain=-1.57:1.57,samples=120]plot(\x,{sin(deg(\x))});
+    \draw[red!75!black,dashed,very thick,domain=-1.57:1.57,samples=120]plot(\x,{sin(deg(3*\x))});
+    \draw[blue!65!black,dotted,thick](-.65,-.65)--(.65,.65);
+    \draw[red!75!black,dashdotted,thick](-.4,-1.2)--(.4,1.2);
+    \node[blue!65!black]at(1.25,1.25){$\sin x$};
+    \node[red!75!black]at(-1.18,1.25){$\sin(3x)$};
+    \fill(0,0)circle(2pt);
+  \end{tikzpicture}
+  \end{center}
+\item The three layers are $g(x)=x^2+1$, $f(u)=\sin u$ and the
+  outermost cube $v\mapsto v^3$. Differentiating from the outside inward,
+  \[
+    \frac{d}{dx}[\sin(x^2+1)]^3
+       =3\sin^2(x^2+1)\cos(x^2+1)(2x).
+  \]
 \end{enumerate}
 \end{document}
 

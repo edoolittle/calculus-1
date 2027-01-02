@@ -40,6 +40,10 @@
       G'(x) = -\frac{d}{dx}\int_1^x \cos\sqrt{t} \; dt
       = -\cos\sqrt{x}
     \end{equation*}
+  \item Let $A(u)=\int_1^u\sqrt{1+t^2}\,dt$. By FTC I, $A'(u)=\sqrt{1+u^2}$. Applying the chain rule to $H(x)=A(x^2)$ gives
+  \[
+  H'(x)=2x\sqrt{1+x^4}.
+  \]
   \end{enumerate}
 \item
   \begin{enumerate}
@@ -106,7 +110,7 @@
     = \frac{28}{3}
   \end{equation*}
 \item In both cases we are integrating over infinite discontinuities,
-  which is not allowed for the Riemann integral.
+  so these are not proper Riemann integrals.
   \begin{enumerate}
   \item The integrand $4/x^3$ has an infinite discontinuity at $x=0$,
     so any integral of $4/x^3$ over an interval which includes $x=0$,
@@ -119,8 +123,7 @@
     Calculus does not apply.
   \end{enumerate}
   In general, before you can apply the Fundamental Theorem of
-  Calculus, you should check that the integrand does not have an
-  infinite discontinuity in the domain of integration.  If it does,
+  Calculus, you should check the continuity hypothesis on the interval of integration. Bounded piecewise continuous functions can be handled by splitting into continuous pieces.  If it does,
   you can't apply the Fundamental Theorem of Calculus; you have to use
   more advanced alternative methods, which we will not cover in this
   course.

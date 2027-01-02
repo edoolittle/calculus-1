@@ -27,17 +27,17 @@ you study.  \emph{You do not need to hand in solutions to these
   problems.}
 \begin{enumerate}
 \item (Based on 2.8.10) %1
-  If $x^2+y^2=25$ and $dy/dt=6$, find $dx/dt$ when $y=4$.
+  If $x^2+y^2=25$ and $dy/dt=6$, find $dx/dt$ when $y=4$. Give both possible signed rates, specifying the corresponding value of $x$.
 \item (Based on 2.8.11) %2
   If $z^2=x^2+y^2$, $dx/dt=2$, and $dy/dt=3$, find
-  $dz/dt$ when $x=5$ and $y=12$.
+  $dz/dt$ when $x=5$ and $y=12$. Give both possible signed rates, specifying the corresponding value of $z$.
 \item (Based on 2.8.6) %3
   The radius of a sphere is increasing at a rate of $4$
   mm/s.  How fast is the volume increasing when the radius is $40$ mm?
 \item (Based on 2.8.14) %4
   If a snowball melts so that its surface area
-  decreases at a rate of $1$ cm$^2$/min, find the rate at which the
-  diameter decreases when the diameter is $10$ cm.
+  decreases at a rate of $1$ cm$^2$/min, find the signed rate of change of the
+  diameter when the diameter is $10$ cm.
 \item (Based on 2.8.16) %5
   At noon, ship $A$ is $150$ km west of ship $B$.
   Ship $A$ is sailing east at $35$ km/h and ship $B$ is sailing north at 
@@ -79,9 +79,26 @@ you study.  \emph{You do not need to hand in solutions to these
 \item (Based on 2.8.44) %8
   A lighthouse is located on a small island $3$ km away from the
   nearest point $P$ on a straight shoreline.  The light in the
-  lighthouse makes four revolutions per minute.  How fast is the beam
-  of light moving along the shoreline when it is shining on a point
+  lighthouse makes four revolutions per minute.  What is the speed of the illuminated point
+  along the shoreline when it is shining on a point
   $Q$ on the shoreline which is $1$ km from $P$?
+\item A hypothetical pond with constant horizontal surface area $250$ m$^2$ receives water at $20$ m$^3$/day and loses water at $15$ m$^3$/day. Assume no other gains or losses.
+  \begin{enumerate}
+  \item Find the signed rate of change of depth in m/day.
+  \item Name one assumption that would need checking before applying the model to a real pond.
+  \end{enumerate}
+\item A vertical post 2 m tall casts a shadow. The angle of elevation of the sun is $\pi/4$ and is decreasing at $1/10$ rad/h. Find the signed rate of change of shadow length.
+  \begin{center}
+  \begin{tikzpicture}[scale=.65]
+  \draw[thick] (0,0)--(3,0);
+  \draw[blue!65!black,very thick] (0,0)--(0,3);
+  \draw[thick] (0,3)--(3,0);
+  \draw[<->] (-.4,0)--(-.4,3) node[midway,left] {$2$ m};
+  \draw[<->] (0,-.4)--(3,-.4) node[midway,below] {$x$};
+  \draw (2.3,0) arc[start angle=180,end angle=135,radius=.7];
+  \node at (2,.3) {$\theta$};
+  \end{tikzpicture}
+  \end{center}
 \end{enumerate}
 
 \noindent

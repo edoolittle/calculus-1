@@ -178,7 +178,7 @@
       \tan x &= \frac{\sin x}{\cos x} \\
       \sec x &= \frac{1}{\cos x} \\
       \cot x &= \frac{\cos x}{\sin x} = \frac{1}{\tan x} \\
-      \csc x &= \frac{1}{\sin x} = \frac{1}{\sec x}
+      \csc x &= \frac{1}{\sin x}
     \end{align*}
   \item \textbf{Trig identities.}  The following formulas for trig functions
     should be reviewed.
@@ -196,21 +196,20 @@
     \end{displaymath}
   \item \textbf{Derived trig limits: fractions involving $\cos$.}  We find
     the following limit by multiplying and dividing by a conjugate expression:
-    % EJD : fix this
     \begin{displaymath}
       \lim_{h\to 0} \frac{\cos h - 1}{h}
       = \lim_{h\to 0} \frac{\cos h - 1}{h} \cdot \frac{\cos h + 1}{\cos h + 1}
       = \lim_{h\to 0} \frac{\cos^2 h - 1}{h(\cos h+1)}
       = \lim_{h\to 0} \frac{-\sin^2 h}{h(\cos h+1)}
       = \lim_{h\to 0} \frac{\sin h}{h} \cdot \frac{-\sin h}{\cos h+1}
-      = \cdots
+      = 1 \cdot 0 = 0
     \end{displaymath}
   \item \textbf{Basic trig derivatives.}  These derivatives of trig functions
     are consequences of the definition of derivative, trig identities, and
     the basic trig limits:
     \begin{align*}
       \frac{d}{dx} \sin x &= \cos x \\
-      \frac{d}{dx} \sin x &= -\cos x
+      \frac{d}{dx} \cos x &= -\sin x
     \end{align*}
   \item \textbf{Derived trig derivatives.}  These derivatives of trig functions
     are consequences of the definitions of trig functions, the 

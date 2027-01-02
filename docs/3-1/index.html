@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.1 · Maximum and minimum values | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{height:clamp(300px,39vw,420px);position:relative;overflow:hidden}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{margin:9px 0;align-items:center}table{width:100%;font-size:14px;border-collapse:collapse}
+th,td{padding:4px;text-align:left;border-bottom:1px solid #cbdad4}
+.reading{padding:10px;margin:9px 0;font-variant-numeric:tabular-nums}#interval{font-weight:bold}
+summary{color:#12594b}#evt{margin-top:6px;font-size:14px}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="extrema.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 3.1</small>
+<h1>Maximum and minimum values</h1>
+<p>Which heights does the graph actually reach? Exclude one endpoint at a time and predict what happens to the absolute maximum and minimum.</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Selected function on the indicated interval. Open circles mark excluded endpoints. Use Compare values for a numerical description."></div>
+<figcaption><b>● Included</b><b>○ Excluded</b><span id="legend" hidden>Dashed lines mark attained absolute extrema.</span></figcaption></figure>
+<section aria-label="Investigate extrema">
+<label for="example">Choose a function</label>
+<select id="example"><option>x³ − 6x² + 9x + 2</option><option>|x − 1|</option><option>x</option><option>x(x − 1)³</option></select>
+<div id="interval"></div>
+<div class="buttons"><label><input id="left" type="checkbox" checked> Include left</label><label><input id="right" type="checkbox" checked> Include right</label></div>
+<div id="ask"></div>
+<div class="buttons"><label><input id="show" type="checkbox"> Compare values</label><button id="reset">Reset</button></div>
+<div id="report" aria-live="polite">
+<div id="answers" hidden>
+<table aria-label="Endpoint and interior critical values"><thead><tr><th>x</th><th>Height</th><th>Point type</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="reading"><div id="max"></div><div id="min"></div><div id="evt"></div></div>
+</div></div>
+<details id="why"><summary>Explain the graph</summary>
+<p id="reason"></p><p>For these continuous curves, first compare the endpoints and interior critical numbers on the closed interval. If you remove every point attaining an extreme height, nearby values still approach it. No other height can replace it as the absolute extremum.</p></details>
+</section></div></main></body></html>

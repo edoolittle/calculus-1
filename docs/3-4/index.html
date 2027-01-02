@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.4 · Limits at infinity | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{height:clamp(290px,39vw,410px);position:relative;overflow:hidden}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:9px 0}button:disabled{opacity:.45;cursor:default}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:9px 0}
+td,th{text-align:right;border-bottom:1px solid #cbdad4;padding:5px 2px}th:first-child{text-align:left}
+input[type=range]{margin:8px 0}summary{color:#12594b}#note{font-size:14px;margin:7px 0}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="limits.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 3.4</small>
+<h1>Limits at infinity</h1>
+<p>Do the two ends of a graph approach the same height? Compare the samples before revealing the asymptotes.</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Function with two sample points. Coordinates appear in the table."></div>
+<figcaption><b class="blue">━ Function</b><b>● Samples</b><b class="red" id="key" hidden>┄ Asymptotes</b><span id="hole" hidden>○ Hole</span></figcaption></figure>
+<section aria-label="Compare limits">
+<label for="example">Choose a function</label>
+<select id="example"><option>(3x² − 8x + 2)/(x² + 6x − 5)</option><option>x / √(9x² + 1)</option><option>(x² + x − 6)/(x² − 3x + 2)</option></select>
+<div id="local" hidden><label for="view">Where to sample</label>
+<select id="view"><option>Both ends</option><option>Near x = 1</option><option>Near x = 2</option></select></div>
+<label for="step" id="distance"></label>
+<input type="range" min="0" max="6" value="0" id="step" aria-label="Sample step">
+<div class="buttons"><button class="primary" id="next">Move farther out</button><button id="reset">Reset</button></div>
+<label><input type="checkbox" id="show"> Show asymptotes and limits</label>
+<div aria-live="polite">
+<table aria-label="Sample coordinates"><thead><tr><th>Sample</th><th>x</th><th>f(x)</th></tr></thead>
+<tbody><tr><th>Left</th><td id="xl"></td><td id="yl"></td></tr>
+<tr><th>Right</th><td id="xr"></td><td id="yr"></td></tr></tbody></table>
+<div id="note"></div><div class="reading" id="answer" hidden></div></div>
+<div id="ask"></div>
+<details id="why"><summary>Explain the limits</summary><p id="reason"></p></details>
+</section></div></main></body></html>

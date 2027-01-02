@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.7 · Optimization problems | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.plot{position:relative;overflow:hidden;height:clamp(180px,21vw,240px)}
+figcaption{justify-content:space-between;background:#edf2ef;padding:5px 10px}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 9px}
+.reading{margin:10px 0;padding:12px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:8px 0}summary{color:#12594b}
+#result{font-weight:bold;margin-top:6px}
+@media(max-width:680px){.plot{height:147px}.layout{gap:6px}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="box.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 3.7</small>
+<h1>Optimization problems</h1>
+<p>Design a box with a square base and no lid. Change the base side x and watch how the height h adjusts to satisfy the constraint.</p>
+<div class="layout">
+<figure>
+<figcaption><b>Open-top box</b><span id="dims"></span></figcaption>
+<div class="plot" id="box" role="img" aria-label="Oblique view of a square-base box with no lid. Dimensions are shown above."></div>
+<figcaption><b class="blue" id="title"></b><span>Base side x (cm) →</span></figcaption>
+<div class="plot" id="graph" role="img" aria-label="Objective against base side. A moving point marks the current design."></div>
+</figure>
+<section aria-label="Design a box">
+<label for="model">Choose a problem</label>
+<select id="model"><option>Maximize volume</option><option>Minimize material</option></select>
+<div id="task"></div>
+<label for="side">Base side x = <output id="value"></output></label>
+<input id="side" type="range" min="8" max="34" step="0.1" value="14" aria-label="Base side in centimetres">
+<div class="buttons"><button id="best" class="primary">Show optimum</button><button id="reset">Reset</button></div>
+<label><input id="show" type="checkbox"> Show tangent and derivative</label>
+<div class="reading" aria-live="polite">
+<div id="area"></div><div id="volume"></div><div id="rate" class="red"></div><div id="result"></div></div>
+<p>Try both problems. What is the ratio of base side to height at each optimum?</p>
+<details id="why"><summary>Why is this the global optimum?</summary><p id="formula"></p><p id="proof"></p>
+<p>The slider shows part of the feasible domain. The derivative argument covers the whole domain. Ignore material thickness, seams and waste. Displayed measurements are rounded.</p></details>
+</section></div></main></body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#183633;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:clamp(12px,3vw,30px)}
+small,a{font-weight:700;color:#166453;letter-spacing:.06em}
+h1{font:600 clamp(26px,4vw,39px)/1.15 Georgia,serif;margin:8px 0}
+p{margin:8px 0 15px}.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center}
+figure{margin:0;min-width:0;background:white;border:1px solid #cbdad4;border-radius:14px;overflow:hidden}
+#plot{height:clamp(350px,47vw,480px);width:100%}
+figcaption,.buttons{display:flex;flex-wrap:wrap;gap:8px 14px}
+figcaption{padding:10px 12px;border-top:1px solid #e5ebe8;font-size:14px}
+.blue{color:#1553b7}.red{color:#ac3829}
+section{min-width:0}label{font-weight:600}
+button{font:inherit;font-size:15px;color:#184b43;border:1px solid #92ada4;background:white;border-radius:7px;padding:8px 11px;cursor:pointer;min-height:40px}
+button:hover{background:#e4f2ed}button.primary{background:#135e50;color:white}
+:focus-visible{outline:3px solid #c06400;outline-offset:3px}
+input{accent-color:#135e50}input[type=range]{width:98%;margin:14px 1%;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+.reading{padding:14px;background:#e3eee9;border-radius:10px;margin:15px 0;font-variant-numeric:tabular-nums}
+#slope{font:600 24px Georgia,serif;margin:6px 0}
+#eq{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}details{margin-top:15px}
+@media(max-width:680px){.layout{grid-template-columns:1fr;gap:14px}#plot{height:320px}figcaption{font-size:13px}main{max-width:540px}}
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(325px,43vw,440px)}.math{font:18px Georgia,serif;margin:8px 0}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:11px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+#gap{border-top:1px solid #99b6ad;margin-top:7px;padding-top:6px;font-weight:700}
+#numbers{display:grid;grid-template-columns:1fr auto;gap:4px}
+#numbers b{text-align:right}
+figcaption{justify-content:space-between}
+</style></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.9</small>
+<h1>Linear approximations and differentials</h1>
+<p>Follow the tangent and the curve from the same starting point. When you halve the step, what happens to the gap between their predictions?</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Curve and tangent with a vertical guide at the new input. The readout compares the two heights and the changes from the starting point."></div>
+<figcaption><b class="blue">● Curve</b><b class="red">◇ Dashed tangent</b><span>Green segment · input step</span></figcaption></figure>
+<section aria-label="Compare predictions">
+<label for="example">Choose an example</label>
+<select id="example"><option>Upper semicircle · lecture</option><option>Square root · problem 3</option><option>Disk area · problem 5</option><option>Horizontal tangent · problem 6</option></select>
+<div class="math blue" id="function"></div>
+<div class="math red" id="line"></div>
+<label for="step" id="stepLabel">Input step</label>
+<input id="step" type="range" aria-label="Signed input step">
+<div class="buttons"><button class="primary" id="halve">Halve step</button><button id="reverse">Reverse sign</button><button id="small">h = 0.1</button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite"><div id="numbers"></div><div id="gap"></div><div id="compare"></div></div>
+<p id="ask"></p>
+<details id="explain"><summary>Explain the result</summary><p id="why"></p>
+<p>The actual change is Δy = f(a + h) − f(a). The tangent gives dy = f′(a)h. Their difference Δy − dy is the signed error f(a + h) − L(a + h).</p></details>
+<small>Halving stops at the smallest supported step. Readings use up to six decimal places. Calculations use unrounded values.</small>
+</section></div></main>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=v=>v!==0&&Math.abs(v)<0.000001?v.toExponential(2):String(+v.toFixed(6)).replace('-','−');
+const cases=[
+ {formula:'f(x) = √(25 − x²)',line:'L(x) = 4 − ¾(x − 3)',a:3,m:-.75,f:x=>Math.sqrt(25-x*x),
+ box:[1.6,5.25,4.4,2.35],dx:.5,dy:.5,start:1,
+ ask:'Set h = 0.1 to estimate √15.39. Does the tangent overestimate on both sides of 3?',
+ why:'The semicircle is concave down, so the tangent lies above the curve on both sides. At x = 3.1 the tangent gives 3.925. The actual height is about 3.923009.'},
+ {formula:'f(x) = √x',line:'L(x) = 1 + ½(x − 1)',a:1,m:.5,f:Math.sqrt,
+ box:[-.4,1.8,2.4,-.25],dx:.5,dy:.5,start:1,
+ ask:'At x = 2, which is larger, dy or Δy? Reverse the step. Does the tangent still lie above the curve?',
+ why:'For h = 1 the tangent rises by ½, while the curve rises by √2 − 1. When h = −1 the tangent falls by ½ and the curve falls by 1. Both predictions overestimate the new height.'},
+ {formula:'A(r) = πr²,  r in cm',line:'L(r) = 9π + 6π(r − 3)',a:3,m:6*Math.PI,f:r=>Math.PI*r*r,
+ box:[2.85,31,3.15,25.5],dx:.05,dy:1,start:.1,disk:true,
+ ask:'Compare dr = +0.1 cm and −0.1 cm. Is the differential estimate a guaranteed upper bound on the absolute error?',
+ why:'The exact change is 6π dr + π(dr)². The differential predicts equal magnitudes of 0.6π cm². The actual changes are +0.61π and −0.59π cm². The larger magnitude exceeds the estimate.'},
+ {formula:'f(x) = x²',line:'L(x) = 0',a:0,m:0,f:x=>x*x,
+ box:[-1.4,1.5,1.4,-.3],dx:.5,dy:.25,start:1,
+ ask:'The tangent predicts no change. Halve the step twice. By what factor does the actual change shrink each time?',
+ why:'At zero the slope vanishes. The entire change is h², so halving the step divides the error by four. Reversing the sign leaves the error unchanged.'}
+];
+let board,c,x,h;
+const tangent=v=>c.f(c.a)+c.m*(v-c.a);
+function draw(){
+ if(!window.JXG){$('plot').textContent='Graph unavailable. Check your internet connection. The numerical comparison still works.';return}
+ const [l,t,r,b]=c.box,w=r-l,d=t-b;
+ board=JXG.JSXGraph.initBoard('plot',{boundingbox:c.box,showNavigation:false,showCopyright:false,pan:{enabled:false},zoom:{enabled:false}});
+ board.suspendUpdate();
+ const add=(kind,args,style)=>board.create(kind,args,{fixed:true,highlight:false,withLabel:false,...style});
+ const ink='#183633',blue='#1553b7',red='#ac3829';
+ const segment=(p,q,strokeColor,strokeWidth=1,dash=0,layer=2)=>add('segment',[p,q],{strokeColor,strokeWidth,dash,layer});
+ const label=(a,b,s)=>add('text',[a,b,s],{anchorX:'middle',fontSize:12,strokeColor:ink});
+ const left=l+.14*w,right=r-.06*w,bottom=b+.125*d,top=t-.07*d;
+ for(let i=Math.ceil((left-1e-9)/c.dx);i*c.dx<=right+1e-9;i++){
+  const v=i*c.dx;
+  segment([v,bottom],[v,top],i?'#d5e2de':ink);label(v,b+.065*d,fmt(v));
+ }
+ for(let i=Math.ceil(bottom/c.dy);i*c.dy<=top;i++){
+  const v=i*c.dy;
+  segment([left,v],[right,v],i?'#d5e2de':ink);label(l+.069*w,v,fmt(v));
+ }
+ label(r-.03*w,b+.065*d,c.disk?'r':'x');label(l+.069*w,t-.038*d,c.disk?'A':'y');
+ const X=()=>x;
+ segment([X,bottom],[X,top],ink,1.5,2);
+ add('functiongraph',[c.f,c.f===Math.sqrt?0:left,right],{strokeColor:blue,strokeWidth:3});
+ add('functiongraph',[tangent,left,right],{strokeColor:red,strokeWidth:2.5,dash:3,layer:6});
+ segment([c.a,c.f(c.a)],[X,c.f(c.a)],'#008263',4,0,7);
+ segment([X,()=>c.f(x)],[X,()=>tangent(x)],ink,3,0,7);
+ add('point',[c.a,c.f(c.a)],{size:3,color:ink});
+ add('point',[X,()=>tangent(x)],{size:6,face:'diamond',strokeColor:red,fillColor:'white',layer:8});
+ add('point',[X,()=>c.f(x)],{size:2.5,color:blue,layer:9});
+ board.unsuspendUpdate();
+}
+function update(){
+ h=Number($('step').value)*c.start/320;x=c.a+h;
+ const y=c.f(x),L=tangent(x),err=y-L,unit=c.disk?' cm²':'';
+ $('stepLabel').textContent=(c.disk?'dr = ':'h = dx = ')+fmt(h)+(c.disk?' cm':'');
+ $('step').setAttribute('aria-valuetext',$('stepLabel').textContent);
+ $('halve').disabled=Math.abs(Number($('step').value))<2||Number($('step').step)<=1/256;
+ $('reverse').disabled=!h;
+ const rows=[[c.disk?'Radius r':'Input x',fmt(x)+(c.disk?' cm':'')],['Tangent estimate',fmt(L)+unit],['Actual value',fmt(y)+unit],[c.disk?'Differential dA':'Differential dy',fmt(c.m*h)+unit],[c.disk?'Actual change ΔA':'Actual change Δy',fmt(y-c.f(c.a))+unit]];
+ $('numbers').innerHTML=rows.map(([k,v])=>'<span>'+k+'</span><b>'+v+'</b>').join('');
+ $('gap').textContent='Absolute error ≈ '+fmt(Math.abs(err))+unit;
+ $('compare').textContent=h?(err>0?'Tangent underestimates.':'Tangent overestimates.'):'Exact at the centre.';
+ if(board)board.update();
+}
+function reset(){
+ if(board){JXG.JSXGraph.freeBoard(board);board=null}
+ c=cases[$('example').selectedIndex];
+ $('small').hidden=c.disk;
+ $('function').textContent=c.formula;
+ for(const id of ['line','ask','why'])$(id).textContent=c[id];
+ $('explain').open=false;
+ Object.assign($('step'),{min:-320,max:320,step:1,value:320});
+ update();draw();
+}
+$('step').oninput=update;
+ $('small').onclick=()=>{$('step').value=32;update()};
+$('reset').onclick=$('example').onchange=reset;
+$('halve').onclick=()=>{const slider=$('step'),next=Number(slider.value)/2;
+ if(!Number.isInteger(next/Number(slider.step)))slider.step=Number(slider.step)/2;
+ slider.value=next;update()};
+$('reverse').onclick=()=>{$('step').value*=-1;update()};
+reset();
+</script></body></html>

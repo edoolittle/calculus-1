@@ -6,6 +6,8 @@
 
 \usepackage{mathptmx}
 \usepackage{multirow}
+\usepackage{tikz}
+\tikzset{curve/.style={blue!65!black,thick}, guide/.style={gray,dashed}, hole/.style={circle,draw=blue!65!black,fill=white,inner sep=1.8pt}, dot/.style={circle,fill=blue!65!black,inner sep=2pt}}
 
 \mode<article>{}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
@@ -16,6 +18,25 @@
 \institute{\commonInstitute}
 \date{\commonDateZeroOneFive}
 
+
+\newcommand{\constantgraph}[1]{%
+\begin{tikzpicture}[x=1.3cm,y=1.25cm]
+ \draw[->] (-.4,0)--(4.3,0) node[right]{$x$};
+ \draw[->] (0,-.35)--(0,1.8) node[above]{$y$};
+ \draw[curve] (-.3,1)--(4.1,1);
+ \node[left] at (0,1) {$1$};
+ \ifnum#1=1 \draw[guide] (2,0) node[below]{$2$}--(2,1);
+ \node[hole] at (2,1) {};\fi
+\end{tikzpicture}}
+\newcommand{\limitcasegraph}[1]{%
+\begin{tikzpicture}[x=1cm,y=.95cm,font=\small]
+ \draw[->] (-.35,0)--(2.65,0) node[right]{$x$};
+ \draw[->] (0,-.3)--(0,3.2) node[above]{$y$};
+ \draw[guide] (1,0) node[below]{$1$}--(1,2)--(0,2) node[left]{$2$};
+ \draw[curve] (-.2,.8)--(2.4,3.4);
+ \ifnum#1=1 \node[dot] at (1,2) {};\else \node[hole] at (1,2) {};\fi
+ \ifnum#1=2 \node[dot] at (1,1) {};\node[left] at (0,1) {$1$};\fi
+\end{tikzpicture}}
 
 \begin{document}
 
@@ -41,7 +62,7 @@
     f(x)=1
   \end{displaymath}
   \begin{center}
-    \includegraphics[width=0.75\textwidth]{graph1.eps}
+    \constantgraph{0}
   \end{center}
 \end{frame}
 
@@ -68,7 +89,7 @@
     \end{cases}
   \end{displaymath}
   \begin{center}
-    \includegraphics[width=0.75\textwidth]{graph2.eps}
+    \constantgraph{1}
   \end{center}
 \end{frame}
 
@@ -96,18 +117,20 @@
   \end{displaymath}
   }
   \begin{center}
-    \includegraphics[width=0.75\textwidth]{graph3.eps}
+    \constantgraph{1}
   \end{center}
 \end{frame}
 
 \begin{frame}
   \frametitle{Defining an Undefined Value}
-  If someone were to insist on us assigning a value to $g(2)$,
-  we can say two things:
+  If we wish to extend $g$ to include the missing input $2$, we may
+  assign any real value there.
   \begin{itemize}
-  \item Strictly speaking, $g(2)$ is undefined!
-  \item However, if you \textbf{insist}, the only value that makes
-    sense for $g(2)$ is $g(2)=1$.
+  \item The original $g(2)$ remains undefined.
+  \item Assigning the value $1$ is the unique choice that makes the
+    extended graph have no break at $2$.
+  \item What nearby outputs approach is a separate question from
+    the value assigned at $2$.
   \end{itemize}
 \end{frame}
 
@@ -115,15 +138,24 @@
 
 \begin{frame}
   \frametitle{The Concept of a Limit}
-  The two statements on the previous slide are inconsistent.  We can't
-  have that in mathematics, so we work around it by saying
-  \begin{itemize}
-  \item $g(2)$ is undefined, but
-  \item $\displaystyle\lim_{x\to 2} g(x) = 1$
-  \end{itemize}
+  We describe the nearby behaviour without changing the function:
+  \[
+    g(2)\text{ is undefined},\qquad \lim_{x\to2}g(x)=1.
+  \]
   \begin{center}
-    \includegraphics[width=0.75\textwidth]{graph2.eps}
+  \begin{tikzpicture}[x=1.3cm,y=1.2cm]
+    \draw[->] (-.4,0)--(4.3,0) node[right]{$x$};
+    \draw[->] (0,-.35)--(0,1.8) node[above]{$y$};
+    \draw[guide] (2,0) node[below]{$2$}--(2,1);
+    \draw[curve] (-.3,1)--(4.1,1);
+    \node[hole] at (2,1) {};
+    \node[left] at (0,1) {$1$};
+    \draw[->,thick] (.6,1.35)--(1.7,1.35);
+    \draw[->,thick] (3.4,1.35)--(2.3,1.35);
+  \end{tikzpicture}
   \end{center}
+  The arrows show the input approaching $2$ from both sides.
+  The open circle shows the missing point.
 \end{frame}
 
 \begin{frame}
@@ -144,14 +176,20 @@
   \end{displaymath}
   }%
   \column{.5\textwidth}
-  \only<2->{\includegraphics[height=5cm]{graph4.eps}}%
+  \only<2->{\begin{tikzpicture}[x=.85cm,y=.85cm,font=\small]
+  \draw[->] (-.4,0)--(4.5,0) node[right]{$x$};
+  \draw[->] (0,-.4)--(0,4.4) node[above]{$y$};
+  \draw[guide] (3,0) node[below]{$3$}--(3,3)--(0,3) node[left]{$3$};
+  \draw[curve] (-.3,-.3)--(4.1,4.1);
+  \node[hole] at (3,3) {};
+  \end{tikzpicture}}%
   \end{columns}
 \end{frame}
 
 \begin{frame}
   \frametitle{Three More Examples of Limits}
   \begin{columns}
-  \column{.7\textwidth}
+  \column{.62\textwidth}
   \only<1-2>{Consider the function $f(x)$ 
     represented by the graph on the right.
 
@@ -183,25 +221,33 @@
         \lim_{x\to 1} f(x)=2
       \end{displaymath}
   }}%
-  \column{.3\textwidth}
-  \only<1-2>{\includegraphics[height=5cm]{graph5.eps}}%
-  \only<3-5>{\includegraphics[height=5cm]{graph6.eps}}%
-  \only<6-8>{\includegraphics[height=5cm]{graph7.eps}}%
+  \column{.38\textwidth}
+  \only<1-2>{\limitcasegraph{0}}%
+  \only<3-5>{\limitcasegraph{1}}%
+  \only<6-8>{\limitcasegraph{2}}%
   \end{columns}
 \end{frame}
 
 \begin{frame}
   \frametitle{The Three Situations in which Limits Exist}
-  The following three graphs illustrate the three situations in which
-  we can talk about limits.
-  \begin{columns}
-  \column{.3\textwidth}
-  \includegraphics[height=5cm]{graph5.eps}
-  \column{.3\textwidth}
-  \includegraphics[height=5cm]{graph6.eps}
-  \column{.3\textwidth}
-  \includegraphics[height=5cm]{graph7.eps}
-  \end{columns}
+  For all three functions, $\displaystyle\lim_{x\to1}f(x)=2$.
+  \begin{center}
+  \begin{tikzpicture}[x=.8cm,y=.7cm,font=\small]
+  \foreach \k/\caption in {0/{Undefined},1/{Equal},2/{Different}}{
+    \begin{scope}[xshift=\k*3.55cm]
+    \draw[->] (-.35,0)--(2.65,0) node[right]{$x$};
+    \draw[->] (0,-.3)--(0,3.2) node[above]{$y$};
+    \draw[guide] (1,0) node[below]{$1$}--(1,2)--(0,2) node[left]{$2$};
+    \draw[curve] (-.2,.8)--(2.4,3.4);
+    \ifnum\k=1 \node[dot] at (1,2) {};\else \node[hole] at (1,2) {};\fi
+    \ifnum\k=2 \node[dot] at (1,1) {};\node[left] at (0,1) {$1$};\fi
+    \node[align=center] at (1,-.85) {\caption};
+    \end{scope}
+  }
+  \end{tikzpicture}
+  \end{center}
+  In the first graph $f(1)$ is undefined, in the second $f(1)=2$,
+  and in the third $f(1)=1$. Nearby behaviour is identical.
 \end{frame}
 
 \begin{frame}
@@ -234,73 +280,66 @@
     the $x$-value of the second point $P$.}%
   \end{itemize}
   \column{.4\textwidth}
-  \includegraphics[height=5cm]{tan1.eps}
+  \begin{tikzpicture}[x=1.15cm,y=.82cm,font=\small]
+  \draw[->] (-.3,0)--(2.7,0) node[right]{$x$};
+  \draw[->] (0,-.3)--(0,4.6) node[above]{$y$};
+  \draw[curve,domain=0:2.1,samples=50] plot (\x,{\x*\x});
+  \draw[orange!80!black,dashed,thick] (.6,0)--(2,3.5);
+  \node[dot,label=below right:{$Q(1,1)$}] at (1,1) {};
+  \node[dot,label=right:{$P$}] at (1.5,2.25) {};
+  \end{tikzpicture}
   \end{columns}
 \end{frame}
 
 \begin{frame}
   \frametitle{The Tangent Problem for $f(x)=x^2$}
   \begin{columns}
-  \column{.45\textwidth}
-  \begin{center}
-    \only<1-13>{Secants as $x_1$ varies}%
-    \only<1>{\includegraphics[width=4cm]{tan2-1.eps}}%
-    \only<2>{\includegraphics[width=4cm]{tan2-2.eps}}%
-    \only<3>{\includegraphics[width=4cm]{tan2-3.eps}}%
-    \only<4>{\includegraphics[width=4cm]{tan2-4.eps}}%
-    \only<5>{\includegraphics[width=4cm]{tan2-5.eps}}%
-    \only<6>{\includegraphics[width=4cm]{tan2-6.eps}}%
-    \only<7>{\includegraphics[width=4cm]{tan2-7.eps}}%
-    \only<8>{\includegraphics[width=4cm]{tan2-8.eps}}%
-    \only<9>{\includegraphics[width=4cm]{tan2-9.eps}}%
-    \only<10>{\includegraphics[width=4cm]{tan2-10.eps}}%
-    \only<11>{\includegraphics[width=4cm]{tan2-11.eps}}%
-    \only<12-13>{\includegraphics[width=4cm]{tan2-12.eps}}%
-    \only<14>{\begin{itemize}
-      \item The slope of the secant line appears to
-        be a nice linear function of the $x$-value of $P$.
-      \item However, there is one $x$-value of $P$ which is not
-        allowed: $x=1$, where $P=Q$.
-      \item But that is the most interesting $x$-value!
-      \item We need to use limits to find slopes of tangents.
-      \end{itemize}
-    }%
-  \end{center}
-  \column{.55\textwidth}
-  \begin{center}
-    Slope as a function of $x_1$
-    \only<1>{\includegraphics[width=5cm]{sec2-1.eps}}%
-    \only<2>{\includegraphics[width=5cm]{sec2-2.eps}}%
-    \only<3>{\includegraphics[width=5cm]{sec2-3.eps}}%
-    \only<4>{\includegraphics[width=5cm]{sec2-4.eps}}%
-    \only<5>{\includegraphics[width=5cm]{sec2-5.eps}}%
-    \only<6>{\includegraphics[width=5cm]{sec2-6.eps}}%
-    \only<7>{\includegraphics[width=5cm]{sec2-7.eps}}%
-    \only<8>{\includegraphics[width=5cm]{sec2-8.eps}}%
-    \only<9>{\includegraphics[width=5cm]{sec2-9.eps}}%
-    \only<10>{\includegraphics[width=5cm]{sec2-10.eps}}%
-    \only<11>{\includegraphics[width=5cm]{sec2-11.eps}}%
-    \only<12>{\includegraphics[width=5cm]{sec2-12.eps}}%
-    \only<13-14>{\includegraphics[width=5cm]{sec2-13.eps}}%
-  \end{center}
+  \column{.49\textwidth}
+  \centering Secant slope near $(1,1)$
+  \begin{tikzpicture}[x=1.2cm,y=.75cm,font=\small]
+  \draw[->] (-.2,0)--(2.6,0) node[right]{$x$};
+  \draw[->] (0,-.3)--(0,4.2) node[above]{$y$};
+  \draw[curve,domain=0:2,samples=40] plot (\x,{\x*\x});
+  \draw[orange!80!black,dashed,thick] (.6,0)--(2,3.5);
+  \draw[black,thick] (.5,0)--(2,3) node[right] {};
+  \node[dot,label=below right:{$Q$}] at (1,1) {};
+  \node[dot,label=right:{$P$}] at (1.5,2.25) {};
+  \node[below] at (1,0) {$1$};
+  \end{tikzpicture}
+  \column{.49\textwidth}
+  \centering Slope $m(x)=x+1$ for $x\ne1$
+  \begin{tikzpicture}[x=1.2cm,y=.9cm,font=\small]
+  \draw[->] (-.2,0)--(2.5,0) node[right]{$x$};
+  \draw[->] (0,-.3)--(0,3.7) node[above]{$m$};
+  \draw[guide] (1,0) node[below]{$1$}--(1,2)--(0,2) node[left]{$2$};
+  \draw[curve] (-.2,.8)--(2.4,3.4);
+  \node[hole] at (1,2) {};
+  \end{tikzpicture}
   \end{columns}
+  \[
+  m(x)=\frac{x^2-1}{x-1}=x+1\quad(x\ne1),\qquad
+  \lim_{x\to1}m(x)=2.
+  \]
+  The tangent slope is $2$ (solid line at $Q$); the dashed line is the secant.
 \end{frame}
 
 \begin{frame}
   \frametitle{Guessing Limits from Tabular Data}
+  Use a table with inputs on both sides of the point.
+  For $F(x)=\frac{\sqrt{x+4}-2}{x}$:
+  \begin{center}
+  \begin{tabular}{r|r@{\qquad}r|r}
+    $x<0$ & $F(x)$ & $x>0$ & $F(x)$\\\hline
+    $-0.1$ & $0.251582$ & $0.1$ & $0.248457$\\
+    $-0.01$ & $0.250156$ & $0.01$ & $0.249844$\\
+    $-0.001$ & $0.250016$ & $0.001$ & $0.249984$
+  \end{tabular}
+  \end{center}
+  The estimates suggest $\lim_{x\to0}F(x)=1/4$.
   \begin{itemize}
-  \item We can see that calculating limits is a useful thing.
-    \pause
-  \item However, for the time being, we will just guess limits
-    based on the graphs of functions and/or tabular data.
-    \pause
-  \item See examples 1--5 in the textbook.
-    \pause
-  \item Note, however, that those methods are not 100\% reliable.
-    We need reliable ways of calculating limits.
-    \pause
-  \item We will learn more reliable methods for calculating limits
-    in section 1.6.
+  \item $F(0)$ is undefined, even though the limit appears to exist.
+  \item A finite table or graph suggests a limit but cannot prove it.
+  \item Section 1.6 develops reliable algebraic methods.
   \end{itemize}
 \end{frame}
 
@@ -315,71 +354,67 @@
       1, & x\ge 0
     \end{cases}
   \end{displaymath}
-  This function was studied by electrical engineer Oliver Heaviside as 
-  a model for throwing a switch in an electric circuit.
+  This step function models a switch changing from off to on at $x=0$.
   \pause
   \begin{center}
-    \includegraphics[height=2cm]{heav1.eps}
+    \begin{tikzpicture}[x=1.15cm,y=.85cm]
+    \draw[->] (-2,0)--(2.2,0) node[right]{$x$};
+    \draw[->] (0,-.3)--(0,1.8) node[above]{$y$};
+    \draw[curve] (-2,0)--(0,0);
+    \draw[curve] (0,1)--(2,1);
+    \node[hole] at (0,0) {};
+    \node[dot] at (0,1) {};
+    \node[left] at (0,1) {$1$};
+  \end{tikzpicture}
   \end{center}
 \end{frame}
 
 \begin{frame}
   \frametitle{Limits for the Heaviside Step Function}
-  \begin{itemize}
-  \uncover<1->{\item It is easy to see that $\displaystyle\lim_{x\to 3} H(x)=1$,
-    $\displaystyle\lim_{x\to -2} H(x) = 0$, etc.}%
-  \uncover<2->{\item In general, we can say that 
-    $\displaystyle\lim_{x\to a} H(x) =1$
-    for $a>0$, and $\displaystyle\lim_{x\to a} H(x) =0$ for $a<0$.}%
-  \uncover<3->{\item But what about $\displaystyle\lim_{x\to 0} H(x)$?}%
-  \uncover<4->{\item Since there is no sensible value we could give $H(0)$,
-    we must say $\displaystyle\lim_{x\to 0} H(x)$ is \textbf{undefined}.}%
-  \end{itemize}
-  \begin{center}
-    \includegraphics[height=2cm]{heav1.eps}
-  \end{center}
+  \begin{columns}
+  \column{.55\textwidth}
+  $H(0)=1$, because the second branch includes zero.
+  \[
+     \lim_{x\to0^-}H(x)=0,\qquad
+     \lim_{x\to0^+}H(x)=1.
+  \]
+  Since these are unequal, the two-sided limit at $0$ does not exist.
+  Changing $H(0)$ would not change either one-sided limit.
+  \column{.43\textwidth}
+  \begin{tikzpicture}[x=.8cm,y=1.5cm]
+    \draw[->] (-2,0)--(2.2,0) node[right]{$x$};
+    \draw[->] (0,-.3)--(0,1.8) node[above]{$y$};
+    \draw[curve] (-2,0)--(0,0);
+    \draw[curve] (0,1)--(2,1);
+    \node[hole] at (0,0) {};
+    \node[dot] at (0,1) {};
+    \node[left] at (0,1) {$1$};
+    \node[below right] at (0,0) {$0$};
+  \end{tikzpicture}
+  \end{columns}
 \end{frame}
 
 \begin{frame}
   \frametitle{One-sided Limits for $H(x)$}
   \begin{itemize}
-  \only<1-4>{
-  \uncover<1-4>{\item However, we can do better than that.}%
-  \uncover<2-4>{\item If we ignore everything to the left of $0$ on the 
-    $x$-axis, there is a sensible value for $H(0)$, namely $1$.}%
-  \uncover<3-4>{\item We say that 
-    \begin{center} the limit of $H(x)$ as $x$ approaches
-      $0$ \textbf{from the right} is $1$
-    \end{center}}%
-  \uncover<4>{\item In symbols, we write $\displaystyle\lim_{x\to 0^+} H(x)
-    = 1$.}%
-  }%
-  \only<5->{
-  \uncover<5-8>{\item We can do the same thing on the other side.}%
-  \uncover<6-8>{\item If we ignore everything to the right of $0$ on the 
-    $x$-axis, there is a sensible value for $H(0)$, namely $0$.}%
-  \uncover<7-8>{\item We say that 
-    \begin{center} the limit of $H(x)$ as $x$ approaches
-      $0$ \textbf{from the left} is $0$
-    \end{center}}%
-  \uncover<8>{\item In symbols, we write $\displaystyle\lim_{x\to 0^-} H(x)
-    = 0$.}%
-  }%
+  \item From the left means $x<0$ and approaching zero.
+    \[
+       \lim_{x\to0^-}H(x)=0.
+    \]
+  \item From the right means $x>0$ and approaching zero.
+    \[
+       \lim_{x\to0^+}H(x)=1.
+    \]
+  \item The superscripts $-$ and $+$ specify a direction of approach.
+    They do not specify the sign of the output.
   \end{itemize}
-  \begin{center}
-    \only<1>{\includegraphics[height=2cm]{heav1.eps}}%
-    \only<2-4>{\includegraphics[height=2cm]{heav2.eps}}%
-    \only<5>{\includegraphics[height=2cm]{heav1.eps}}%
-    \only<6-8>{\includegraphics[height=2cm]{heav3.eps}}%
-  \end{center}
 \end{frame}
 
 \begin{frame}
   \frametitle{One-sided Limits and Two-sided Limits}
   \begin{itemize}
-  \item If a function has an ordinary limit at $a$ (sometimes called
-    a \textbf{two-sided} limit at $a$), then it has both one-sided limits
-    at $a$.
+  \item For a function defined arbitrarily close to $a$ on both sides, a finite
+    two-sided limit implies both one-sided limits exist.
   \pause
   \item Conversely, if a function has both one-sided limits at
     a point $a$, \textbf{and
@@ -395,8 +430,7 @@
       \lim_{x\to a^-} f(x) = L \mbox{ and } \lim_{x\to a^+} f(x) = L.
     \end{displaymath}
     \pause
-  \item So one way to show that a (two-sided) limit does not exist is
-    to show that the corresponding one-sided limits are not equal.
+  \item Unequal one-sided limits imply that no finite two-sided limit exists.
   \end{itemize}
 \end{frame}
 
@@ -405,95 +439,70 @@
 
 \begin{frame}
   \frametitle{Ways in which Limits Fail to Exist}
-  \begin{columns}
-  \column{.6\textwidth}
-    \begin{itemize}
-      \uncover<1->{\item A limit can fail to exist for several
-        reasons.}%
-      \uncover<2->{\item One way, which we've seen already, is for a
-        function to behave differently on the left and on the right of
-        our point of interest.}%
-      \uncover<3->{\item In other words, the left-hand limit differs
-        from the right-hand limit.}%
-      \uncover<4->{\item Another way for a limit to fail to exist is
-        where $f$ gets really large as $x$ approaches some value.}%
-    \end{itemize}
-  \column{.4\textwidth}
-    \only<2-3>{\includegraphics[width=4cm]{inf1.eps}}%
-    \only<4>{\includegraphics[width=4cm]{inf2.eps}}%
-  \end{columns}
+  A finite two-sided limit may fail to exist when:
+  \begin{itemize}
+  \item the one-sided limits are different (a jump);
+  \item the outputs become unbounded (infinite limits);
+  \item the outputs oscillate without settling down, as in
+    $\sin(1/x)$ near $0$.
+  \end{itemize}
+  \begin{center}
+  \begin{tikzpicture}[x=1.6cm,y=.9cm,font=\small]
+    \draw[->] (-2.4,0)--(2.4,0) node[right]{$x$};
+    \draw[->] (0,-1.35)--(0,1.4) node[above]{$y$};
+    \draw[curve,domain=.015:2.2,samples=800] plot (-\x,{-sin((1/\x) r)});
+    \draw[curve,domain=.015:2.2,samples=800] plot (\x,{sin((1/\x) r)});
+    \node[below] at (1.5,-1.15) {$y=\sin(1/x)$};
+  \end{tikzpicture}
+  \end{center}
 \end{frame}
 
 \begin{frame}
   \frametitle{Infinite Limits}
-  \begin{itemize}
-    \uncover<1->{\item In this kind of a situation, we write
-      \begin{displaymath}
-        \lim_{x\to 0} f(x) = \infty
-      \end{displaymath}
-      and say ``the limit as $x$ approaches $0$ of $f(x)$ is
-      infinity''.}%
-    \only<1>{\begin{center}\includegraphics[width=4.5cm]{inf2.eps}\end{center}}%
-    \uncover<2->{\item That expression is just an idiom; $\infty$ is
-      not a number.}%
-    \uncover<3->{\item Despite the notation saying that the limit
-      equals something, the limit does not exist.}%
-    \uncover<5->{\item Writing this as a limit expression just means
-      that the limit fails to exist in a particular way.}%
-  \end{itemize}
+  \begin{columns}
+  \column{.59\textwidth}
+  Let $f(x)=1/x^2$. As $x$ approaches $0$ from either side, $f(x)$
+  becomes larger than any positive number.
+  \[
+    \lim_{x\to0}f(x)=+\infty.
+  \]
+  This describes how the function diverges. There is no finite real
+  limit. Infinity is not a real number.
+  \column{.4\textwidth}
+  \begin{tikzpicture}[x=.9cm,y=.68cm,font=\small]
+    \draw[->] (-2,0)--(2.1,0) node[right]{$x$};
+    \draw[guide,->] (0,0)--(0,5) node[above]{$y$};
+    \draw[curve,domain=-1.9:-.46,samples=60] plot (\x,{1/(\x*\x)});
+    \draw[curve,domain=.46:1.9,samples=60] plot (\x,{1/(\x*\x)});
+    \node[below] at (0,0) {$0$};
+  \end{tikzpicture}
+  \end{columns}
 \end{frame}
 
 \begin{frame}
   \frametitle{Negative and One-sided Infinite Limits}
-  There are six variations on infinite limits.
-  \only<1>{
-    \begin{center}
-      \begin{tabular}{c}
-        \includegraphics[width=4.5cm]{inf2.eps} \\
-	$\displaystyle\lim_{x\to 0} f(x) = \infty$
-      \end{tabular}
-    \end{center}
-  }%
-  \only<2>{
-    \begin{center}
-      \begin{tabular}{c}
-        \includegraphics[width=4.5cm]{inf3.eps} \\
-	$\displaystyle\lim_{x\to 0^-} f(x) = \infty$
-      \end{tabular}
-    \end{center}
-  }%
-  \only<3>{
-    \begin{center}
-      \begin{tabular}{c}
-        \includegraphics[width=4.5cm]{inf4.eps} \\
-	$\displaystyle\lim_{x\to 0^+} f(x) = \infty$
-      \end{tabular}
-    \end{center}
-  }%
-  \only<4>{
-    \begin{center}
-      \begin{tabular}{c}
-        \includegraphics[width=4.5cm]{inf5.eps} \\
-	$\displaystyle\lim_{x\to 0} f(x) = -\infty$
-      \end{tabular}
-    \end{center}
-  }%
-  \only<5>{
-    \begin{center}
-      \begin{tabular}{c}
-        \includegraphics[width=4.5cm]{inf6.eps} \\
-	$\displaystyle\lim_{x\to 0^-} f(x) = -\infty$
-      \end{tabular}
-    \end{center}
-  }%
-  \only<6>{
-    \begin{center}
-      \begin{tabular}{c}
-        \includegraphics[width=4.5cm]{inf7.eps} \\
-	$\displaystyle\lim_{x\to 0^+} f(x) = -\infty$
-      \end{tabular}
-    \end{center}
-  }%
+  The sign depends on the outputs, and the superscript on the inputs.
+  \begin{center}
+  \begin{tikzpicture}[x=.63cm,y=.38cm,font=\small]
+  \foreach \i/\n/\sign in {0/2/1,1/1/1,2/1/-1,3/2/-1}{
+    \begin{scope}[xshift=\i*2.4cm]
+       \draw[->] (-1.55,0)--(1.6,0) node[right]{$x$};
+       \draw[guide] (0,-3.1)--(0,3.1);
+       \draw[curve,domain=-1.4:-.58,samples=45] plot (\x,{\sign/((\x)^\n)});
+       \draw[curve,domain=.58:1.4,samples=45] plot (\x,{\sign/((\x)^\n)});
+       \node[below] at (0,-3.2) {$\ifnum\sign=-1 -\fi 1/x\ifnum\n=2 ^2\fi$};
+    \end{scope}
+  }
+  \end{tikzpicture}
+  \end{center}
+  \small
+  \begin{tabular}{c|ccc}
+  $f(x)$ & $x\to0^-$ & $x\to0^+$ & $x\to0$\\\hline
+  $1/x^2$ & $+\infty$ & $+\infty$ & $+\infty$\\
+  $1/x$ & $-\infty$ & $+\infty$ & \text{DNE}\\
+  $-1/x$ & $+\infty$ & $-\infty$ & \text{DNE}\\
+  $-1/x^2$ & $-\infty$ & $-\infty$ & $-\infty$
+  \end{tabular}
 \end{frame}
 
 \begin{frame}
@@ -511,7 +520,7 @@
     in other words, quotients of two other functions.
     
     \pause
-  \item Infinite limits may occur at the values $a$ where $h(a)=0$.
+  \item Infinite limits may occur at the values $a$ where $h(a)=0$. A zero denominator is only a candidate: a common factor can create a hole instead.
     Notice that these values $a$ are not in the domain of $f$.
     
     \pause
@@ -548,25 +557,14 @@
 
 \begin{frame}
   \frametitle{The Definition of a Limit}
+  We have been working with an intuitive description of a limit.
   \begin{itemize}
-  \item We have been using an intuitive concept of what limits mean.
-    
-    \pause
-  \item However, the definition is not good enough for serious
-    mathematics.
-  
-    \pause
-  \item A more rigourous approach to limits was formulated by Cauchy.
-    
-    \pause
-  \item Cauchy's definition is based on the idea of controlling the
-    range of values a function can take by limiting the domain.
-    
-    \pause
-  \item Cauchy's definition is still somewhat vague.  A completely
-    satisfactory definition is Weirstrass's epsilon-delta definition,
-    which can be found in section~1.7.  We will not be studying the
-    epsilon-delta definition in this course.
+  \item In a limit, we control how close the input is to $a$ so that
+    the output stays close to $L$.
+  \item In Section 1.6 we learn rules for calculating limits.
+  \item After Chapter 3, we return to the precise epsilon--delta
+    definition in Section 1.7. Derivatives and graphs will help us
+    understand how to choose the input tolerance.
   \end{itemize}
 \end{frame}
 
@@ -577,12 +575,12 @@
     \begin{displaymath}
       \lim_{x\to a} f(x) = L
     \end{displaymath}
-    and say 
+    where $f$ is the function, $a$ the input being approached, and $L$ the proposed limit. We say 
     \begin{center}
       the limit as $x$ approaches $a$ of $f(x)$ is $L$
     \end{center}
-    if we can make the values of $f(x)$ as close to $L$ as we like by
-    taking $x$ to be sufficiently close to \textbf{(but not equal to)}
+    if every value of $f(x)$ is as close to $L$ as we wish whenever
+    $x$ is sufficiently close to \textbf{(but not equal to)}
     $a$.
   \end{itemize}
 \end{frame}
@@ -598,14 +596,14 @@
     \begin{center}
       the limit as $x$ approaches $a$ from the left of $f(x)$ is $L$
     \end{center}
-    if we can make the values of $f(x)$ as close to $L$ as we like by
-    taking $x$ to be sufficiently close to \textbf{(but less than)}
+    if every value of $f(x)$ is as close to $L$ as we wish whenever
+    $x$ is sufficiently close to \textbf{(but less than)}
     $a$.
 
     \pause
-  \item There is a similar definition for the right-hand limit
-    $\displaystyle\lim_{x\to a^+} f(x)=L$.  (Try writing out the
-    definition yourself.)
+  \item For the right-hand limit $\displaystyle\lim_{x\to a^+}f(x)=L$,
+    all sufficiently close inputs greater than $a$ have outputs
+    arbitrarily close to $L$.
   \end{itemize}
 \end{frame}
 
@@ -623,10 +621,10 @@
     \end{center}
     or 
     \begin{center}
-      $f(x)$ increases without bound as $x$ approaches $a$
+      $f(x)$ becomes arbitrarily large as $x$ approaches $a$
     \end{center}
-    if $f(x)$ can be made as large as we like by taking $x$
-    sufficiently close to \textbf{(but not equal to)} $a$.
+    if, for every positive number $M$, all values $f(x)$ exceed $M$
+    whenever $x$ is sufficiently close to \textbf{(but not equal to)} $a$.
     
     \pause
   \item There are similar definitions for
@@ -685,7 +683,7 @@
 
 \begin{frame}
   \frametitle{Exercises} Now you should work on Problem Set~1.5a and
-  Problem Set~1.15b.  After you have finished them, you should try the
+  Problem Set~1.5b.  After you have finished them, you should try the
   following additional exercises from Section~1.5 for two-sided limits:
   \begin{itemize}
   \item[1.5] 
@@ -705,5 +703,20 @@
 
 
 
+\begin{frame}
+  \frametitle{Check Your Understanding}
+  \begin{enumerate}
+  \item Can a limit exist if the function value is undefined?
+  \item If the left-hand limit is $3$ and the right-hand limit is $5$,
+    what is the two-sided limit?
+  \item For $f(x)=1/(x-2)^2$, what happens near $x=2$?
+  \end{enumerate}
+  \pause
+  \begin{enumerate}
+  \item Yes, for example the graph with a hole.
+  \item The limit does not exist (DNE).
+  \item Both sides tend to $+\infty$. The vertical asymptote is $x=2$.
+  \end{enumerate}
+\end{frame}
 \end{document}
 

@@ -1,0 +1,47 @@
+% Shared setup for the MATH 110 lab manual and standalone module wrappers.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.83in,headheight=15pt,headsep=.2in,footskip=.32in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{xcolor,tikz,fancyhdr}
+\definecolor{navy}{HTML}{17334D}
+\definecolor{teal}{HTML}{176C61}
+\definecolor{plum}{HTML}{69478E}
+\definecolor{ochre}{HTML}{986000}
+\definecolor{redw}{HTML}{A52F2F}
+\definecolor{muted}{HTML}{4C5E6D}
+\definecolor{light}{HTML}{EFF5F5}
+\newcommand{\labshorttitle}{Lab manual}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\color{navy} MATH 110 \enspace|\enspace Instructor manual}
+\rhead{\small\sffamily\color{muted}\labshorttitle}
+\cfoot{\small\sffamily\color{muted}\thepage}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\heading}[1]{\vspace{4pt}{\large\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\subhead}[1]{\vspace{2pt}{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\tagline}[1]{{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\callout}[1]{\par\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\core}[2]{\heading{#1}\tagline{#2}}
+
+% Each module starts a new page and supplies its own stable section identifier.
+% The module body must not contain a document class or begin/end document.
+\newcommand{\labmodule}[2]{%
+  \clearpage
+  \renewcommand{\labshorttitle}{Module #1}%
+  {\sffamily\color{navy}\Huge\bfseries Lab Instructor's Manual\par}
+  {\sffamily\Large MATH 110 Calculus I\par}
+  \vspace{5pt}
+  {\large\sffamily\color{teal} Module #1 --- #2\par}
+  {\small Development edition \enspace|\enspace Edward Doolittle, First Nations University of Canada}
+  \vspace{5pt}
+}
+\newcommand{\labmanualintro}{%
+  \heading{How to use this manual}
+  Each module is a teaching guide, not a student worksheet or a list of problems that must all be completed. Use the core plan in the 50-minute weekly lab; treat the remainder as optional material for different groups, early finishers or later practice. Start with student reasoning, then provide worked solutions as needed. Quizzes are completed independently \emph{after} the lab, between the end of the lab and midnight of that lab day.
+}

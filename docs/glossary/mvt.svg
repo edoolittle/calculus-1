@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" font-family="DejaVu Sans, sans-serif" stroke-linejoin="round"><title>The solid tangent at the interior point is parallel to the dashed secant.</title><rect width="420" height="204" rx="12" fill="#f5f8f7"/>
+<text x="18" y="24" font-size="16" fill="#00694f" text-anchor="start">Equal slopes at different scales</text>
+<polyline points="35.0,127.3 39.4,130.6 43.9,133.7 48.3,136.6 52.7,139.5 57.1,142.2 61.6,144.8 66.0,147.2 70.4,149.6 74.9,151.8 79.3,153.9 83.7,155.8 88.1,157.7 92.6,159.4 97.0,160.9 101.4,162.4 105.9,163.7 110.3,164.9 114.7,166.0 119.1,166.9 123.6,167.7 128.0,168.4 132.4,169.0 136.9,169.4 141.3,169.8 145.7,169.9 150.1,170.0 154.6,169.9 159.0,169.7 163.4,169.4 167.9,169.0 172.3,168.4 176.7,167.7 181.1,166.9 185.6,165.9 190.0,164.8 194.4,163.6 198.9,162.3 203.3,160.8 207.7,159.3 212.1,157.5 216.6,155.7 221.0,153.7 225.4,151.6 229.9,149.4 234.3,147.1 238.7,144.6 243.1,142.0 247.6,139.3 252.0,136.4 256.4,133.5 260.9,130.4 265.3,127.1 269.7,123.8 274.1,120.3 278.6,116.7 283.0,112.9 287.4,109.1 291.9,105.1 296.3,101.0 300.7,96.7 305.1,92.4 309.6,87.9 314.0,83.2 318.4,78.5 322.9,73.6 327.3,68.6 331.7,63.5 336.1,58.2 340.6,52.8 345.0,47.3" stroke="#1553b7" stroke-width="2.8" fill="none"/>
+<polyline points="70.0,149.4 330.0,65.5" stroke="#ac3829" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<polyline points="95.0,195.8 355.0,111.9" stroke="#00694f" stroke-width="3" fill="none"/>
+<circle cx="200" cy="161.93548387096774" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<text x="132" y="69" font-size="16" fill="#ac3829" text-anchor="middle">secant</text>
+<text x="301" y="169" font-size="16" fill="#00694f" text-anchor="middle">tangent</text>
+<circle cx="70" cy="149.3548387096774" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/>
+<circle cx="330" cy="65.48387096774194" r="5" fill="#1553b7" stroke="#1553b7" stroke-width="2.5"/></svg>

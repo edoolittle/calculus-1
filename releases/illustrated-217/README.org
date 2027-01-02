@@ -1,0 +1,16 @@
+#+TITLE: MATH 110 illustrated glossary release
+
+This directory preserves the 66-page Winter 2027 Section 2.7 lecture and
+its date macros as distributed. The live LE027 directory evolves separately.
+From the calculus-1 root with TeX Live (Beamer, Metropolis, standalone,
+TikZ and the Times fonts) and Python 3 with PyMuPDF 1.26.6, run
+
+#+begin_src sh
+python3 releases/illustrated-217/build.py build/illustrated-217
+#+end_src
+
+The build writes the lecture and 56 SVGs into the output directory.
+The first 50 come from figures/glossary/draw.py and six from the TikZ
+document there. Review changes before copying SVGs into docs/glossary.
+Keep the section directories in docs for the demonstration titles.
+The private course repository packages the release using these outputs.

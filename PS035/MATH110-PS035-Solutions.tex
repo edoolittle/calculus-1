@@ -138,15 +138,15 @@
       denominator is non-zero, so the domain is all of $\mathbb{R}$
       except for solutions to $9-x^2=0$ which are $x=-3$ and $x=3$.
     \item[B] Intercepts: when $x=0$, $y=0/9=0$.  When $y=0$,
-      $x^2-3x=0$.  Factoring, $x(x-3)=0$ with roots $x=0$ and $x=3$.
-      However, $x=3$ is not in the domain of the function, so the only
+      $x^2+3x=0$. Factoring, $x(x+3)=0$ with roots $x=0$ and $x=-3$.
+      However, $x=-3$ is not in the domain of the function, so the only
       $x$-intercept is at $x=0$.
     \item[C] Symmetry: there is no obvious relationship between $y(x)$
       and $y(-x)$ so there is no obvious symmetry.
     \item[D] Asymptotes:
       $\lim_{x\to\pm\infty} (x^2+3x)/(9-x^2) = \lim_{x\to\pm\infty}
       (1+3/x)/(9/x^2-1) = -1$, so the only horizontal asymptote is
-      at $y=1$.  For vertical asymptotes, we take one-sided limits
+      at $y=-1$.  For vertical asymptotes, we take one-sided limits
       as $x$ approaches the locations at which the denominator is
       zero:
       \begin{align*}
@@ -172,7 +172,7 @@
         y'=\frac{(3-x)-x(-1)}{(3-x)^2} = \frac{3}{(3-x)^2}
       \end{displaymath}
       The first derivative $y'$ is always positive on the domain of
-      the function, so the function is increasing on its domain.
+      the function, so the function is increasing on each of $(-\infty,-3)$, $(-3,3)$ and $(3,\infty)$.
     \item[F] Local max/min: since $y'$ never changes sign, there are
       no local min/max.
     \item[G] Concavity and inflection points: by the chain rule the
@@ -196,8 +196,8 @@
           extra x ticks=3,
           extra y ticks=-1,
           grid=both]
-          \addplot[red,domain=-10:3,<->] { (x^2+3*x)/(9-x^2) };
-          \addplot[red,domain=3:10,<->] { (x^2+3*x)/(9-x^2) };
+          \addplot[red,domain=-10:2.99,<->,unbounded coords=jump] { x/(3-x) };
+          \addplot[red,domain=3.01:10,<->,unbounded coords=jump] { x/(3-x) };
           \node[draw=red,fill=white,circle,inner sep=0.75pt]
           at (axis cs:-3,-0.5) {};
         \end{axis}
@@ -210,7 +210,7 @@
     \item[A] Domain: the denominator is always positive, so the domain
       is all of $\mathbb{R}$.
     \item[B] Intercepts: when $x=0$, $y=(0-2)^2/(0^2+4)=4/4=1$, so
-      $(0,1)$ is the $y$-intercept.  When $y=0$, $(x-2)^2/(x^+4)=0$
+      $(0,1)$ is the $y$-intercept.  When $y=0$, $(x-2)^2/(x^2+4)=0$
       which implies $(x-2)^2=0$ so $x=2$.  The point $(2,0)$ is the
       only $x$-intercept.
     \item[C] Symmetry: there is no obvious relationship between $y(x)$
@@ -328,7 +328,7 @@
         = \frac{\pm\sqrt{x^2+2x+1}}{\sqrt{x^2+2x}} - 1
       \end{displaymath}
       For $0<x$, we use the $+$ sign in front of the square root, and
-      then the fraction is always slightly larger than $0$ so $y'>0$,
+      then the fraction is always greater than $1$ so $y'>0$,
       so $y$ is increasing.  For $x<-2$ we use the $-$ sign in front
       of the square root which makes $y'<0$, so $y$ is decreasing.
     \item[F] Local max/min: the first derivative does not change signs
@@ -499,7 +499,7 @@
     \item[G] Concavity and inflection points: the second derivative is
       $y''=-\sin x$, which one can easily graph to obtain $y''<0$ on
       the interval $-2\pi<x<-\pi$, $y''>0$ on the interval $-\pi<x<0$,
-      $y''<0$ on the interval $0<x<\pi$, and $y''<0$ on the interval
+      $y''<0$ on the interval $0<x<\pi$, and $y''>0$ on the interval
       $\pi<x<2\pi$.  Since the concavity changes at each of
       $x=-\pi,0,\pi$, those are all inflection points.
     \item[H] Graph:
@@ -602,11 +602,11 @@
             &= \frac{2\sin x(\cos x -1)}{(2+\cos x)^3}
       \end{align*}
       The second derivative is $0$ whenever $\sin x=0$ or $\cos x =1$.
-      The solutions to those equations are actually the same, namely
+      The solutions of the second equation are included in the first, whose solutions are
       $x=k\pi$ where $k$ is an integer, so those are our potential
       points of inflection.  Note that $\cos x - 1\le 0$ and
-      $2+\cos x>0$ so the sign of the second derivative depends on
-      $\sin x$ only; the latter goes from negative to positive at
+      $2+\cos x>0$ so away from the zeros the sign of the second derivative is opposite to that of
+      $\sin x$; the latter goes from negative to positive at
       $x=0$, from positive to negative at $x=\pi$, and so on, so all
       the potential inflection points are actual inflection points.
     \item[H] Graph: see Figure~\ref{fig:sinxover2+cosx}.
@@ -796,10 +796,10 @@
       asymptote, but there may be a slant asymptote.  By polynomial
       division,
       \begin{displaymath}
-        x^3-2x^2+4x-8 = (x^2+4x+4)(x-6) + 24x+16
+        x^3-6x^2+12x-8 = (x^2+4x+4)(x-10) + 48x+32
       \end{displaymath}
       By a calculation similar to that of the previous problem, the
-      slant asymptote is $y=x-6$.  There is a potential vertical
+      slant asymptote is $y=x-10$.  There is a potential vertical
       asymptote at $x=-2$ which we can easily verify by taking limits:
       \begin{align*}
         \lim_{x\to -2^-} \frac{(x-2)^3}{(x+2)^2} &= \frac{-64}{+0} = -\infty
@@ -826,8 +826,7 @@
       \begin{displaymath}
         y''=\frac{96(x-2)}{(x+2)^4}
       \end{displaymath}
-      which is negative (concave down) for $x<2$ and positive (concave
-      up) for $2<x$.
+      which is negative on $(-\infty,-2)$ and $(-2,2)$ and positive on $(2,\infty)$. The inflection point is $(2,0)$; $x=-2$ is excluded.
     \item[H] Graph: see Figure~\ref{fig:x-2all3overx+2all2}.
     \end{itemize}
   \end{enumerate}
@@ -840,7 +839,7 @@
         extra x ticks=-2,
           %extra y ticks=-1,
         grid=both]
-        \addplot[lightgray,domain=-20:10,<->] { (x-6) };
+        \addplot[lightgray,domain=-20:10,<->] { (x-10) };
         \addplot[red,domain=-20:-2,<->] { ((x-2)^3)/(x+2)^2 };
         \addplot[red,domain=-2:10,<->] { ((x-2)^3)/(x+2)^2 };
         \node[draw=red,fill=red,circle,inner sep=0.5pt]
@@ -856,8 +855,7 @@
   \end{figure}
 \item %7
   This problem is similar to the other graphing problems we have done,
-  except that it involves the parameters $m_0$ and $c$ instead of just
-  numbers.
+  except that it involves the parameters $m_0>0$ and $c>0$ instead of just numbers. Here $m=E/c^2$ is scaled energy, not a change of invariant rest mass.
   \begin{itemize}
   \item[A] Domain: the radicand $1-v^2/c^2$ must be greater than $0$
     for the function to be defined; $1-v^2/c^2>0$ implies $v^2<c^2$,

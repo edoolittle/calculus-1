@@ -13,6 +13,7 @@
 
 \usepackage{mathptmx}
 \usepackage{multirow}
+\usepackage{tikz}
 
 \mode<article>{}
 \mode<presentation>{\usetheme{\commonTheme}\usecolortheme{\commonColorTheme}}
@@ -23,6 +24,67 @@
 \institute{\commonInstitute}
 \date{\commonDateZeroOneFour}
 
+
+% Keep the axes fixed across successive overlays.
+\newcommand{\linePlot}[1]{%
+  \begin{tikzpicture}[x=.48cm,y=.48cm,font=\tiny]
+    \draw[->] (-1,0)--(5.3,0) node[right]{$x$};
+    \draw[->] (0,-1)--(0,5.3) node[above]{$y$};
+    \foreach \t in {1,...,5}{
+      \draw (\t,.08)--(\t,-.08) node[below]{$\t$};
+      \draw (.08,\t)--(-.08,\t) node[left]{$\t$};
+    }
+    \ifnum#1=2
+      \foreach \m in {1.5,2.5,-.5,-1.5}
+        \draw[blue!70!black] (0,{2-\m})--(2,{2+\m});
+    \fi
+    \draw[red!75!black,thick] (-1,1)--(5,4);
+    \ifnum#1=4
+      \draw[dashed] (1,2)--(3,2) node[midway,below]{run $2$}
+        --(3,3) node[midway,right]{rise $1$};
+    \fi
+    \fill (1,2) circle (1.6pt);
+    \ifnum#1>2 \fill (3,3) circle (1.6pt);\fi
+  \end{tikzpicture}}
+
+% Unit length, base point flag, tangent flag, optional second abscissa q.
+% The secant through (1,1) and (q,q^2) has slope 1+q.
+\newcommand{\parabolaPlot}[4]{%
+  \begin{tikzpicture}[x=#1,y=#1,font=\tiny]
+    \draw[->] (-1.25,0)--(2.22,0) node[right]{$x$};
+    \draw[->] (0,-.48)--(0,4.3) node[above]{$y$};
+    \foreach \t in {-1,1,2}
+      \draw (\t,.05)--(\t,-.05) node[below]{$\t$};
+    \foreach \t in {1,...,4}
+      \draw (.05,\t)--(-.05,\t) node[left]{$\t$};
+    \draw[thick] plot[domain=-1:2,samples=81] (\x,{\x*\x});
+    \ifnum#3=1
+      \draw[red!75!black,thick] (.4,-.2)--(1.6,2.2);
+    \fi
+    \if\relax\detokenize{#4}\relax\else
+      \draw[blue,densely dashed,thick]
+        ({#4-.25},{1+(1+#4)*(#4-1.25)})--(1.75,{1+.75*(1+#4)});
+      \fill[blue] (#4,{#4*#4}) ++(-1.5pt,-1.5pt) rectangle ++(3pt,3pt);
+    \fi
+    \ifnum#2=1 \fill[red!75!black] (1,1) circle (1.6pt);\fi
+  \end{tikzpicture}}
+
+% Normalize both coordinates by the same half-width (radians).
+\newcommand{\sineZoom}[3]{%
+  \begin{tikzpicture}[x=1.32cm,y=1.32cm,font=\scriptsize]
+    \draw[gray] (-1,-1) rectangle (1,1);
+    \draw[->] (-1,0)--(1.12,0) node[right]{$\theta$};
+    \draw[->] (0,-1)--(0,1.12) node[above]{$y$};
+    \foreach \r in {#3} {
+      \ifdim\r pt>0pt \draw[gray,dashed] (-\r,-\r) rectangle (\r,\r);\fi
+    }
+    \draw[blue!75!black,thick] plot[domain=-1:1,samples=61]
+      (\x,{sin(deg(#1*\x))/#1});
+    \fill (0,0) circle (1.3pt);
+    \node[below left] at (-1,0) {$-#2$};
+    \node[above right] at (1,0) {$#2$};
+    \node[above] at (0,1.38) {$y=\sin\theta$};
+  \end{tikzpicture}}
 
 \begin{document}
 
@@ -60,24 +122,18 @@
   %  calculus.
   %\item Here is a line drawn in the plane.  We want to be able to
   %  describe it.
-  \item One way we can try to describe a line is by finding a point
-    through which it passes.
-  \item However, many different lines go through any given point, so
-    the point is not a complete description of the line.
-  \item We could describe a line completely by giving two points on
-    the line:
-    $\displaystyle \frac{y-y_0}{x-x_0} = \frac{y_1-y_0}{x_1-x_0}$
-  \item But it is often better to describe a line in terms of a point
-    on it and the slope of the line: $y-y_0 = m(x-x_0)$ where the
-    slope $m = \frac{\mbox{rise}}{\mbox{run}}$.
+  \item One point is not enough to specify a line.
+  \item Two distinct points $(x_0,y_0)$ and $(x_1,y_1)$ determine a line.
+  \item For $x_1\ne x_0$, its slope is
+    $\displaystyle m=\frac{y_1-y_0}{x_1-x_0}$.
+  \item Point-slope form: $y-y_0=m(x-x_0)$.
+    A vertical line instead has equation $x=x_0$.
   \end{itemize}
   \column{0.35\textwidth}
-  %\only<1>{\includegraphics[height=3cm]{line1.eps}}%
-  %\only<2>{\includegraphics[height=3cm]{line2.eps}}%
-  \only<1>{\includegraphics[height=3cm]{line3.eps}}%
-  \only<2>{\includegraphics[height=3cm]{line3a.eps}}%
-  \only<3>{\includegraphics[height=3cm]{line4.eps}}%
-  \only<4>{\includegraphics[height=3cm]{line5.eps}}%
+  \only<1>{\linePlot{1}}%
+  \only<2>{\linePlot{2}}%
+  \only<3>{\linePlot{3}}%
+  \only<4>{\linePlot{4}}%
   \end{columns}
 \end{frame}
 
@@ -93,14 +149,14 @@
       point.
     \item That point we will call the ``base point'' for the time
       being.
-    \item The best linear approximation is called the \emph{tangent}
-      to the curve at the base point.
+    \item When a finite best linear approximation exists, its graph is
+      the \emph{tangent line} to the curve at the base point.
     \end{itemize}
     \column{0.35\textwidth}
-    \only<1>{\includegraphics{para1.eps}}%
-    \only<2>{\includegraphics{para2.eps}}%
-    \only<3>{\includegraphics{para3.eps}}%
-    \only<4>{\includegraphics{para4.eps}}%
+    \only<1>{\parabolaPlot{.78cm}{0}{0}{}}%
+    \only<2>{\parabolaPlot{.78cm}{1}{1}{}}%
+    \only<3>{\parabolaPlot{.78cm}{1}{0}{}}%
+    \only<4>{\parabolaPlot{.78cm}{1}{1}{}}%
   \end{columns}
 \end{frame}
 
@@ -122,10 +178,10 @@
       that $\sin(\theta)\approx\theta$ for small $\theta$ (when the
       angle $\theta$ is measured in radians).}%
     \column{0.4\textwidth}
-    \only<1>{\includegraphics[height=3cm]{zoom1.eps}}%
-    \only<2>{\includegraphics[height=3cm]{zoom2.eps}}%
-    \only<3>{\includegraphics[height=3cm]{zoom3.eps}}%
-    \only<4>{\includegraphics[height=3cm]{zoom4.eps}}%
+    \only<1>{\sineZoom{1}{1}{.5,.25,.125}}%
+    \only<2>{\sineZoom{.5}{\frac12}{.5,.25}}%
+    \only<3>{\sineZoom{.25}{\frac14}{.5}}%
+    \only<4>{\sineZoom{.125}{\frac18}{0}}%
   \end{columns}
 \end{frame}
 
@@ -134,15 +190,15 @@
 
   \begin{itemize}
   \item Linear approximation is possible for a wide range of curves.
-  \item Curves which can be linearly approximated are called
-    \textbf{differentiable} for a reason we will explore shortly.
-  \item Most of the curves we encounter in modern science are
-    differentiable.
-  \item There are many interesting functions which are not
-    differentiable, however, such as fractals.
-  \item Calculus doesn't apply to non-differentiable functions.  You
-    likely won't study non-differentiable functions in detail unless
-    you go to graduate school.
+  \item A function with a finite linear approximation at a point is
+    \textbf{differentiable} there.
+  \item Not every function is differentiable at every point.
+    For example, $f(x)=|x|$ has a corner at $x=0$.
+  \item From the left its secant slopes are $-1$; from the right,
+    they are $1$. There is no single finite tangent slope there.
+  \item Zooming in is a useful visual test, not a proof.
+    Calculus also helps us understand functions at points where
+    differentiation fails.
   \end{itemize}
 \end{frame}
 
@@ -154,20 +210,21 @@
       \only<1->{\item Over the centuries, many techniques have been
         tried to find the tangent line to a curve at a point.}%
       \only<2->{\item The best general purpose solution to the problem
-        is, paradoxically, to look at curves which are not tangents:
-        secants.}%
+        is to look at lines through two distinct points of the curve:
+        secant lines.}%
       \only<3->{\item As the second point on the secant approaches the
         base point ...}%
-      \only<7>{\item the secant approaches the tangent.}%
+      \only<7>{\item if the slopes approach a finite common value, the
+        secant lines approach the tangent line.}%
     \end{itemize}
   \column{0.4\textwidth}
-    \only<1>{\includegraphics[height=5cm]{sec0.eps}}%
-    \only<2>{\includegraphics[height=5cm]{sec1.eps}}%
-    \only<3>{\includegraphics[height=5cm]{sec2.eps}}%
-    \only<4>{\includegraphics[height=5cm]{sec3.eps}}%
-    \only<5>{\includegraphics[height=5cm]{sec4.eps}}%
-    \only<6>{\includegraphics[height=5cm]{sec5.eps}}%
-    \only<7>{\includegraphics[height=5cm]{sec6.eps}}%
+    \only<1>{\parabolaPlot{.94cm}{1}{1}{}}%
+    \only<2>{\parabolaPlot{.94cm}{1}{0}{-.5}}%
+    \only<3>{\parabolaPlot{.94cm}{1}{1}{-.5}}%
+    \only<4>{\parabolaPlot{.94cm}{1}{1}{-.25}}%
+    \only<5>{\parabolaPlot{.94cm}{1}{1}{.25}}%
+    \only<6>{\parabolaPlot{.94cm}{1}{1}{.5}}%
+    \only<7>{\parabolaPlot{.94cm}{1}{1}{.75}}%
   \end{columns}
 \end{frame}
 
@@ -192,25 +249,40 @@
       \only<9>{\item Slope $m = 1.9$, and so on.}%
     \end{itemize}
   \column{0.4\textwidth}
-    \only<1>{\includegraphics[height=5cm]{sec0.eps}}%
-    \only<2>{\includegraphics[height=5cm]{sec0.eps}}%
-    \only<3>{\includegraphics[height=5cm]{sec1.eps}}%
-    \only<4>{\includegraphics[height=5cm]{sec2.eps}}%
-    \only<5>{\includegraphics[height=5cm]{sec3.eps}}%
-    \only<6>{\includegraphics[height=5cm]{sec4.eps}}%
-    \only<7>{\includegraphics[height=5cm]{sec5.eps}}%
-    \only<8>{\includegraphics[height=5cm]{sec6.eps}}%
-    \only<9>{\includegraphics[height=5cm]{sec7.eps}}%
+    \only<1>{\parabolaPlot{.94cm}{1}{1}{}}%
+    \only<2>{\parabolaPlot{.94cm}{1}{1}{}}%
+    \only<3>{\parabolaPlot{.94cm}{1}{0}{-.5}}%
+    \only<4>{\parabolaPlot{.94cm}{1}{1}{-.5}}%
+    \only<5>{\parabolaPlot{.94cm}{1}{1}{-.25}}%
+    \only<6>{\parabolaPlot{.94cm}{1}{1}{.25}}%
+    \only<7>{\parabolaPlot{.94cm}{1}{1}{.5}}%
+    \only<8>{\parabolaPlot{.94cm}{1}{1}{.75}}%
+    \only<9>{\parabolaPlot{.94cm}{1}{1}{.9}}%
   \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Secant Slope Formula}
+  Let $P=(a,f(a))$ and $Q=(a+h,f(a+h))$, where $h\ne0$.
+  \[
+    m_{PQ}=\frac{f(a+h)-f(a)}{h}.
+  \]
+  For $f(x)=x^2$ and $a=1$,
+  \[
+    m_{PQ}=\frac{(1+h)^2-1}{h}=2+h,\qquad h\ne0.
+  \]
+  The same slope, written with $x=1+h$, is $x+1$.
+  As $h$ approaches zero from either side, the slope approaches $2$.
+  We do not substitute zero into the original quotient.
 \end{frame}
 
 \begin{frame}
   \frametitle{The Slope of the Tangent as a Limit}
   \begin{itemize}
-  \item We can make a table giving the slope of the secant line
-    as a function of the $x$-value of the second point on the secant:
-    \begin{quote}
-      \begin{tabular}{|l|l||l|l|}
+  \item For $y=x^2$ with base point $(1,1)$, the secant slope
+    is $m=x+1$ for $x\ne1$:
+    \begin{center}
+      \small\begin{tabular}{|l|l||l|l|}
         \hline
         $x$     & $m$     & $x$     & $m$     \\
 	\hline
@@ -221,12 +293,11 @@
 	$0.999$ & $1.999$ & $1.001$ & $2.001$ \\
 	\hline
       \end{tabular}
-    \end{quote}
-    Note: I have considered secants both above and below the tangent in 
-    the table.
+    \end{center}
+    The second point approaches the base point from both sides.
     \pause
-  \item The above gives us strong reason to suspect that the slope of
-    the tangent line is $2$.%
+  \item Both columns approach $2$, consistent with the formula.
+    The tangent line is $y-1=2(x-1)$.%
     \pause
   \item How can we be sure?  We must learn more about limits.  That
     will be in section 1.5.
@@ -236,11 +307,17 @@
 \begin{frame}
   \frametitle{Estimating Tangents from Tabular Data}
   \begin{itemize}
-  \item Sometimes functions are not given to us by formulas, but by a
-    series of data points.
-  \item See Example 2 of section 1.4 in the textbook.
-  \item We will not be covering Example 2 in detail in this course.
-    If you're interested, take a course in numerical analysis.
+  \item Sometimes only measurements are available, not a formula.
+  \item For example, consider the following illustrative position data:
+    \begin{center}
+    \begin{tabular}{r|rrrrr}
+      $t$ (s) & 1.0 & 1.9 & 2.0 & 2.1 & 3.0 \\
+      $s$ (m) & 1.0 & 3.61 & 4.0 & 4.41 & 9.0
+    \end{tabular}
+    \end{center}
+  \item At $t=2$, nearby average velocities are $3.9$ and $4.1$ m/s,
+    suggesting about $4$ m/s.
+  \item Data alone provide an estimate, not a proof of a limit.
   \end{itemize}
 \end{frame}
 
@@ -249,31 +326,45 @@
 \begin{frame}
   \frametitle{The Velocity Problem}
   \begin{columns}
-  \column{0.7\textwidth}
+  \column{0.56\textwidth}
   \begin{itemize}
-    \only<1->{\item When the $x$ axis represents time, and the $y$
-      axis represents position on a line, there is a simple
-      interpretation of the geometric analysis of the previous
-      section.}%
-    \only<2->{\item In that case, the rise of a secant segment
-      corresponds to the distance travelled.}%
-    \only<3->{\item The run of a secant segment corresponds to the
-      time taken.}%
-    \only<4->{\item Therefore the slope of a secant segment
-      corresponds to the distance divided by the time, or the
-      \textbf{average velocity}.}%
-    \only<5->{\item The slope of the tangent line is the
-      \textbf{instantaneous velocity}.}%
+    \item Time $t$ is horizontal; signed position $s$ is vertical.
+    \uncover<2->{\item Rise: signed change in position $\Delta s$.}
+    \uncover<3->{\item Run: elapsed time $\Delta t$.}
+    \uncover<4->{\item Average velocity: $\Delta s/\Delta t$, the secant slope.}
+    \uncover<5->{\item Instantaneous velocity: the tangent slope.}
   \end{itemize}
-  \column{0.3\textwidth}
-  \begin{overlayarea}{0.29\textwidth}{3.5cm}
-  \only<1>{\includegraphics[height=3cm]{vel1.eps}}%
-  \only<2>{\includegraphics[height=3cm]{vel2.eps}}%
-  \only<3>{\includegraphics[height=3cm]{vel3.eps}}%
-  \only<4>{\includegraphics[height=3cm]{vel3.eps}}%
-  \only<5>{\includegraphics[height=3cm]{vel4.eps}}%
-  \end{overlayarea}
+  \column{0.42\textwidth}
+  \centering
+  \begin{tikzpicture}[x=.67cm,y=.86cm,font=\scriptsize]
+    \path[use as bounding box] (-.35,-.35) rectangle (5.4,4.4);
+    \draw[->] (0,0)--(5.25,0) node[right]{$t$};
+    \draw[->] (0,0)--(0,4.2) node[above]{$s$};
+    \draw[thick,domain=0:5,samples=60] plot (\x,{1+\x*\x/9});
+    \node[above left] at (4.9,3.67) {$s(t)$};
+    \coordinate (P) at (1,{10/9});
+    \coordinate (Q) at (4,{25/9});
+    \draw[blue,thick,dashed] (.35,{10/9+5/9*(.35-1)})--(4.7,{10/9+5/9*(4.7-1)});
+    \fill (P) circle (1.6pt) node[below right] {$P$};
+    \fill (Q) circle (1.6pt) node[above right] {$Q$};
+    \only<2->{\draw[blue,thick] (P)--(1,{25/9}) node[midway,left]{$\Delta s$};}
+    \only<3->{\draw[blue,thick] (1,{25/9})--(Q) node[midway,above]{$\Delta t$};}
+    \only<5->{\draw[red!70!black,very thick] (.2,{10/9+2/9*(.2-1)})--(4.8,{10/9+2/9*(4.8-1)}) node[below left,yshift=-3pt]{tangent};}
+  \end{tikzpicture}
   \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Velocity is Not Speed}
+  If an object moves 3 m forward and then 3 m back in 2 s:
+  \[
+    \text{average velocity}=\frac{0}{2}=0\text{ m/s},
+    \qquad
+    \text{average speed}=\frac{6}{2}=3\text{ m/s}.
+  \]
+  Velocity has a sign determined by the chosen positive direction.
+  Speed is nonnegative. Instantaneous speed is the magnitude of
+  instantaneous velocity.
 \end{frame}
 
 \subsection{Examples and Exercises}
@@ -281,15 +372,14 @@
 \begin{frame}
   \frametitle{Examples}
   \begin{enumerate}
-  \item Suppose a ball is dropped from the upper observation deck of the 
-    CN Tower, 450 m above the ground.  
+  \item Suppose a ball is dropped from rest from a height of 450 m.
+    Choose downward as the positive direction.  
     \begin{enumerate}
     \item Find the average velocity of the
       ball for an interval beginning at $t=3$ seconds and lasting 
       (i) 0.5 seconds, (ii) 0.1 second, (iii) 0.05 seconds, (iv) 0.01
-      second.  (Use Galileo's law: the distance travelled by a falling
-      ball in $t$ seconds is $s(t) = 4.9t^2$ metres, neglecting air
-      resistance.)
+      second. (Use the model $s(t)=4.9t^2$ metres below the
+      release point, neglecting air resistance.)
     \item Estimate the instantaneous velocity when $t=3$.
     \end{enumerate}
   \item Estimate $\sqrt{99}$.
@@ -301,15 +391,13 @@
   \begin{itemize}
   \item[(a)(i)] The interval begins at $t=3$ and ends $0.5$ seconds
     later at $t=3.5$.  The position of the ball at $t=3$ is
-    $s(3)=4.9(3)^2 = 44.1$ metres below the observation deck.  The
-    position of the ball at $t=3.5$ is $s(3.5)=4.9(3.5)^2=60.0$ metres
-    below the observation deck, approximately.
+    $s(3)=4.9(3)^2 = 44.1$ metres below the release point.  The
+    position of the ball at $t=3.5$ is $s(3.5)=4.9(3.5)^2=60.025$
+    metres below the release point.
 
-    The distance travelled (the rise on the position vs. time graph)
-    is $s(3.5)-s(3)=60.0-44.1=15.9$ metres.  The time taken (the run
-    on the position vs. time graph) is $3.5-3=0.5$.  The average
-    velocity (the slope on the position vs. time graph) is rise/run
-    $= 15.9/0.5=31.8$ meters per second.
+    The displacement is $60.025-44.1=15.925$ metres and the
+    elapsed time is $0.5$ s. The average velocity is
+    $15.925/0.5=31.85$ m/s downward in this model.
   \end{itemize}
 \end{frame}
 
@@ -319,34 +407,33 @@
   \begin{itemize}
   \item[(a)(ii)] The average velocity on the interval $t\in [3,3.1]$ is
     \begin{displaymath}
-      \frac{s(3.1)-s(3)}{3.1-3}=\frac{47.1-44.1}{0.1} = 30\mbox{m/s}
+      \frac{s(3.1)-s(3)}{3.1-3}=\frac{47.089-44.1}{0.1}=29.89\text{ m/s}
     \end{displaymath}
   \item[(a)(iii)] The average velocity on the interval $t\in [3,3.05]$ is
     \begin{displaymath}
-      \frac{s(3.05)-s(3)}{3.05-3}=\frac{45.58-44.1}{0.05} = 29.64\mbox{m/s}
+      \frac{s(3.05)-s(3)}{3.05-3}=29.645\text{ m/s}
     \end{displaymath}
   \item[(a)(iv)] The average velocity on the interval $t\in [3,3.01]$ is
     \begin{displaymath}
-      \frac{s(3.01)-s(3)}{3.01-3}=\frac{44.39-44.1}{0.01} = 29.45\mbox{m/s}
+      \frac{s(3.01)-s(3)}{3.01-3}=29.449\text{ m/s}
     \end{displaymath}
   \end{itemize}
-  (Note that I had to use more digits of accuracy as the time measurement
-  became smaller and more accurate.)
+  Keep full calculator precision until the final division:
+  rounding positions early can substantially distort small secant slopes.
 \end{frame}
 
 \begin{frame}
   \frametitle{Answers to Example 1(b)}
   \begin{itemize}
-  \item[(b)] From the above data, it seems that the slopes of the
-    secant lines (i.e., the average velocities) are declining below
-    29.45.  A reasonable guess would be 29.4.  However we don't have
-    enough data to be really sure.  We really need to look at time
-    intervals before $t=3$, such as the interval $t\in(2.9,3)$, to get
-    a good bound on the instantaneous velocity.
-  
-    However, we will soon learn an easier way of calculating the
-    instantaneous velocity, from which it will follow that the
-    instantaneous velocity is exactly 29.4 m/s.
+  \item[(b)] The right-hand average velocities approach $29.4$ m/s.
+    From the left, on $[2.9,3]$, the average velocity is $28.91$ m/s.
+  \item We can also simplify the quotient for $h\ne0$:
+    \[
+       \frac{s(3+h)-s(3)}{h}=29.4+4.9h.
+    \]
+    As $h$ approaches zero from either side, this tends to $29.4$.
+    The instantaneous velocity at $t=3$ is $29.4$ m/s downward
+    in this model.
   \end{itemize}
 \end{frame}
 
@@ -364,7 +451,7 @@
     a slope.  The base point is easy: we choose a nearby $x$ value for
     which we know the square root.  Let's choose $x_0=100$, $y_0=10$.
   \item For greater accuracy, we could choose a base point closer to
-    $x=99$ if we wanted.  Think about how hou would pick a base point
+    $x=99$ if we knew its square root exactly. Think about how you would pick a base point
     closer to $x=99$.
   \end{itemize}
 \end{frame}
@@ -379,10 +466,10 @@
   \item It isn't immediately clear how to find a point on the curve.
     However, if we're being clever, we might come up with the idea of
     picking $y$ values instead of picking $x$ values.  For example, if
-    we pick $y=10.1$, we get $x=y^2=10.1^2=102$.  That gives us the
+    we pick $y=10.1$, we get $x=y^2=10.1^2=102.01$.  That gives us the
     point $(102.01,10.1)$ on the curve.
   \item Picking $y=10.05$, $10.01$, and $10.005$ gives us the points
-    $(101.0025,10.05)$ $(100.2001,10.01)$, and $(100.100025)$
+    $(101.0025,10.05)$, $(100.2001,10.01)$, and $(100.100025,10.005)$
     respectively.
   \end{itemize}
 \end{frame}
@@ -420,7 +507,7 @@
   \begin{displaymath}
     \sqrt{99} \approx t(99) = 0.05(99-100)+10 = 9.95.
   \end{displaymath}
-  My calculator says that $\sqrt{99}=9.9499$ to four digits of accuracy,
+  My calculator gives $\sqrt{99}\approx9.9499$ (four decimal places),
   so we have an excellent approximation.
 
   \textbf{Note:} there is an easier way to do this.  Also, we don't
@@ -437,7 +524,7 @@
   \item[1.4] C-level: 1--2, 3--4, 5--6, 7--8; \\
     B-level: 9
   \end{itemize}
-  You should skip Example~2 of Section~1.4.
+  The tabular-data example in the textbook is optional further practice.
 \end{frame}
   
 

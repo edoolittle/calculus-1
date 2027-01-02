@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.8 · Related rates | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(310px,40vw,430px)}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:7px;margin-bottom:10px}button{padding:6px 10px}input[type=range]{margin:9px 0}
+.reading{margin:10px 0;padding:12px;font-variant-numeric:tabular-nums}
+#rate{margin-top:5px;font-weight:bold}summary{color:#12594b}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="rates.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 2.8</small>
+<h1>Related rates</h1>
+<p id="problem"></p>
+<div class="layout">
+<figure><div id="plot" role="img"></div><figcaption id="caption"></figcaption></figure>
+<section aria-label="Explore related rates">
+<label for="model">Choose a model</label>
+<select id="model"><option>Sliding ladder</option><option>Filling a conical cup</option></select>
+<label for="time">Elapsed time <output id="clock"></output></label>
+<input type="range" id="time" min="0" max="10000" value="0" aria-label="Elapsed time">
+<div class="buttons"><button class="primary" id="play">Play</button><button id="example"></button><button id="reset">Reset</button></div>
+<label><input id="show" type="checkbox"> Reveal the changing rate</label>
+<div class="reading" id="reading" aria-live="polite" aria-atomic="true">
+<div id="relation"></div><div id="values"></div><div class="blue" id="given"></div><div id="rate" class="red" hidden></div></div>
+<p id="ask"></p>
+<details id="why"><summary>Differentiate first, then substitute</summary>
+<div id="ladder">
+<p>The 10 ft length stays fixed. Both distances change, so differentiating x² + y² = 100 gives</p>
+<p>2x(dx/dt) + 2y(dy/dt) = 0.</p>
+<p>Thus dx/dt = −(y/x)(dy/dt). At x = 8 ft, y = 6 ft. The bottom moves away at (6/8) × 2 = <strong>3/2 ft/s</strong>.</p>
+</div>
+<div id="cup">
+<p>Similar triangles give r/h = 3/10. Substitute r = 3h/10 into V = πr²h/3 to get V = 3πh³/100. Differentiate to obtain</p>
+<p>dV/dt = (9πh²/100)(dh/dt) = πr²(dh/dt).</p>
+<p>At h = 5 cm, r = 1.5 cm. The depth increases at <strong>8/(9π) cm/s</strong>. Doubling the depth quadruples the surface area, so the same inflow raises the level one quarter as fast.</p>
+</div></details>
+</section></div></main></body></html>

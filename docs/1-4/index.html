@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.4 · From secant to tangent | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="graph.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 1.4</small>
+<h1>From secant to tangent</h1>
+<p>Keep P = (1, 1) fixed. As Q approaches P along the parabola, what happens to the slope of PQ?</p>
+<div class="layout">
+<figure><div id="plot" style="position:relative;overflow:hidden" role="img" aria-label="Parabola with fixed point P and moving point Q. Coordinates and slope are given beside the graph."></div>
+<figcaption><b>━ &nbsp;y = x²</b><b class="blue">┄ &nbsp;Secant PQ</b><b class="red" id="legend" hidden>━ &nbsp;Tangent at P</b></figcaption></figure>
+<section aria-label="Explore the secant slope">
+<label for="q">Horizontal coordinate of Q &nbsp; <output id="value">−0.5</output></label>
+<input type="range" min="-100" max="200" value="-50" id="q" aria-label="Horizontal coordinate of Q in hundredths">
+<div class="buttons"><button id="next" class="primary">Next lecture point</button><button id="reset">Reset</button></div>
+<div class="reading" aria-live="polite" aria-atomic="true">
+<div id="coords"></div><div id="slope" class="blue"></div><div id="eq"></div></div>
+<div class="buttons"><button id="left">From the left</button><button id="right">From the right</button><button id="same">Q = P</button></div>
+<p>Try each side repeatedly. Then set Q = P. Why does the secant disappear?</p>
+<label><input type="checkbox" id="show"> Show tangent at P</label>
+<details><summary>Explain the limiting slope</summary>
+<p>Write Q = (q, q²). When q ≠ 1, the slope is (q² − 1)/(q − 1). Factoring the numerator gives (q − 1)(q + 1), so the slope is q + 1.</p>
+<p>Both sides approach 2. At q = 1 the quotient is undefined, but the limiting slope gives the tangent y − 1 = 2(x − 1).</p></details>
+</section></div><noscript>Enable JavaScript to move Q. For q ≠ 1 the secant slope is q + 1, which approaches 2.</noscript>
+</main></body></html>

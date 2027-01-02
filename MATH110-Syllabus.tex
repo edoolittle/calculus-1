@@ -1,78 +1,105 @@
-\documentclass{article}
-\usepackage{fullpage}
-\usepackage{longtable}
-\usepackage[aux]{rerunfilecheck}
-
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.68in]{geometry}
+\usepackage[scaled=.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\setlength{\tabcolsep}{4pt}
+\usepackage{array}
 \input{common.tex}
-
-\title{Syllabus for \commonCourse\ \commonTerm}
-\date{\commonDate}
-\author{\commonAuthor}
-
-\newcommand{\dateOf}[1]{\csname commonDate#1\endcsname}
-\newcommand{\titleOf}[1]{\csname commonTitle#1\endcsname}
-\newcommand{\subtitleOf}[1]{\csname commonSubtitle#1\endcsname}
-
+\setlength{\parindent}{0pt}
+\newcommand{\heading}[1]{{\Large\bfseries MATH 110 Calculus I \hfill DRAFT\par}
+\medskip{\large Syllabus \quad \commonTermName\hfill #1\par}
+\smallskip \commonAuthor\quad Sections \commonSections\quad All times are Saskatchewan time.\par\medskip}
+\newcommand{\starttable}{\par\medskip\normalsize\renewcommand{\arraystretch}{1.13}\begin{tabular}{@{}p{.30\linewidth}p{.145\linewidth}p{.492\linewidth}@{}}
+\hline\textbf{Date}&\textbf{Event}&\textbf{Topic or milestone}\\\hline}
+\newcommand{\topic}[2]{\csname commonDate#1\endcsname & #2 & \csname commonSubtitle#1\endcsname\\}
+\newcommand{\lab}[2]{\csname commonDate#1\endcsname & Lab & \textbf{#2}\\}
 \begin{document}
-\maketitle
-%\thispagestyle{empty}
+\heading{January and February}
+Lectures meet Tuesdays and Thursdays, \commonLectureTime\ Monday labs run \commonLabTime\ Weekly quizzes open at \commonAssessmentOpen\ on the listed Monday. Except for Quiz 1, they close at midnight that day. Quizzes 2--9 allow one attempt each.
+\starttable
+\commonDateLabNegativeOne & Online & Proposed opening of prerequisite review and diagnostic. Work independently.\\
+\topic{ZeroOneFour}{1.4}
+\lab{LabZero}{Prerequisite review and STACK onboarding}
+\topic{ZeroOneFive}{1.5}
+\topic{ZeroOneSix}{1.6}
+\lab{LabOne}{Quiz 1: unlimited 30-minute attempts until \commonParticipationDueA, 11:59 p.m. Highest score counts.}
+\topic{ZeroOneEight}{1.8}
+\topic{ZeroTwoOne}{2.1}
+\lab{LabTwo}{Quiz 2}
+\topic{ZeroTwoTwo}{2.2}
+\topic{ZeroTwoThree}{2.3}
+\lab{MTOne}{Midterm 1 (Proctortrack). Check in at 3:30 p.m. Write 3:40--4:15 p.m. Confirm submission by 4:20 p.m.}
+\topic{ZeroTwoFour}{2.4}
+\topic{ZeroTwoFive}{2.5}
+\lab{LabFour}{Quiz 3}
+\topic{ZeroTwoSix}{2.6}
+\topic{ZeroTwoSeven}{2.7}
+\commonWinterBreak & Break & No lectures, labs or participation deadlines.\\
+\lab{LabFive}{Quiz 4}
+\topic{ZeroTwoEight}{2.8}
+\topic{ZeroThreeOne}{3.1}
+\hline\end{tabular}
+\par\bigskip\normalsize\textbf{Online review.} Sections 0.1, 0.A--0.D and 1.1 cover algebra, inequalities, coordinate geometry, quadratic graphs, trigonometry and functions. Read the matching textbook section and attempt the problem set before lab. See page 3 for participation deadlines.
+\newpage
+\heading{March and April}
+No class on Good Friday, March 26. Section 1.7 follows Chapter 3. We will use our experience with derivatives and graphs to revisit the precise definition of a limit.
+\starttable
+\lab{LabSix}{Quiz 5}
+\topic{ZeroThreeTwo}{3.2}
+\topic{ZeroThreeThree}{3.3}
+\lab{MTTwo}{Midterm 2 (Proctortrack). Check in at 3:30 p.m. Write 3:40--4:15 p.m. Confirm submission by 4:20 p.m.}
+\topic{ZeroThreeFour}{3.4}
+\topic{ZeroThreeFive}{3.5}
+\lab{LabEight}{Quiz 6}
+\topic{ZeroThreeSeven}{3.7}
+\topic{ZeroOneSeven}{1.7}
+\lab{LabNine}{Quiz 7}
+\topic{ZeroFourOne}{4.1}
+\topic{ZeroFourTwo}{4.2}
+\lab{LabTen}{Quiz 8}
+\topic{ZeroFourThree}{4.3}
+\topic{ZeroFourFour}{4.4}
+\lab{LabEleven}{Quiz 9}
+\topic{ZeroFourFive}{4.5}
+\topic{ZeroFiveOne}{5.1}
+\topic{LabTwelve}{Review lab}
+\commonDateFinalClass & Review & Optional review (outside term classes), \commonLectureTime\\
+\commonDateFinal & \textbf{Final exam} & \textbf{\commonFinalTime}. Online, comprehensive (Proctortrack).\\
+\hline\end{tabular}
+\par\medskip\normalsize \textbf{Academic integrity.} Use AI for independent study only. Between practice attempts, ask about different examples only. Never submit assessment items to AI. No AI or external solvers during quizzes or exams. Weekly quizzes allow course resources. Both midterms and the final allow one personal handwritten letter-sized sheet (both sides), an approved scientific calculator and any supplied formula sheet. See outline page 5 for details and Undergraduate Calendar links.
+\newpage
+\heading{Participation deadlines}
+\textbf{Submit by 11:59 p.m. on the dates below.} Mastery quizzes close on the first Sunday at least 14 days after the lecture, with two exceptions. Work due during the February break moves to the following Sunday. All remaining mastery quizzes close on Wednesday, April 14, before the final.
 
-The following syllabus is subject to change.  Please note that the
-syllabus continues on page~2.
+\medskip
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.185\linewidth}p{.235\linewidth}p{.51\linewidth}@{}}
+\hline\textbf{Due date}&\textbf{Mastery quizzes}&\textbf{Other participation activities}\\\hline
+\commonParticipationDueA & 1.4 & Hello, course outline quiz and Proctortrack onboarding\\
+\commonParticipationDueB & 1.5, 1.6 & STACK syntax, study video 1, practice midterm 1 and glossary entry 1\\
+\commonParticipationDueC & 1.8, 2.1 & Prerequisite diagnostic and study video 2\\
+\commonParticipationDueD & 2.2, 2.3 & Email response and study video 3\\
+\commonParticipationDueE & 2.4, 2.5, 2.6, 2.7 & Study video 4\\
+\commonParticipationDueF & --- & Study video 5, practice midterm 2 and glossary entry 2\\
+\commonParticipationDueG & 2.8, 3.1 & ---\\
+\commonParticipationDueH & 3.2, 3.3 & Profile update\\
+\commonParticipationDueI & 3.4, 3.5 & ---\\
+\commonParticipationDueJ & 3.7, 1.7 & ---\\
+\commonParticipationDueK & 4.1, 4.2 & ---\\
+\commonParticipationDueL & 4.3, 4.4, 4.5, 5.1 & Glossary entry 3\\
+\hline\end{tabular}}
 
-\begin{longtable}[H]{|r|l|l|}
-  \hline       \textbf{Date} & \textbf{Event} & \textbf{Details} \\
-  \hline       \endfirsthead
-  \hline       \textbf{Date} & \textbf{Event} & \textbf{Details} \\
-  \hline
-  \endhead
-  \dateOf{\commonEventNegativeOne} & \titleOf{\commonEventNegativeOne} & \subtitleOf{\commonEventNegativeOne} \\ \hline
-  \dateOf{\commonEventZeroZeroOne} & \titleOf{\commonEventZeroZeroOne} & \subtitleOf{\commonEventZeroZeroOne} \\ \hline
-  \dateOf{\commonEventZeroZeroA} & \titleOf{\commonEventZeroZeroA} & \subtitleOf{\commonEventZeroZeroA} \\ \hline
-  \dateOf{\commonEventZeroZeroB} & \titleOf{\commonEventZeroZeroB} & \subtitleOf{\commonEventZeroZeroB} \\ \hline
-  \dateOf{\commonEventZeroZeroC} & \titleOf{\commonEventZeroZeroC} & \subtitleOf{\commonEventZeroZeroC} \\ \hline
-  \dateOf{\commonEventZeroZeroD} & \titleOf{\commonEventZeroZeroD} & \subtitleOf{\commonEventZeroZeroD} \\ \hline
-  \dateOf{\commonEventZeroOneOne} & \titleOf{\commonEventZeroOneOne} & \subtitleOf{\commonEventZeroOneOne} \\ \hline
-  \dateOf{\commonEventZero} & \titleOf{\commonEventZero} & \subtitleOf{\commonEventZero} \\ \hline
-  \dateOf{\commonEventOne} & \titleOf{\commonEventOne} & \subtitleOf{\commonEventOne} \\ \hline
-  \dateOf{\commonEventTwo} & \titleOf{\commonEventTwo} & \subtitleOf{\commonEventTwo} \\ \hline
-  \dateOf{\commonEventThree} & \titleOf{\commonEventThree} & \subtitleOf{\commonEventThree} \\ \hline
-  \dateOf{\commonEventFour} & \titleOf{\commonEventFour} & \subtitleOf{\commonEventFour} \\ \hline
-  \dateOf{\commonEventFive} & \titleOf{\commonEventFive} & \subtitleOf{\commonEventFive} \\ \hline
-  \dateOf{\commonEventSix} & \titleOf{\commonEventSix} & \subtitleOf{\commonEventSix} \\ \hline
-  \dateOf{\commonEventSeven} & \titleOf{\commonEventSeven} & \subtitleOf{\commonEventSeven} \\ \hline
-  \dateOf{\commonEventEight} & \titleOf{\commonEventEight} & \subtitleOf{\commonEventEight} \\ \hline
-  \dateOf{\commonEventNine} & \titleOf{\commonEventNine} & \subtitleOf{\commonEventNine} \\ \hline
-  \dateOf{\commonEventTen} & \titleOf{\commonEventTen} & \subtitleOf{\commonEventTen} \\ \hline
-  \dateOf{\commonEventEleven} & \titleOf{\commonEventEleven} & \subtitleOf{\commonEventEleven} \\ \hline
-  \dateOf{\commonEventTwelve} & \titleOf{\commonEventTwelve} & \subtitleOf{\commonEventTwelve} \\ \hline
-  \dateOf{\commonEventThirteen} & \titleOf{\commonEventThirteen} & \subtitleOf{\commonEventThirteen} \\ \hline
-  \dateOf{\commonEventFourteen} & \titleOf{\commonEventFourteen} & \subtitleOf{\commonEventFourteen} \\ \hline
-  \dateOf{\commonEventFifteen} & \titleOf{\commonEventFifteen} & \subtitleOf{\commonEventFifteen} \\ \hline
-  \dateOf{\commonEventSixteen} & \titleOf{\commonEventSixteen} & \subtitleOf{\commonEventSixteen} \\ \hline
-  \dateOf{\commonEventSeventeen} & \titleOf{\commonEventSeventeen} & \subtitleOf{\commonEventSeventeen} \\ \hline
-  \dateOf{\commonEventEighteen} & \titleOf{\commonEventEighteen} & \subtitleOf{\commonEventEighteen} \\ \hline
-  \dateOf{\commonEventNineteen} & \titleOf{\commonEventNineteen} & \subtitleOf{\commonEventNineteen} \\ \hline
-  \dateOf{\commonEventTwenty} & \titleOf{\commonEventTwenty} & \subtitleOf{\commonEventTwenty} \\ \hline
-  \dateOf{\commonEventTwentyOne} & \titleOf{\commonEventTwentyOne} & \subtitleOf{\commonEventTwentyOne} \\ \hline
-  \dateOf{\commonEventTwentyTwo} & \titleOf{\commonEventTwentyTwo} & \subtitleOf{\commonEventTwentyTwo} \\ \hline
-  \dateOf{\commonEventTwentyThree} & \titleOf{\commonEventTwentyThree} & \subtitleOf{\commonEventTwentyThree} \\ \hline
-  \dateOf{\commonEventTwentyFour} & \titleOf{\commonEventTwentyFour} & \subtitleOf{\commonEventTwentyFour} \\ \hline
-  \dateOf{\commonEventTwentyFive} & \titleOf{\commonEventTwentyFive} & \subtitleOf{\commonEventTwentyFive} \\ \hline
-  \dateOf{\commonEventTwentySix} & \titleOf{\commonEventTwentySix} & \subtitleOf{\commonEventTwentySix} \\ \hline
-  \dateOf{\commonEventTwentySeven} & \titleOf{\commonEventTwentySeven} & \subtitleOf{\commonEventTwentySeven} \\ \hline
-  \dateOf{\commonEventTwentyEight} & \titleOf{\commonEventTwentyEight} & \subtitleOf{\commonEventTwentyEight} \\ \hline
-  \dateOf{\commonEventTwentyNine} & \titleOf{\commonEventTwentyNine} & \subtitleOf{\commonEventTwentyNine} \\ \hline
-  \dateOf{\commonEventThirty} & \titleOf{\commonEventThirty} & \subtitleOf{\commonEventThirty} \\ \hline
-  \dateOf{\commonEventThirtyOne} & \titleOf{\commonEventThirtyOne} & \subtitleOf{\commonEventThirtyOne} \\ \hline
-  \dateOf{\commonEventThirtyTwo} & \titleOf{\commonEventThirtyTwo} & \subtitleOf{\commonEventThirtyTwo} \\ \hline
-  \dateOf{\commonEventThirtyThree} & \titleOf{\commonEventThirtyThree} & \subtitleOf{\commonEventThirtyThree} \\ \hline
-  \dateOf{\commonEventThirtyFour} & \titleOf{\commonEventThirtyFour} & \subtitleOf{\commonEventThirtyFour} \\ \hline
-  \dateOf{\commonEventThirtyFive} & \titleOf{\commonEventThirtyFive} & \subtitleOf{\commonEventThirtyFive} \\ \hline
-  \dateOf{\commonEventThirtySix} & \titleOf{\commonEventThirtySix} & \subtitleOf{\commonEventThirtySix} \\ \hline
-  \dateOf{\commonEventThirtySeven} & \titleOf{\commonEventThirtySeven} & \subtitleOf{\commonEventThirtySeven} \\ \hline
-  \dateOf{\commonEventThirtyEight} & \titleOf{\commonEventThirtyEight} & \subtitleOf{\commonEventThirtyEight} \\ \hline
-  \dateOf{\commonEventThirtyNine} & \titleOf{\commonEventThirtyNine} & \subtitleOf{\commonEventThirtyNine} \\ \hline
-\end{longtable}
+\bigskip
+\textbf{Midterm reflections have separate deadlines.}\par
+\begin{itemize}
+\item Midterm 1 prediction and plan: \commonDateMTOne, by 3:29 p.m.
+\item Midterm 2 prediction and plan: \commonDateMTTwo, by 3:29 p.m.
+\item Submit each follow-up within seven days of receiving your mark and feedback. If it falls during the February break, the deadline moves to Sunday, February 28 at 11:59 p.m.
+\end{itemize}
+\textbf{One student glossary, three rounds.} Submit a new entry for each round. Round 2 begins after Midterm 1 and round 3 after Midterm 2. Label your entries MT1, MT2 and Final.
 
+\medskip
+\textbf{Track your progress.} Aim for 300 of the 360 available points. See page 4 of the course outline for scoring and the extension policy. The Monday graded quizzes and midterms on pages 1 and 2 have their own assessment windows.
 \end{document}

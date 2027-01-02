@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.2 · The definite integral | MATH 110</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#plot{position:relative;overflow:hidden;height:clamp(280px,35vw,385px)}
+select{font:inherit;color:inherit;background:white;border:1px solid #92ada4;border-radius:6px;padding:7px;width:100%;margin:5px 0 10px}
+.buttons{gap:6px;margin:8px 0}button{padding:6px 10px}button:disabled{opacity:.5;cursor:default}
+.reading{margin:10px 0;padding:11px;font-variant-numeric:tabular-nums}
+input[type=range]{margin:7px 0}summary{color:#12594b}
+#total{font-size:19px;font-weight:bold}#comparison{margin-top:6px;border-top:1px solid #9cbdb2;padding-top:5px}
+figcaption{justify-content:space-between}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+<script defer src="integral.js"></script></head>
+<body><main>
+<small>MATH 110 &nbsp; / &nbsp; CALCULUS I &nbsp; / &nbsp; 4.2</small>
+<h1>The definite integral</h1>
+<p>What happens to a rectangle below the axis? Compare the sum of signed contributions with the total area covered.</p>
+<div class="layout">
+<figure><div id="plot" role="img" aria-label="Signed rectangles and the function graph. Numerical results follow the controls."></div>
+<figcaption><b class="blue">Above the axis (+)</b><b class="red">Below the axis (−)</b><span>Dots mark right endpoints in increasing x.</span></figcaption></figure>
+<section aria-label="Explore signed area">
+<label for="example">Choose a function</label>
+<select id="example"><option>x² − x on [0, 2]</option><option>3 − 2x on [−1, 3]</option><option>x − 5 on [0, 10]</option><option>|x − 5| on [0, 10]</option></select>
+<label for="count">Subintervals n = <output id="number"></output></label>
+<input id="count" type="range" min="1" max="64" aria-label="Number of subintervals">
+<div class="buttons"><button class="primary" id="double">Double n</button><button id="reset">Reset</button></div>
+<label><input type="checkbox" id="reverse"> Reverse the limits</label><br>
+<label><input type="checkbox" id="exact"> Show exact areas</label>
+<div class="reading" aria-live="polite"><b id="formula"></b><div id="sum"></div><div class="blue" id="total"></div><div id="area"></div><div id="comparison" hidden></div></div>
+<p id="ask"></p>
+<details id="why"><summary>Explain the signs</summary>
+<p>Moving from left to right, subtract the area below the axis from the area above it. For total geometric area, add both magnitudes.</p>
+<p>Reversing the limits negates the integral. We keep the same right endpoints on the original interval and negate the entire sum. The rectangles cover the same area either way.</p>
+<p>Readouts round to six decimal places when needed.</p></details>
+</section></div></main></body></html>

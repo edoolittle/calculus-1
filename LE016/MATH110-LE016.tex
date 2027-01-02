@@ -6,6 +6,8 @@
 
 \usepackage{mathptmx}
 \usepackage{multirow}
+\usepackage{tikz}
+\tikzset{curve/.style={blue!65!black,thick}, envelope/.style={orange!85!black,thick,dashed}}
 
 \newcommand{\ds}{\displaystyle}
 
@@ -38,7 +40,7 @@
 \begin{frame}
   \frametitle{Limit Laws}
   Suppose that the limits
-  $\ds\lim_{x\to a} f(x)$ and $\ds\lim_{x\to a} g(x)$ exist.  Then
+  $\ds\lim_{x\to a} f(x)$ and $\ds\lim_{x\to a} g(x)$ exist as finite real numbers.  Then
   \begin{enumerate}
   \uncover<1->{\item $\ds\lim_{x\to a} [f(x)+g(x)] 
     = \lim_{x\to a} f(x) + \lim_{x\to a} g(x)$
@@ -80,69 +82,32 @@
     is the quotient of the limits, \textbf{under
     the condition that the limit of the denominator is not $0$}.}%
   \end{enumerate}
-  \uncover<6->{If the condition in the the 
+  \uncover<6->{If the condition in the 
     last rule above is violated, the rule does not apply.}%
 \end{frame}
 
 \begin{frame}
   \frametitle{Example of the Limit Laws}
-  Suppose that we know that $\ds\lim_{x\to 3} f(x) = 5$,
-  $\ds\lim_{x\to 3} g(x) = -2$, and $\ds\lim_{x\to 3} h(x) = 0$.  
-  Then the limit laws tell us that
-  \only<1>{
-  \begin{displaymath}
-    \lim_{x\to 3} [f(x)+g(x)] 
-    \phantom{= \lim_{x\to 3} f(x) + \lim_{x\to 3} g(x)
-    = 5 + -2 =3}
-  \end{displaymath}
-  }%
-  \only<2>{
-  \begin{displaymath}
-    \lim_{x\to 3} [f(x)+g(x)] 
-    = \lim_{x\to 3} f(x) + \lim_{x\to 3} g(x)
-    \phantom{= 5 + -2 =3}
-  \end{displaymath}
-  }%
-  \only<3->{
-  \begin{displaymath}
-    \lim_{x\to 3} [f(x)+g(x)] 
-    = \lim_{x\to 3} f(x) + \lim_{x\to 3} g(x)
-    = 5 + -2 =3
-  \end{displaymath}
-  }%
-  \uncover<4->{
-  and that
-  \only<1-4>{
-  \begin{displaymath}
-    \lim_{x\to 3} \frac{f(x)}{g(x)} 
-    \phantom{= \frac{\ds\lim_{x\to 3} f(x)}{\ds\lim_{x\to 3} g(x)}
-    = \frac{5}{-2} = -\frac{5}{2}}
-  \end{displaymath}
-  }%
-  \only<5>{
-  \begin{displaymath}
-    \lim_{x\to 3} \frac{f(x)}{g(x)} 
-    = \frac{\ds\lim_{x\to 3} f(x)}{\ds\lim_{x\to 3} g(x)}
-    \phantom{= \frac{5}{-2} = -\frac{5}{2}}
-  \end{displaymath}
-  }%
-  \only<6->{
-  \begin{displaymath}
-    \lim_{x\to 3} \frac{f(x)}{g(x)} 
-    = \frac{\ds\lim_{x\to 3} f(x)}{\ds\lim_{x\to 3} g(x)}
-    = \frac{5}{-2} = -\frac{5}{2}
-  \end{displaymath}
-  }%
-  }% uncover
-  \uncover<7->{
-    but not
-    \begin{displaymath}
-      \lim_{x\to 3} \frac{f(x)}{h(x)} 
-      = \frac{\ds\lim_{x\to 3} f(x)}{\ds\lim_{x\to 3} h(x)}
-    \end{displaymath}
-    because $\ds\lim_{x\to 3} h(x) = 0$.  
-  }% uncover
-  \uncover<8->{\textbf{You can't divide by zero!}}
+  Suppose
+  \[
+    \lim_{x\to3} f(x)=5,\quad
+    \lim_{x\to3} g(x)=-2,\quad
+    \lim_{x\to3} h(x)=0.
+  \]
+  \pause
+  The sum law gives
+  \[
+    \lim_{x\to3}[f(x)+g(x)]=5+(-2)=3.
+  \]
+  \pause
+  The quotient law gives
+  \[
+    \lim_{x\to3}\frac{f(x)}{g(x)}=\frac{5}{-2}=-\frac52.
+  \]
+  \pause
+  The quotient law does not apply to $f(x)/h(x)$ because the
+  denominator limit is zero. Further information is needed to
+  determine the behaviour of that quotient.
 \end{frame}
 
 \begin{frame}
@@ -173,113 +138,24 @@
 
 \begin{frame}
   \frametitle{Bottom Level Rules for Evaluating Limits}
-  Usually, when we're evaluating limits, they will `bottom out'
-  at simple functions.  For example, we have the analysis
-  \only<1>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    \phantom{
-    \stackrel{?}{=} 5 \lim_{x\to 3} x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x\cdot x
-    \stackrel{?}{=} 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    =45
-    =45
-    }
-  \end{displaymath}
-  }%
-  \only<2>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x^2
-    \phantom{
-    \stackrel{?}{=} 5 \lim_{x\to 3} x\cdot x
-    \stackrel{?}{=} 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    =45
-    =45
-    }
-  \end{displaymath}
-  }%
-  \only<3>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x\cdot x
-    \phantom{
-    \stackrel{?}{=} 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    =45
-    =45
-    }
-  \end{displaymath}
-  }%
-  \only<4-8>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x\cdot x
-    \stackrel{?}{=} 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    \phantom{=45
-    =45
-    }
-  \end{displaymath}
-  }%
-  \only<9>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x\cdot x
-    \stackrel{?}{=} 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    =45
-    \phantom{=45
-    }
-  \end{displaymath}
-  }%
-  \only<10>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x\cdot x
-    = 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    =45
-    \phantom{=45
-    }
-  \end{displaymath}
-  }%
-  \only<11>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    \stackrel{?}{=} 5 \lim_{x\to 3} x^2
-    = 5 \lim_{x\to 3} x\cdot x
-    = 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    =45
-    \phantom{=45
-    }
-  \end{displaymath}
-  }%
-  \only<12>{
-  \begin{displaymath}
-    \lim_{x\to 3} 5x^2
-    = 5 \lim_{x\to 3} x^2
-    = 5 \lim_{x\to 3} x\cdot x
-    = 5 \left(\lim_{x\to 3} x\right) \left(\lim_{x\to 3} x\right)
-    =45
-    \phantom{=45
-    }
-  \end{displaymath}
-  }%
-  \uncover<5->{The $=$ sign is in question because we don't yet know whether
-    the limits exit on the right hand sides of the equalities.
-  }%
-  \uncover<6->{We need a rule for evaluating the right-most limits.}
-  \uncover<7->{The two bottom-most rules for evaluating limits are
-    \begin{displaymath}
-      \lim_{x\to a} x = a \quad \mbox{ and } \quad \lim_{x\to a} c = c.
-    \end{displaymath}
-  }%
-  \uncover<8->{With those rules, we can evaluate the rightmost expression,
-  }%
-  \uncover<10->{then we can run the above sequence backwards
-    and remove the question marks.
-  }%
+  Start with the two basic limits, for any real $a$ and constant $c$:
+  \[
+     \lim_{x\to a}x=a,\qquad \lim_{x\to a}c=c.
+  \]
+  \pause
+  For example, the existence of $\lim_{x\to3}x$ justifies the product law:
+  \[
+     \lim_{x\to3}x^2=
+     \left(\lim_{x\to3}x\right)
+     \left(\lim_{x\to3}x\right)=9.
+  \]
+  \pause
+  Now the constant multiple law applies:
+  \[
+     \lim_{x\to3}5x^2=5\lim_{x\to3}x^2=45.
+  \]
+  We can work from the simplest limits outward, checking the
+  hypotheses of each law as we go.
 \end{frame}
 
 
@@ -287,27 +163,19 @@
 
 \begin{frame}
   \frametitle{Consequences of the Limit Laws}
-  The following results are immediate consequences of the limit laws.
+  Let $n$ be a positive integer, and suppose $\lim_{x\to a}f(x)=L$
+  is finite.
   \begin{itemize}
-  \uncover<1->{\item $\ds\lim_{x\to a} [f(x)]^n 
-    = \left[ \lim_{x\to a} f(x)\right]^n$
-    where $n$ is a positive integer.
-  }%
-  \uncover<2->{\item $\ds\lim_{x\to a} x^n = a^n$.}%
-  \uncover<3->{\item $\ds\lim_{x\to a} \sqrt[n]{x} = \sqrt[n]{a}$ 
-    under the condition that $a>0$}%
-  \uncover<4->{\item $\ds\lim_{x\to a} \sqrt[n]{f(x)}
-    = \sqrt[n]{\ds \lim_{x\to a} f(x)}$
-    under the condition that $\ds\lim_{x\to a} f(x) > 0$
-  }%
-  \uncover<5->{\item If $f$ is a polynomial, then
-    $\ds\lim_{x\to a} f(x) = f(a)$
-  }%
-  \uncover<6->{\item If $f=g/h$ is a rational function (i.e., $g$ and $h$
-    are polynomials), \textbf{and $h(a)\ne 0$}, then 
-    $\ds\lim_{x\to a} f(x) = \frac{g(a)}{h(a)}$.
-  }%
+  \item Power law: $\ds\lim_{x\to a}f(x)^n=L^n$.
+  \item Root law: $\ds\lim_{x\to a}\sqrt[n]{f(x)}=\sqrt[n]{L}$
+    for odd $n$, or for even $n$ when $L\ge0$ and the root is
+    defined for the nearby inputs under consideration.
+  \item Polynomial $p$: $\ds\lim_{x\to a}p(x)=p(a)$.
+  \item Rational function $p/q$: if $q(a)\ne0$, then
+    $\ds\lim_{x\to a}\frac{p(x)}{q(x)}=\frac{p(a)}{q(a)}$.
   \end{itemize}
+  At a domain endpoint such as $x=0$ for $\sqrt{x}$, use
+  the appropriate one-sided limit (here, from the right).
 \end{frame}
 
 
@@ -315,91 +183,87 @@
 
 \begin{frame}
   \frametitle{Limit Theorems}
+  Assume all comparisons hold for inputs sufficiently close to
+  $a$, but unequal to $a$.
   \begin{enumerate}
-  \uncover<1->{\item \textbf{Single Discrepancy Theorem}: 
-    If $f(x)=g(x)$ when $x\ne a$, then
-    $\ds\lim_{x\to a} f(x) = \lim_{x\to a} g(x)$, provided the limits exist.
-  }%
-  \uncover<2->{\item \textbf{One-sided limits}: 
-    $\ds\lim_{x\to a} f(x) = L$ if and only if
-    $\ds\lim_{x\to a^-} f(x) = L = \lim_{x\to a^+} f(x)$.
-  }%
-  \uncover<3->{\item \textbf{Limits preserve inequalities}:
-    If $f(x)\le g(x)$ for all $x\ne a$, 
-    $\ds\lim_{x\to a} f(x)=L$,
-    and $\ds\lim_{x\to a} g(x) = M$, then $L\le M$.
-  }%
-  \uncover<4->{\item \textbf{Squeeze Theorem}:  
-    If $f(x)\le g(x) \le h(x)$ for all $x\ne a$,
-    and $\ds\lim_{x\to a} f(x) = L = \lim_{x\to a} h(x)$, then
-    $\lim_{x\to a} g(x) = L$.
-  }%
+  \item \textbf{Single Discrepancy Theorem} (agreement near a point):
+  If $f(x)=g(x)$ and one has a finite limit at $a$, so does
+  the other, with the same value.
+  \item \textbf{One-sided limits}: if both sides of $a$ are available,
+  $\ds\lim_{x\to a}f(x)=L$ exactly when
+  $\ds\lim_{x\to a^-}f(x)=L=\lim_{x\to a^+}f(x)$.
+  \item \textbf{Limits preserve inequalities}: if $f(x)\le g(x)$
+    and their finite limits are $L$ and $M$, then $L\le M$.
+  \item \textbf{Squeeze Theorem}: if $f(x)\le g(x)\le h(x)$
+    and both outer functions have finite limit $L$, then
+    $\ds\lim_{x\to a}g(x)=L$.
   \end{enumerate}
 \end{frame}
 
 \begin{frame}
   \frametitle{Evaluation of Limits of Rational Functions}
-  Suppose we want to evaluate a limit of the form
-  \begin{displaymath}
-    \lim_{x\to 1} \frac{x-1}{x^2-1}
-  \end{displaymath}
+  Suppose we want to evaluate
+  \[
+     \lim_{x\to1}\frac{x-1}{x^2-1}.
+  \]
+  Substituting $x=1$ into the numerator and denominator gives zero
+  in each. The quotient itself is undefined at $1$.
   \pause
-  It's tempting to write
-  \begin{displaymath}
-    \frac{x-1}{x^2-1} = \frac{x-1}{(x-1)(x+1)} = \frac{1}{x+1}
-  \end{displaymath}
+  Factor and cancel:
+  \[
+    \frac{x-1}{x^2-1}
+    =\frac{x-1}{(x-1)(x+1)}
+    =\frac{1}{x+1},\qquad x\ne1,-1.
+  \]
   \pause
-  Unfortunately, that equation is not true!
-  \pause
-  It fails for $x=1$, in which case the left hand side is undefined
-  but the right hand side is $1/2$.
+  The simplified formula agrees with the original wherever the
+  original is defined. It also has a value at $x=1$.
 \end{frame}
 
 \begin{frame}
   \frametitle{Application of the Single Discrepancy Theorem}
-  On the other hand, the equality
-  \begin{displaymath}
-    \frac{x-1}{x^2-1} = \frac{1}{x+1}
-  \end{displaymath}
-  is true for all $x\ne 1$, 
-  \pause
-  so in this case we can apply the 
-  Single Discrepancy Theorem to conclude
-  \begin{displaymath}
-    \lim_{x\to 1} \frac{x-1}{x^2-1} = \lim_{x\to 1} \frac{1}{x+1}
-  \end{displaymath}
-  \pause
-  and now we can apply the quotient rule for limits
-  (or the theorem on the evaluation of limits of rational functions)
-  to conclude that 
-  \pause
-  \begin{displaymath}
-    \lim_{x\to 1} \frac{x-1}{x^2-1} = \lim_{x\to 1} \frac{1}{x+1}
-    = \frac{1}{2}
-  \end{displaymath}
+  \begin{columns}
+  \column{.53\textwidth}
+  The two formulas agree near $1$, except possibly at $1$.
+  \[
+    \begin{aligned}
+    \lim_{x\to1}\frac{x-1}{x^2-1}
+      &=\lim_{x\to1}\frac1{x+1}\\
+      &=\frac12.
+    \end{aligned}
+  \]
+  The limit exists even though the original function has a hole at
+  $(1,1/2)$.
+  \column{.45\textwidth}
+  \centering
+  \begin{tikzpicture}[x=1.15cm,y=2cm,font=\small]
+    \draw[->] (-.6,0)--(2.65,0) node[right]{$x$};
+    \draw[->] (0,-.12)--(0,1.65) node[above]{$y$};
+    \draw[gray,dashed] (1,0) node[below]{$1$}--(1,.5)--(0,.5) node[left]{$1/2$};
+    \draw[curve,domain=-.35:2.5,samples=100] plot (\x,{1/(\x+1)});
+    \node[circle,draw=blue!65!black,fill=white,inner sep=2pt] at (1,.5) {};
+    \node[above right] at (1,.5) {$\left(1,\frac12\right)$};
+  \end{tikzpicture}
+  \end{columns}
 \end{frame}
 
 \begin{frame}
   \frametitle{The Single Discrepancy Theorem}
-  In summary, strictly speaking, we have
-  \begin{displaymath}
-    \frac{x-1}{x^2-1} \ne \frac{1}{x+1}
-  \end{displaymath}
+  The original and simplified formulas need not have the same domain.
+  Only their nearby values matter for the limit.
+  \begin{itemize}
+  \item Factoring and cancelling may remove a common zero.
+  \item Rationalizing radicals may reveal a common factor.
+  \item Combining fractions may reveal a common factor.
+  \end{itemize}
   \pause
-  however, the limit expression $\ds\lim_{x\to 1}$ provides a context in which
-  we can say $x\ne 1$
-  \pause
-  and so we can conclude
-  \begin{displaymath}
-    \lim_{x\to 1} \frac{x-1}{x^2-1}
-    = \lim_{x\to 1} \frac{1}{x+1}
-  \end{displaymath}
-  \pause
-  This is a common technique for evaluating limits of the form
-  \begin{displaymath}
-    \lim_{x\to a} \frac{g(x)}{h(x)}
-  \end{displaymath}
-  where $h(a)=0$.
+  The form $0/0$ is \textbf{indeterminate}: it is a clue to do more
+  work, not the value of a limit.
+  \[
+    \lim_{x\to0}\frac{x}{x}=1,\qquad
+    \lim_{x\to0}\frac{x^2}{x}=0,\qquad
+    \lim_{x\to0}\frac{x}{x^2}\text{ does not exist.}
+  \]
 \end{frame}
 
 \begin{frame}
@@ -425,25 +289,51 @@
 \begin{frame}
   \frametitle{Application of the Squeeze Theorem}
   \begin{columns}
-  \column{.6\textwidth}
-  \begin{itemize}
-  \uncover<1->{\item The function $\cos(1/x^2)$ oscillates wildly as $x$
-    approaches $0$.}%
-  \uncover<2->{\item However, the function $x^2\cos(1/x^2)$ appears to
-    have a limit as $x$ approaches $0$.  How can we be sure?}%
-  \uncover<3->{\item We can find the upper and lower \textbf{envelopes}
-    $x^2$ and $-x^2$ for the function and use the Squeeze Theorem.}%
-  \uncover<4->{\item We have $-x^2\le x^2\cos(1/x^2) \le x^2$ (why?)
-    and $\ds\lim_{x\to 0} -x^2 = 0 = \lim_{x\to 0} x^2$. It follows that
-    $\ds\lim_{x\to 0}x^2\cos(1/x^2)=0$.}%
-  \end{itemize}
-  \column{.4\textwidth}
-  \only<1>{\includegraphics[width=4cm]{cos0.eps}}
-  \only<2>{\includegraphics[width=4cm]{cos1.eps}}
-  \only<3->{\includegraphics[width=4cm]{cos2.eps}}
+  \column{.52\textwidth}
+  Since $-1\le\cos(1/x^2)\le1$ and $x^2\ge0$,
+  \[
+    -x^2\le x^2\cos(1/x^2)\le x^2.
+  \]
+  Both bounding functions tend to zero, so
+  \[
+    \lim_{x\to0}x^2\cos(1/x^2)=0.
+  \]
+  We did not need the limit of the cosine factor to exist.
+  \column{.46\textwidth}
+  \centering
+  \begin{tikzpicture}[x=1.75cm,y=1.45cm,font=\small]
+    \draw[->] (-1.12,0)--(1.12,0) node[right]{$x$};
+    \draw[->] (0,-1.15)--(0,1.15) node[above]{$y$};
+    \draw[envelope,domain=-1:1,samples=100] plot (\x,{\x*\x});
+    \draw[envelope,domain=-1:1,samples=100] plot (\x,{-\x*\x});
+    % Sample by phase t=1/x^2, not by x, to avoid false oscillations.
+    \draw[curve,domain=1:120,samples=650,variable=\t]
+      plot ({1/sqrt(\t)},{cos(\t r)/\t});
+    \draw[curve,domain=1:120,samples=650,variable=\t]
+      plot ({-1/sqrt(\t)},{cos(\t r)/\t});
+    \node[above left] at (.9,.81) {$x^2$};
+    \node[below left] at (.9,-.81) {$-x^2$};
+    \node[circle,draw=blue!65!black,fill=white,inner sep=1.3pt] at (0,0) {};
+  \end{tikzpicture}
+  \par\small Dashed: bounds. The rapidly oscillating central segment
+  is omitted, while the bounds continue to zero.
   \end{columns}
 \end{frame}
 
+
+\begin{frame}
+  \frametitle{Choosing a Method}
+  \begin{enumerate}
+  \item Identify the approach point and any one-sided restriction.
+  \item Try direct substitution for polynomials, rational functions
+    with nonzero denominator, and roots on their domains.
+  \item If the numerator and denominator both approach zero,
+    simplify on nearby inputs: factor, rationalize, or combine fractions.
+  \item If the denominator approaches zero and the numerator does not,
+    investigate signs on each side.
+  \item If an oscillating factor is bounded, look for a squeeze argument.
+  \end{enumerate}
+\end{frame}
 
 \subsection{Examples and Exercises}
 
@@ -465,6 +355,25 @@
   \end{enumerate} 
 \end{frame}
 
+\begin{frame}
+  \frametitle{Worked Examples}
+  \small
+  \begin{align*}
+  \lim_{x\to2}\frac{1/x-1/2}{x-2}
+    &=\lim_{x\to2}\frac{-1}{2x}=-\frac14,\\[4pt]
+  \lim_{s\to16}\frac{4-\sqrt{s}}{s-16}
+    &=\lim_{s\to16}\frac{-1}{4+\sqrt{s}}=-\frac18.
+  \end{align*}
+  The simplified expressions agree on nearby inputs other than the
+  approach point.
+  \pause
+  For the third example, $-1\le\sin(1/x)\le1$ implies
+  \[
+    -|x|\le x\sin(1/x)\le |x|.
+  \]
+  The bounds both tend to zero. The Squeeze Theorem gives
+  $\ds\lim_{x\to0}x\sin(1/x)=0$.
+\end{frame}
 \begin{frame}
   \frametitle{Exercises}
   Now you should work on Problem Set~1.6.  After you have finished it,

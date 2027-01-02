@@ -1,7 +1,7 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{fullpage}
-\usepackage{graphicx}
+\usepackage{tikz}
 \usepackage[aux]{rerunfilecheck}
 
 \newcommand{\ds}{\displaystyle}
@@ -19,18 +19,13 @@
   \begin{enumerate}
   \item This question can be answered with or without calculus.
     Without calculus, we can complete the square to obtain
-    \begin{align*}
-      s &= -16(t^2-5t) 
-      = -16\left(t^2-2\frac{5}{2}t
-        +\left(\frac{5}{2}\right)^2-\left(\frac{5}{2}\right)^2\right)
-      = -16\left(t-\frac{5}{2}\right)^2+16\left(\frac{5}{2}\right)^2
-      = -16\left(t-\frac{5}{2}\right)^2+100
-    \end{align*}
+    \[
+    s=-16(t^2-5t)=-16(t-5/2)^2+100.
+    \]
     which has a maximum value of $100$, so the ball reaches a maximum
     height of $100$ ft.
 
-    With calculus, note that the ball reaches a maximum height when it
-    is no longer moving upwards, i.e., when $s'=0$, which occurs when
+    With calculus, note that the height changes from increasing to decreasing when $s'=0$, which occurs when
     $80-32t=0$, i.e., $t=5/2$ seconds.  At that time, the ball is at a
     height of $s(5/2)=80(5/2)-16(5/2)^2=200-100=100$ ft.
   \item When the ball is 96 ft above the ground we have
@@ -50,11 +45,8 @@
 \item %3
   \begin{enumerate}
   \item We have $C'(x)=25-0.18x+0.0012x^2$ so $C'(100)=25-18+12=19$.
-    We interpret this as an approximation to the marginal cost, i.e.,
-    the cost of producing one more unit of the commodity after we have
-    produced 100 is approximately $19$ monetary units.  (The problem
-    doesn't state what those units are; they could be dollars,
-    thousands of dollars, millions of dollars, etc.)
+    This is the marginal cost, which approximates the additional cost, i.e.,
+    the cost of producing one more item after 100 have been produced is approximately 19 dollars. The derivative itself has units dollars per item.
   \item The exact cost of producing one more item after 100 have been
     produced is
     \begin{align*}
@@ -68,7 +60,7 @@
     \end{align*}
     We can see that the marginal cost is very close to the
     approximation in the previous part; the relative error is
-    $0.0304/19=0.0016$, or 0.16\%.
+    $0.0304/19.0304\approx0.001597$, or about 0.16\%.
   \end{enumerate}
 \item %4
   \begin{enumerate}
@@ -86,49 +78,69 @@
       = k\left(\frac{a^2kt+a-a^2kt}{akt+1}\right)^2
       = k\frac{a^2}{(akt+1)^2}
     \end{equation*}
-    which is the same as the left side and we are done.
+    which is the same as the left side, with units mol/(L s).
   \end{enumerate}
-\item %5
+\item
   \begin{enumerate}
-  \item By a stable population, we mean a population which doesn't
-    change in number (of course, the particular individuals will
-    change from year to year, but the number of them won't).  That
-    means $P$ is constant throughout time, so $dP/dt=0$.
-  \item We are given $P_c=10,000$, $r_0=0.05$, and $\beta=0.04$;
-    furthermore, if the population is stable, we have $dP/dt=0$.
-    Substituting those values into the equation, we have
-    \begin{equation*}
-      0 = 0.05\left(1-\frac{P(t)}{10,000}\right)P(t)-0.04P(t)
-    \end{equation*}
-    Clearing fractions by multiplying through by $10,000$ and
-    factoring,
-    \begin{equation*}
-      0 = P(t) (0.05 \left(10,000 - P(t)\right) - 400)
-      = P(t) (100 - 0.05P(t))
-    \end{equation*}
-    with solutions $P(t)=0$ and $P(t)=2000$.  The stable population
-    levels are $P(t)=0$ and $P(t)=2000$; if we have no fish, we will
-    continue to have no fish; on the other hand, if we have any other
-    number of fish, the population will in the long run tend to
-    $2,000$ fish, meaning we'll only be able to harvest about 80 fish
-    per year in the long run.
-  \item As with the previous, we have $P_c=10,000$, $r_0=0.05$, and
-    $dP/dt=0$, but now we have $\beta=0.05$ instead of $0.04$, which
-    could happen, say, if we tried to harvest $100$ fish per year at
-    the $2,000$ population level.  In that case our equation becomes
-    \begin{equation*}
-      0 = 0.05\left(1-\frac{P(t)}{10,000}\right)P(t)-0.05P(t)
-    \end{equation*}
-    Clearing fractions by multiplying through by $10,000$ and
-    factoring,
-    \begin{equation*}
-      0 = P(t) (0.05 \left(10,000 - P(t)\right) - 500)
-      = P(t) (-0.05P(t))
-    \end{equation*}
-    with only the solution $P(t)=0$.  That means that no matter how
-    many fish we start with, in the long run we'll have no fish under
-    those conditions.
+  \item A constant population is an equilibrium solution, so $P'=0$.
+  Equilibrium is not necessarily the same as stability under small
+  perturbations.
+  \item In the model with time in years,
+    \[
+      P'=0.05(1-P/10000)P-0.04P
+       =0.000005P(2000-P).
+    \]
+    Thus $P=0$ and $P=2000$ are the two nonnegative equilibria.
+    For $0<P<2000$ the derivative is positive, and for $P>2000$
+    it is negative. The sign pattern indicates attraction toward $2000$
+    for positive populations. Zero is an equilibrium, but nearby
+    positive populations grow away from zero. At the positive
+    equilibrium the modeled harvest rate is $0.04(2000)=80$ fish/year.
+    This is a model result, not an actual management recommendation.
+  \item If $\beta=0.05$ per year,
+    \[
+    P'=-0.000005P^2.
+    \]
+    The only nonnegative equilibrium is zero, and the rate is negative
+    at every positive population. In the continuous model a positive
+    population decreases toward zero; the equation does not establish
+    that it reaches zero in finite time.
   \end{enumerate}
+\item
+  \begin{enumerate}
+  \item $v(t)=3(t-2)(t-6)$ m/s and $a(t)=6(t-4)$ m/s$^2$.
+    Hence $v(3)=-9$, $a(3)=-6$, $v(5)=-9$, and $a(5)=6$
+    in the respective units.
+  \item At time $t=3$ s both are negative: speed is increasing.
+    At $t=5$ s velocity is negative and acceleration positive, so speed
+    is decreasing, even though acceleration is positive.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \item $H(4)=1.52$ m and $H(6)=1.56$ m. The average rate is
+    $(1.56-1.52)/2=0.02$ m/day.
+  \item $H'(t)=0.12-0.02t$ m/day. At day 4 the water level is rising
+    at $0.04$ m/day (4 cm/day), and at day 8 it is falling at
+    $0.04$ m/day (4 cm/day). Neither is the water level itself.
+  \item The graph and two tangent lines are shown below.
+    \begin{center}
+    \begin{tikzpicture}[x=.65cm,y=3cm]
+      \draw[->](0,0)--(12.8,0)node[right]{$t$ (days)};
+      \draw[->](0,0)--(0,1.8)node[above]{$H$ (m)};
+      \draw[blue!65!black,very thick,domain=0:12,samples=100]plot(\x,{1.2+.12*\x-.01*\x*\x});
+      \foreach \t in {4,8}{\draw[gray,dotted](\t,0)--(\t,1.52);\fill(\t,1.52)circle(2pt);}
+      \draw[red!75!black,dashed,thick](2,1.44)--(6,1.60);
+      \draw[red!75!black,dashed,thick](6,1.60)--(10,1.44);
+      \foreach \t in {4,6,8,12}{\node[below]at(\t,0){$\t$};}
+      \node[left]at(0,1.2){$1.2$};\node[left]at(0,1.56){$1.56$};
+    \end{tikzpicture}
+    \end{center}
+  \end{enumerate}
+\item The net volume rate is inflow minus outflow, $25-18=7$ m$^3$/day.
+The volume is increasing. The height rate also depends on the relationship
+between volume and height, for example the water surface area at that
+height in a regular basin. Without that information we cannot calculate
+the height rate.
 \end{enumerate}
 \end{document}
 

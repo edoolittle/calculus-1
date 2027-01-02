@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" font-family="DejaVu Sans, sans-serif" stroke-linejoin="round"><title>Apply g first, then f. The derivative is the product of the outer rate at g(x) and the inner rate at x.</title><rect width="420" height="204" rx="12" fill="#f5f8f7"/>
+<text x="18" y="24" font-size="16" fill="#00694f" text-anchor="start">Follow the input through two functions</text>
+<circle cx="52" cy="107" r="37" fill="white" stroke="#00694f" stroke-width="2.5"/>
+<text x="52" y="113" font-size="16" fill="#183633" text-anchor="middle">x</text>
+<circle cx="196" cy="107" r="37" fill="white" stroke="#00694f" stroke-width="2.5"/>
+<text x="196" y="113" font-size="16" fill="#183633" text-anchor="middle">g(x)</text>
+<circle cx="355" cy="107" r="37" fill="white" stroke="#00694f" stroke-width="2.5"/>
+<text x="355" y="113" font-size="16" fill="#183633" text-anchor="middle">f(g(x))</text>
+<polyline points="92.0,107.0 156.0,107.0" stroke="#183633" stroke-width="1.6" fill="none"/>
+<polyline points="147.0,101.0 156.0,107.0 147.0,113.0" stroke="#183633" stroke-width="2.8" fill="none"/>
+<text x="124.0" y="91" font-size="16" fill="#183633" text-anchor="middle">g</text>
+<polyline points="236.0,107.0 315.0,107.0" stroke="#183633" stroke-width="1.6" fill="none"/>
+<polyline points="306.0,101.0 315.0,107.0 306.0,113.0" stroke="#183633" stroke-width="2.8" fill="none"/>
+<text x="275.5" y="91" font-size="16" fill="#183633" text-anchor="middle">f</text>
+<text x="210" y="184" font-size="16" fill="#00694f" text-anchor="middle">Multiply the two local rates</text></svg>
